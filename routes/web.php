@@ -8,7 +8,9 @@ use App\Http\Controllers\PageController;
 use App\Http\Controllers\PriceListController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\RfqController;
+use App\Models\Inquiry;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
 
 Route::get('/', HomeController::class)->name('home');
 Route::get('/katalog', CatalogController::class)->name('catalog.index');
@@ -21,5 +23,10 @@ Route::delete('/keranjang/{product}', [CartController::class, 'destroy'])->name(
 Route::get('/rfq', [RfqController::class, 'create'])->name('rfq.create');
 Route::post('/rfq', [RfqController::class, 'store'])->middleware('throttle:5,1')->name('rfq.store');
 Route::get('/rfq/sukses/{inquiry:code}', [RfqController::class, 'success'])->name('rfq.success');
+Route::get('/admin/inquiries/{inquiry}/boq', function (Inquiry $inquiry) {
+    abort_unless($inquiry->file_path && Storage::disk('local')->exists($inquiry->file_path), 404);
+
+    return Storage::disk('local')->download($inquiry->file_path, $inquiry->file_name);
+})->middleware('auth')->name('admin.inquiries.boq');
 Route::get('/kalkulator', CalculatorController::class)->name('calculator.index');
 Route::get('/layanan', PageController::class)->name('services');
