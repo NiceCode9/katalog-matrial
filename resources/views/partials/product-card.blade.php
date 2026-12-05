@@ -2,7 +2,7 @@
     use App\Support\Rupiah;
     use Illuminate\Support\Str;
 
-    $detailUrl = url('/katalog/'.$product->slug);
+    $detailUrl = route('catalog.show', $product);
     $brandLabel = mb_strtoupper($product->brand?->name ?? $product->category?->name ?? 'KaryaMaterial');
     $imageUrl = $product->imageUrl();
     $unit = $product->sellUnit?->symbol ?? '';
@@ -10,13 +10,7 @@
     $tier = $product->priceTiers->sortBy('min_qty')->first();
     $stock = $product->stocks->sortByDesc('qty')->first();
     $stockQty = $stock ? $stock->qty / max((float) $product->sell_unit_qty, 0.0001) : 0;
-    $toneClasses = match ($product->badge_tone) {
-        'success' => 'bg-tertiary-container text-on-tertiary-container',
-        'info' => 'bg-tertiary-fixed text-on-tertiary-fixed',
-        'primary' => 'bg-primary-fixed text-on-primary-fixed',
-        'promo' => 'bg-secondary-container text-on-secondary-container',
-        default => 'bg-surface-container-highest text-on-surface-variant',
-    };
+    $toneClasses = $product->badgeToneClasses();
     $secondary = match ($product->category?->slug) {
         'semen-mortar' => ['label' => 'Hitung Kubikasi Adukan', 'icon' => 'calculate', 'url' => route('calculator.index', ['work' => 'cor'])],
         'keramik-granit' => ['label' => 'Kirim Sampel Gratis', 'icon' => 'palette', 'url' => url('/rfq?type=sample_request&product='.$product->slug)],

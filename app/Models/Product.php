@@ -91,4 +91,15 @@ class Product extends Model
     {
         return $this->image_path ? Storage::url($this->image_path) : $this->image;
     }
+
+    public function badgeToneClasses(): string
+    {
+        return match ($this->badge_tone) {
+            'success' => 'bg-tertiary-container text-on-tertiary-container',
+            'info' => 'bg-tertiary-fixed text-on-tertiary-fixed',
+            'primary' => 'bg-primary-fixed text-on-primary-fixed',
+            'promo' => 'bg-secondary-container text-on-secondary-container',
+            default => 'bg-surface-container-highest text-on-surface-variant',
+        };
+    }
 }
