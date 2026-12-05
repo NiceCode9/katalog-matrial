@@ -28,5 +28,6 @@ Route::get('/admin/inquiries/{inquiry}/boq', function (Inquiry $inquiry) {
 
     return Storage::disk('local')->download($inquiry->file_path, $inquiry->file_name);
 })->middleware('auth')->name('admin.inquiries.boq');
-Route::get('/kalkulator', CalculatorController::class)->name('calculator.index');
+Route::get('/kalkulator', [CalculatorController::class, 'index'])->name('calculator.index');
+Route::post('/kalkulator/hitung', [CalculatorController::class, 'calculate'])->middleware('throttle:60,1')->name('calculator.calculate');
 Route::get('/layanan', PageController::class)->name('services');

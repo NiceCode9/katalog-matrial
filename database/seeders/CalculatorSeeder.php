@@ -76,6 +76,10 @@ class CalculatorSeeder extends Seeder
         $this->seedInput($concrete, 'lebar', 'Lebar Cor', 'width', 1, 100, 0.1, 4);
         $this->seedInput($concrete, 'tebal', 'Ketebalan Cor', 'thickness', 0.05, 1, 0.01, 0.12);
 
+        foreach ([$wall, $floor, $paint, $concrete] as $type) {
+            $type->inputs()->orderBy('id')->get()->each(fn ($input, $index) => $input->update(['sort_order' => $index + 1]));
+        }
+
         foreach ([
             ['Pintu', 1.8, 1, 'door_front'],
             ['Jendela', 1.2, 2, 'window'],

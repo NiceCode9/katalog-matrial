@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use Database\Seeders\CalculatorSeeder;
 use Database\Seeders\CatalogSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -13,7 +14,7 @@ class TemplateMarkupTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->seed(CatalogSeeder::class);
+        $this->seed([CatalogSeeder::class, CalculatorSeeder::class]);
     }
 
     public function test_home_has_hero_and_mini_calculator(): void
