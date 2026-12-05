@@ -19,7 +19,7 @@
 </nav>
 <div class="flex items-center gap-space-sm">
 <h1 class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">Katalog Material Konstruksi &amp; Besi Baja</h1>
-<span class="bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm px-2 py-0.5 rounded font-bold">148 SKU Terverifikasi</span>
+<span class="bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm px-2 py-0.5 rounded font-bold">{{ $productCount }} SKU Terverifikasi</span>
 </div>
 </div>
 <!-- Quick Operational Logistics Notice -->
@@ -44,19 +44,59 @@
 <!-- Active Quick Pills -->
 <div class="flex items-center gap-space-xs overflow-x-auto py-1">
 <span class="font-label-sm text-label-sm text-secondary font-bold uppercase tracking-wider mr-1">Filter Aktif:</span>
+@if (empty($filters))
+<span class="font-label-sm text-label-sm text-secondary italic">Belum ada filter</span>
+@else
+@if (isset($filters['q']))
 <span class="inline-flex items-center gap-1 bg-surface-container text-on-surface font-label-sm text-label-sm px-2.5 py-1 rounded">
-          Kategori: Besi &amp; Baja Beton
-          <button class="hover:text-primary"><span class="material-symbols-outlined text-xs">close</span></button>
+Cari: {{ $filters['q'] }}
+<a class="hover:text-primary" href="{{ route('catalog.index', request()->except('q', 'page')) }}"><span class="material-symbols-outlined text-xs">close</span></a>
 </span>
+@endif
+@if (isset($filters['category']))
+<span class="inline-flex items-center gap-1 bg-surface-container text-on-surface font-label-sm text-label-sm px-2.5 py-1 rounded">
+Kategori: {{ $categories->firstWhere('slug', $filters['category'])?->name }}
+<a class="hover:text-primary" href="{{ route('catalog.index', request()->except('category', 'page')) }}"><span class="material-symbols-outlined text-xs">close</span></a>
+</span>
+@endif
+@if (isset($filters['brand']))
+<span class="inline-flex items-center gap-1 bg-surface-container text-on-surface font-label-sm text-label-sm px-2.5 py-1 rounded">
+Merek: {{ $brands->firstWhere('slug', $filters['brand'])?->name }}
+<a class="hover:text-primary" href="{{ route('catalog.index', request()->except('brand', 'page')) }}"><span class="material-symbols-outlined text-xs">close</span></a>
+</span>
+@endif
+@if (isset($filters['certification']))
 <span class="inline-flex items-center gap-1 bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm px-2.5 py-1 rounded font-bold">
-          SNI Wajib
-          <button class="hover:text-error"><span class="material-symbols-outlined text-xs">close</span></button>
+{{ $certifications->firstWhere('type', $filters['certification'])?->name }}
+<a class="hover:text-error" href="{{ route('catalog.index', request()->except('certification', 'page')) }}"><span class="material-symbols-outlined text-xs">close</span></a>
 </span>
+@endif
+@if (isset($filters['warehouse']))
 <span class="inline-flex items-center gap-1 bg-surface-container text-on-surface font-label-sm text-label-sm px-2.5 py-1 rounded">
-          Gudang: Jabodetabek
-          <button class="hover:text-primary"><span class="material-symbols-outlined text-xs">close</span></button>
+Gudang: {{ $warehouses->firstWhere('id', (int) $filters['warehouse'])?->name }}
+<a class="hover:text-primary" href="{{ route('catalog.index', request()->except('warehouse', 'page')) }}"><span class="material-symbols-outlined text-xs">close</span></a>
 </span>
-<button class="text-primary hover:underline font-label-sm text-label-sm font-bold ml-space-xs">Reset Semua</button>
+@endif
+@if (isset($filters['same_day']))
+<span class="inline-flex items-center gap-1 bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm px-2.5 py-1 rounded font-bold">
+Siap Kirim Hari Ini
+<a class="hover:text-error" href="{{ route('catalog.index', request()->except('same_day', 'page')) }}"><span class="material-symbols-outlined text-xs">close</span></a>
+</span>
+@endif
+@if (isset($filters['price_min']))
+<span class="inline-flex items-center gap-1 bg-surface-container text-on-surface font-label-sm text-label-sm px-2.5 py-1 rounded">
+Min: Rp {{ number_format((int) $filters['price_min'], 0, ',', '.') }}
+<a class="hover:text-primary" href="{{ route('catalog.index', request()->except('price_min', 'page')) }}"><span class="material-symbols-outlined text-xs">close</span></a>
+</span>
+@endif
+@if (isset($filters['price_max']))
+<span class="inline-flex items-center gap-1 bg-surface-container text-on-surface font-label-sm text-label-sm px-2.5 py-1 rounded">
+Max: Rp {{ number_format((int) $filters['price_max'], 0, ',', '.') }}
+<a class="hover:text-primary" href="{{ route('catalog.index', request()->except('price_max', 'page')) }}"><span class="material-symbols-outlined text-xs">close</span></a>
+</span>
+@endif
+<a class="text-primary hover:underline font-label-sm text-label-sm font-bold ml-space-xs" href="{{ route('catalog.index') }}">Reset Semua</a>
+@endif
 </div>
 <!-- Sorting & View Switcher -->
 <div class="flex items-center gap-space-md shrink-0">
@@ -99,55 +139,15 @@
 <span class="material-symbols-outlined text-sm text-secondary">expand_less</span>
 </div>
 <div class="flex flex-col gap-1 pl-1">
-<label class="flex items-center justify-between py-1 px-2 rounded bg-primary-fixed/40 text-primary font-label-md text-label-md font-bold cursor-pointer">
+@foreach ($categories as $category)
+<a class="flex items-center justify-between py-1 px-2 rounded transition-colors {{ ($filters['category'] ?? null) === $category->slug ? 'bg-primary-fixed/40 text-primary font-label-md text-label-md font-bold' : 'hover:bg-surface-container-low text-on-surface-variant font-body-md text-body-md' }}" href="{{ route('catalog.index', array_merge(request()->except('category', 'page'), ['category' => $category->slug])) }}">
 <span class="flex items-center gap-2">
-<span class="material-symbols-outlined text-base">architecture</span>
-              Besi &amp; Baja Konstruksi
-            </span>
-<span class="text-xs bg-primary text-on-primary rounded-full px-1.5">42</span>
-</label>
-<label class="flex items-center justify-between py-1 px-2 rounded hover:bg-surface-container-low text-on-surface-variant font-body-md text-body-md cursor-pointer transition-colors">
-<span class="flex items-center gap-2">
-<span class="material-symbols-outlined text-base text-secondary">domain</span>
-              Semen &amp; Adukan Instan
-            </span>
-<span class="text-xs text-secondary">28</span>
-</label>
-<label class="flex items-center justify-between py-1 px-2 rounded hover:bg-surface-container-low text-on-surface-variant font-body-md text-body-md cursor-pointer transition-colors">
-<span class="flex items-center gap-2">
-<span class="material-symbols-outlined text-base text-secondary">layers</span>
-              Pasir, Split &amp; Bata Ringan
-            </span>
-<span class="text-xs text-secondary">19</span>
-</label>
-<label class="flex items-center justify-between py-1 px-2 rounded hover:bg-surface-container-low text-on-surface-variant font-body-md text-body-md cursor-pointer transition-colors">
-<span class="flex items-center gap-2">
-<span class="material-symbols-outlined text-base text-secondary">grid_4x4</span>
-              Keramik &amp; Granit Lantai
-            </span>
-<span class="text-xs text-secondary">31</span>
-</label>
-<label class="flex items-center justify-between py-1 px-2 rounded hover:bg-surface-container-low text-on-surface-variant font-body-md text-body-md cursor-pointer transition-colors">
-<span class="flex items-center gap-2">
-<span class="material-symbols-outlined text-base text-secondary">roofing</span>
-              Baja Ringan &amp; Spandek
-            </span>
-<span class="text-xs text-secondary">14</span>
-</label>
-<label class="flex items-center justify-between py-1 px-2 rounded hover:bg-surface-container-low text-on-surface-variant font-body-md text-body-md cursor-pointer transition-colors">
-<span class="flex items-center gap-2">
-<span class="material-symbols-outlined text-base text-secondary">plumbing</span>
-              Pipa &amp; Sanitari
-            </span>
-<span class="text-xs text-secondary">8</span>
-</label>
-<label class="flex items-center justify-between py-1 px-2 rounded hover:bg-surface-container-low text-on-surface-variant font-body-md text-body-md cursor-pointer transition-colors">
-<span class="flex items-center gap-2">
-<span class="material-symbols-outlined text-base text-secondary">format_paint</span>
-              Cat &amp; Waterproofing
-            </span>
-<span class="text-xs text-secondary">6</span>
-</label>
+<span class="material-symbols-outlined text-base">{{ $category->icon ?: 'category' }}</span>
+{{ $category->name }}
+</span>
+<span class="text-xs {{ ($filters['category'] ?? null) === $category->slug ? 'bg-primary text-on-primary rounded-full px-1.5' : 'text-secondary' }}">{{ $category->products_count }}</span>
+</a>
+@endforeach
 </div>
 </div>
 <!-- Compliance & Certification Filters -->
@@ -155,26 +155,16 @@
 <div class="flex items-center justify-between font-label-md text-label-md text-on-surface font-bold uppercase tracking-wider">
 <span class="flex items-center gap-1">
 <span class="material-symbols-outlined text-tertiary text-base">verified</span>
-            Sertifikasi Standar
-          </span>
+Sertifikasi Standar
+</span>
 </div>
 <div class="flex flex-col gap-2 pt-1 font-body-md text-body-md">
-<label class="flex items-center gap-2 cursor-pointer">
-<input checked="" class="w-4 h-4 rounded text-primary focus:ring-0 accent-primary" type="checkbox">
-<span class="text-on-surface font-semibold text-xs">SNI Wajib &amp; Berstempel (42)</span>
-</label>
-<label class="flex items-center gap-2 cursor-pointer">
-<input checked="" class="w-4 h-4 rounded text-primary focus:ring-0 accent-primary" type="checkbox">
-<span class="text-on-surface font-semibold text-xs">Mill Certificate / Uji Tarik (35)</span>
-</label>
-<label class="flex items-center gap-2 cursor-pointer">
-<input class="w-4 h-4 rounded text-primary focus:ring-0 accent-primary" type="checkbox">
-<span class="text-on-surface font-semibold text-xs">TKDN &gt; 40% (Kemenperin) (29)</span>
-</label>
-<label class="flex items-center gap-2 cursor-pointer">
-<input class="w-4 h-4 rounded text-primary focus:ring-0 accent-primary" type="checkbox">
-<span class="text-on-surface font-semibold text-xs">Green Label Indonesia (12)</span>
-</label>
+@foreach ($certifications as $certification)
+<a class="flex items-center gap-2 cursor-pointer" href="{{ route('catalog.index', array_merge(request()->except('certification', 'page'), ['certification' => $certification->type])) }}">
+<span class="material-symbols-outlined text-base {{ ($filters['certification'] ?? null) === $certification->type ? 'text-primary' : 'text-outline' }}">{{ ($filters['certification'] ?? null) === $certification->type ? 'check_box' : 'check_box_outline_blank' }}</span>
+<span class="text-on-surface font-semibold text-xs">{{ $certification->name }} ({{ $certification->products_count }})</span>
+</a>
+@endforeach
 </div>
 </div>
 <!-- Price Range Slider Widget -->
@@ -201,70 +191,31 @@
 <div class="flex flex-col gap-space-xs pt-space-xs">
 <span class="font-label-md text-label-md text-on-surface font-bold uppercase tracking-wider">Merk &amp; Pabrik Utama</span>
 <div class="flex flex-col gap-1.5 max-h-40 overflow-y-auto pr-1">
-<label class="flex items-center justify-between text-xs cursor-pointer py-0.5">
+@foreach ($brands as $brand)
+<a class="flex items-center justify-between text-xs cursor-pointer py-0.5" href="{{ route('catalog.index', array_merge(request()->except('brand', 'page'), ['brand' => $brand->slug])) }}">
 <span class="flex items-center gap-2">
-<input checked="" class="w-3.5 h-3.5 rounded accent-primary" type="checkbox">
-<span class="text-on-surface font-medium">Krakatau Steel (KS)</span>
+<span class="material-symbols-outlined text-base {{ ($filters['brand'] ?? null) === $brand->slug ? 'text-primary' : 'text-outline' }}">{{ ($filters['brand'] ?? null) === $brand->slug ? 'check_box' : 'check_box_outline_blank' }}</span>
+<span class="text-on-surface font-medium">{{ $brand->name }}</span>
 </span>
-<span class="text-secondary">(24)</span>
-</label>
-<label class="flex items-center justify-between text-xs cursor-pointer py-0.5">
-<span class="flex items-center gap-2">
-<input checked="" class="w-3.5 h-3.5 rounded accent-primary" type="checkbox">
-<span class="text-on-surface font-medium">Master Steel (MS)</span>
-</span>
-<span class="text-secondary">(18)</span>
-</label>
-<label class="flex items-center justify-between text-xs cursor-pointer py-0.5">
-<span class="flex items-center gap-2">
-<input class="w-3.5 h-3.5 rounded accent-primary" type="checkbox">
-<span class="text-on-surface font-medium">Semen Gresik / SIG</span>
-</span>
-<span class="text-secondary">(12)</span>
-</label>
-<label class="flex items-center justify-between text-xs cursor-pointer py-0.5">
-<span class="flex items-center gap-2">
-<input class="w-3.5 h-3.5 rounded accent-primary" type="checkbox">
-<span class="text-on-surface font-medium">Semen Tiga Roda (INTP)</span>
-</span>
-<span class="text-secondary">(15)</span>
-</label>
-<label class="flex items-center justify-between text-xs cursor-pointer py-0.5">
-<span class="flex items-center gap-2">
-<input class="w-3.5 h-3.5 rounded accent-primary" type="checkbox">
-<span class="text-on-surface font-medium">Roman Granit Ceramics</span>
-</span>
-<span class="text-secondary">(22)</span>
-</label>
-<label class="flex items-center justify-between text-xs cursor-pointer py-0.5">
-<span class="flex items-center gap-2">
-<input class="w-3.5 h-3.5 rounded accent-primary" type="checkbox">
-<span class="text-on-surface font-medium">Citicon Hebel Ringan</span>
-</span>
-<span class="text-secondary">(9)</span>
-</label>
+<span class="text-secondary">({{ $brand->products_count }})</span>
+</a>
+@endforeach
 </div>
 </div>
 <!-- Logistics Availability -->
 <div class="flex flex-col gap-space-xs pt-space-xs">
 <span class="font-label-md text-label-md text-on-surface font-bold uppercase tracking-wider">Status Gudang &amp; Logistik</span>
 <div class="flex flex-col gap-1.5">
-<label class="flex items-center gap-2 text-xs cursor-pointer">
-<input checked="" class="w-3.5 h-3.5 rounded accent-primary" type="checkbox">
+<a class="flex items-center gap-2 text-xs cursor-pointer" href="{{ route('catalog.index', array_merge(request()->except('same_day', 'page'), ['same_day' => 1])) }}">
+<span class="material-symbols-outlined text-base {{ isset($filters['same_day']) ? 'text-primary' : 'text-outline' }}">{{ isset($filters['same_day']) ? 'check_box' : 'check_box_outline_blank' }}</span>
 <span class="text-tertiary font-bold flex items-center gap-1"><span class="material-symbols-outlined text-sm">bolt</span> Siap Kirim Hari Ini (Jabodetabek)</span>
-</label>
-<label class="flex items-center gap-2 text-xs cursor-pointer">
-<input checked="" class="w-3.5 h-3.5 rounded accent-primary" type="checkbox">
-<span class="text-on-surface">Hub Utama Cikarang Barat</span>
-</label>
-<label class="flex items-center gap-2 text-xs cursor-pointer">
-<input class="w-3.5 h-3.5 rounded accent-primary" type="checkbox">
-<span class="text-on-surface">Hub Pulogadung Logistik</span>
-</label>
-<label class="flex items-center gap-2 text-xs cursor-pointer">
-<input class="w-3.5 h-3.5 rounded accent-primary" type="checkbox">
-<span class="text-on-surface">Hub Surabaya Margomulyo</span>
-</label>
+</a>
+@foreach ($warehouses as $warehouse)
+<a class="flex items-center gap-2 text-xs cursor-pointer" href="{{ route('catalog.index', array_merge(request()->except('warehouse', 'page'), ['warehouse' => $warehouse->id])) }}">
+<span class="material-symbols-outlined text-base {{ (int) ($filters['warehouse'] ?? 0) === $warehouse->id ? 'text-primary' : 'text-outline' }}">{{ (int) ($filters['warehouse'] ?? 0) === $warehouse->id ? 'check_box' : 'check_box_outline_blank' }}</span>
+<span class="{{ (int) ($filters['warehouse'] ?? 0) === $warehouse->id ? 'text-primary font-bold' : 'text-on-surface' }}">{{ $warehouse->name }} ({{ $warehouse->stocks_count }})</span>
+</a>
+@endforeach
 </div>
 </div>
 <!-- Scheme Type -->
@@ -305,456 +256,45 @@
 </div>
 <!-- PRODUCT CARDS GRID (3 Columns Desktop) -->
 <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter">
-<!-- CARD 1: Besi Beton Ulir D13 SNI -->
-<div class="bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between overflow-hidden relative group">
-<!-- Card Header & Badges -->
-<div class="p-space-md flex flex-col gap-space-xs">
-<div class="flex items-center justify-between">
-<span class="text-xs font-bold text-secondary tracking-widest uppercase">KRAKATAU STEEL (KS)</span>
-<span class="bg-tertiary-container text-on-tertiary-container font-label-sm text-label-sm px-2 py-0.5 rounded font-bold flex items-center gap-1">
-<span class="material-symbols-outlined text-xs">verified</span> SNI ASLI
-              </span>
-</div>
-<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold group-hover:text-primary transition-colors">
-              Besi Beton Ulir D13 SNI TS420 Krakatau Steel
-            </h3>
-<p class="font-body-sm text-body-sm text-secondary">SKU: KS-DEF-13-12M | SNI 2052:2017</p>
-<!-- Technical Specification Table Inset -->
-<div class="bg-surface-container-low p-2 rounded-lg flex flex-col gap-1 mt-1 text-xs">
-<div class="flex justify-between text-on-surface">
-<span class="text-secondary font-medium">Panjang Resmi:</span>
-<span class="font-bold">12.0 Meter Full</span>
-</div>
-<div class="flex justify-between text-on-surface">
-<span class="text-secondary font-medium">Berat Standar:</span>
-<span class="font-bold">12.50 kg / batang</span>
-</div>
-<div class="flex justify-between text-on-surface">
-<span class="text-secondary font-medium">Toleransi Diameter:</span>
-<span class="font-bold text-tertiary">± 0.20 mm (Full Banci Nol)</span>
-</div>
-<div class="flex justify-between text-on-surface">
-<span class="text-secondary font-medium">Sertifikasi:</span>
-<span class="font-bold text-primary">TKDN 62.4% &amp; Uji Tarik</span>
-</div>
-</div>
-<!-- Image Thumbnail -->
-<div class="relative w-full h-36 bg-surface-container-low rounded-lg overflow-hidden my-2 flex items-center justify-center">
-<img class="w-full h-full object-cover" data-alt="Industrial close up photograph of bundled high-grade deformed steel rebar D13 with Krakatau Steel markings stacked neatly in a modern construction warehouse logistics depot under clean daylight with cold metal tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBc0YnpUl61VdQ9HoF1Bwiah1w_Lj6HR5ksVJQR8m5-JZRunAV_d2SrPDdPmAVHMTzyW2qRXHkXSuEvnIxWCohjlJfl8qYmdKvaHThiOMhooK2tn9y_bPVSGEgqRJZa_nSb0X7mB0tscNHzD9W380aQNgjQIzCnsPcWG6-5sLcKso9AGgn7_ijkSPbcIxzIDLPaNxtEI5ufb_RRU8HPfxM3bO7H_PP7yJH8a_lBCMCLNHtGnA-6EqAg">
-<div class="absolute bottom-2 left-2 bg-on-surface/80 backdrop-blur text-white text-[10px] font-bold px-2 py-0.5 rounded">
-                Gudang Cikarang: 2.400 Btg
-              </div>
-</div>
-<!-- Price Tier Matrix -->
-<div class="flex flex-col gap-1 bg-surface-container/60 p-2 rounded">
-<div class="flex items-baseline justify-between">
-<span class="text-xs text-secondary font-medium">Eceran Satuan:</span>
-<div class="text-right">
-<span class="font-spec-numerical text-spec-numerical text-primary font-bold">Rp 142.000</span>
-<span class="text-xs text-secondary font-bold">/ batang</span>
-</div>
-</div>
-<div class="flex items-center justify-between text-xs bg-surface-container-lowest px-2 py-1 rounded">
-<span class="text-tertiary font-bold flex items-center gap-1">
-<span class="material-symbols-outlined text-xs">local_offer</span> Partai &gt;100 Batang:
-                </span>
-<span class="font-bold text-on-surface">Rp 134.500 / btg</span>
-</div>
-</div>
-</div>
-<!-- Card Actions -->
-<div class="p-space-md pt-0 flex flex-col gap-2">
-<div class="flex items-center gap-2">
-<div class="flex items-center bg-surface-container-low rounded px-2 py-1 h-9">
-<button class="text-secondary hover:text-on-surface font-bold px-1 text-sm">-</button>
-<input class="w-12 text-center bg-transparent text-xs font-bold text-on-surface focus:outline-none" type="number" value="120">
-<button class="text-secondary hover:text-on-surface font-bold px-1 text-sm">+</button>
-</div>
-<button class="flex-1 bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md py-2 px-3 rounded font-bold shadow-sm transition-colors flex items-center justify-center gap-1">
-<span class="material-symbols-outlined text-base">shopping_cart</span>
-                + Keranjang
-              </button>
-</div>
-<button class="w-full bg-surface-container text-on-surface hover:bg-surface-container-high font-label-sm text-label-sm py-1.5 rounded font-bold transition-colors flex items-center justify-center gap-1">
-<span class="material-symbols-outlined text-sm text-secondary">description</span>
-              Request Surat Uji Tarik Pabrik
-            </button>
-</div>
-</div>
-<!-- CARD 2: Semen Gresik PPC 40 Kg -->
-<div class="bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between overflow-hidden relative group">
-<div class="p-space-md flex flex-col gap-space-xs">
-<div class="flex items-center justify-between">
-<span class="text-xs font-bold text-secondary tracking-widest uppercase">SEMEN GRESIK (SIG)</span>
-<span class="bg-secondary-container text-on-secondary-container font-label-sm text-label-sm px-2 py-0.5 rounded font-bold flex items-center gap-1">
-                READY 800 SAK
-              </span>
-</div>
-<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold group-hover:text-primary transition-colors">
-              Semen Gresik PPC 40 Kg Kantong Kraft Kokoh
-            </h3>
-<p class="font-body-sm text-body-sm text-secondary">SKU: SIG-PPC-40KG | SNI 15-0302-2004</p>
-<div class="bg-surface-container-low p-2 rounded-lg flex flex-col gap-1 mt-1 text-xs">
-<div class="flex justify-between text-on-surface">
-<span class="text-secondary font-medium">Tipe Aplikasi:</span>
-<span class="font-bold">Struktur Beton &amp; Pasangan Bata</span>
-</div>
-<div class="flex justify-between text-on-surface">
-<span class="text-secondary font-medium">Berat Bersih:</span>
-<span class="font-bold">40.0 kg / Zak</span>
-</div>
-<div class="flex justify-between text-on-surface">
-<span class="text-secondary font-medium">Kekuatan Tekan 28 Hari:</span>
-<span class="font-bold text-tertiary">≥ 350 kg/cm²</span>
-</div>
-<div class="flex justify-between text-on-surface">
-<span class="text-secondary font-medium">Pengiriman:</span>
-<span class="font-bold text-on-surface">Truk Crane / Kuli Bongkar Site</span>
-</div>
-</div>
-<div class="relative w-full h-36 bg-surface-container-low rounded-lg overflow-hidden my-2 flex items-center justify-center">
-<img class="w-full h-full object-cover" data-alt="Neat pallets loaded with Semen Gresik cement bags wrapped in industrial protective shrink film inside a logistics cross-dock center with clean lighting and warehouse racking background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA25IxMUzdSJ_3uRxQvJNMwC9oDVTq0pcs--iE0h6ujdFU2nag6qQiTKRly_9Ku6giddlPKG4UYJQzxHUEXfX3ZRFWwEsdJsVcij31_KqEZpDAlMiVUEOaRRgfinmvXqeSFkIcZTTuyhC0hwhmcSmaUlPdqwfEz1u8FHUhb1_Js3Nc7JU0Rm327_Dad_EXMGr7TXyBI4z2pgr2KwBNqdPL6fYi1UFr1bgeujBAyR6YrVH7i6F03sm9O">
-<div class="absolute bottom-2 left-2 bg-on-surface/80 backdrop-blur text-white text-[10px] font-bold px-2 py-0.5 rounded">
-                Gudang Bekasi &amp; Pulogadung
-              </div>
-</div>
-<div class="flex flex-col gap-1 bg-surface-container/60 p-2 rounded">
-<div class="flex items-baseline justify-between">
-<span class="text-xs text-secondary font-medium">Eceran Toko:</span>
-<div class="text-right">
-<span class="font-spec-numerical text-spec-numerical text-primary font-bold">Rp 53.000</span>
-<span class="text-xs text-secondary font-bold">/ sak</span>
-</div>
-</div>
-<div class="flex items-center justify-between text-xs bg-surface-container-lowest px-2 py-1 rounded">
-<span class="text-tertiary font-bold flex items-center gap-1">
-<span class="material-symbols-outlined text-xs">local_shipping</span> 1 DO Truk (200 Sak):
-                </span>
-<span class="font-bold text-on-surface">Rp 49.500 / sak</span>
-</div>
-</div>
-</div>
-<div class="p-space-md pt-0 flex flex-col gap-2">
-<div class="flex items-center gap-2">
-<div class="flex items-center bg-surface-container-low rounded px-2 py-1 h-9">
-<button class="text-secondary hover:text-on-surface font-bold px-1 text-sm">-</button>
-<input class="w-12 text-center bg-transparent text-xs font-bold text-on-surface focus:outline-none" type="number" value="200">
-<button class="text-secondary hover:text-on-surface font-bold px-1 text-sm">+</button>
-</div>
-<button class="flex-1 bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md py-2 px-3 rounded font-bold shadow-sm transition-colors flex items-center justify-center gap-1">
-<span class="material-symbols-outlined text-base">shopping_cart</span>
-                + Keranjang
-              </button>
-</div>
-<button class="w-full bg-surface-container text-on-surface hover:bg-surface-container-high font-label-sm text-label-sm py-1.5 rounded font-bold transition-colors flex items-center justify-center gap-1">
-<span class="material-symbols-outlined text-sm text-secondary">calculate</span>
-              Hitung Kubikasi Adukan
-            </button>
-</div>
-</div>
-<!-- CARD 3: Granit Tile 60x60 Roman Calacatta -->
-<div class="bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between overflow-hidden relative group">
-<div class="p-space-md flex flex-col gap-space-xs">
-<div class="flex items-center justify-between">
-<span class="text-xs font-bold text-secondary tracking-widest uppercase">ROMAN CERAMICS</span>
-<span class="bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm px-2 py-0.5 rounded font-bold flex items-center gap-1">
-                GRADE 1 AAA
-              </span>
-</div>
-<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold group-hover:text-primary transition-colors">
-              Granit Tile 60x60 Glazed Polished Roman Calacatta
-            </h3>
-<p class="font-body-sm text-body-sm text-secondary">SKU: RMN-CALA-6060-GP | SNI ISO 13006</p>
-<div class="bg-surface-container-low p-2 rounded-lg flex flex-col gap-1 mt-1 text-xs">
-<div class="flex justify-between text-on-surface">
-<span class="text-secondary font-medium">Ukuran Keping:</span>
-<span class="font-bold">60 cm x 60 cm (Rectified)</span>
-</div>
-<div class="flex justify-between text-on-surface">
-<span class="text-secondary font-medium">Isi per Dus:</span>
-<span class="font-bold">4 Keping (1.44 m²)</span>
-</div>
-<div class="flex justify-between text-on-surface">
-<span class="text-secondary font-medium">Finishing Permukaan:</span>
-<span class="font-bold text-tertiary">Glazed Mirror Polished Nano</span>
-</div>
-<div class="flex justify-between text-on-surface">
-<span class="text-secondary font-medium">Ketahanan Beban:</span>
-<span class="font-bold text-on-surface">Commercial Heavy Traffic</span>
-</div>
-</div>
-<div class="relative w-full h-36 bg-surface-container-low rounded-lg overflow-hidden my-2 flex items-center justify-center">
-<img class="w-full h-full object-cover" data-alt="High quality architectural showroom display of polished white marble Calacatta porcelain granite tiles 60x60 cm reflecting warm architectural downlight in a modern interior setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDw60leRFEzFiCkRqJy3UPRNiPMpf2YvgEE5XRcw4M-3OZUP1AUx0dhzKMC7SRb2lqBwulEQQ8-fbfefgK6t0Y1_UjTLD8fMBH9mu-HhP8Ulu41fTUaI1a5jl04rwR38LjknxVDJOuCQG1NPqOScRcQw93BXv76HDnupKQzaNNanuM31P6mA0CvOhu4D23Vq_21L_3fRo0RFZa9GN6hsgRxoZQvGXI8zJjKkZ0u0fy3_kufo_yHoAve">
-<div class="absolute bottom-2 left-2 bg-on-surface/80 backdrop-blur text-white text-[10px] font-bold px-2 py-0.5 rounded">
-                Ready 450 Dus di Gudang
-              </div>
-</div>
-<div class="flex flex-col gap-1 bg-surface-container/60 p-2 rounded">
-<div class="flex items-baseline justify-between">
-<span class="text-xs text-secondary font-medium">Harga Per Dus:</span>
-<div class="text-right">
-<span class="font-spec-numerical text-spec-numerical text-primary font-bold">Rp 185.000</span>
-<span class="text-xs text-secondary font-bold">/ box</span>
-</div>
-</div>
-<div class="flex items-center justify-between text-xs bg-surface-container-lowest px-2 py-1 rounded">
-<span class="text-secondary font-medium">Setara Meter Persegi:</span>
-<span class="font-bold text-on-surface">Rp 128.472 / m²</span>
-</div>
-</div>
-</div>
-<div class="p-space-md pt-0 flex flex-col gap-2">
-<div class="flex items-center gap-2">
-<div class="flex items-center bg-surface-container-low rounded px-2 py-1 h-9">
-<button class="text-secondary hover:text-on-surface font-bold px-1 text-sm">-</button>
-<input class="w-12 text-center bg-transparent text-xs font-bold text-on-surface focus:outline-none" type="number" value="30">
-<button class="text-secondary hover:text-on-surface font-bold px-1 text-sm">+</button>
-</div>
-<button class="flex-1 bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md py-2 px-3 rounded font-bold shadow-sm transition-colors flex items-center justify-center gap-1">
-<span class="material-symbols-outlined text-base">shopping_cart</span>
-                + Keranjang
-              </button>
-</div>
-<button class="w-full bg-surface-container text-on-surface hover:bg-surface-container-high font-label-sm text-label-sm py-1.5 rounded font-bold transition-colors flex items-center justify-center gap-1">
-<span class="material-symbols-outlined text-sm text-secondary">palette</span>
-              Kirim Sampel Gratis ke Kantor Proyek
-            </button>
-</div>
-</div>
-<!-- CARD 4: Bata Ringan Hebel Citicon Tebal 10cm -->
-<div class="bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between overflow-hidden relative group">
-<div class="p-space-md flex flex-col gap-space-xs">
-<div class="flex items-center justify-between">
-<span class="text-xs font-bold text-secondary tracking-widest uppercase">CITICON AAC BLOCK</span>
-<span class="bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm px-2 py-0.5 rounded font-bold flex items-center gap-1">
-                PRESISI TINGGI
-              </span>
-</div>
-<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold group-hover:text-primary transition-colors">
-              Bata Ringan Hebel Citicon AAC Tebal 10 cm (SNI)
-            </h3>
-<p class="font-body-sm text-body-sm text-secondary">SKU: CTC-AAC-100MM | SNI 8640:2018</p>
-<div class="bg-surface-container-low p-2 rounded-lg flex flex-col gap-1 mt-1 text-xs">
-<div class="flex justify-between text-on-surface">
-<span class="text-secondary font-medium">Dimensi Balok:</span>
-<span class="font-bold">60 x 20 x 10 cm</span>
-</div>
-<div class="flex justify-between text-on-surface">
-<span class="text-secondary font-medium">Isi Per 1 Kubik:</span>
-<span class="font-bold">83.33 Keping / m³</span>
-</div>
-<div class="flex justify-between text-on-surface">
-<span class="text-secondary font-medium">Kuat Tekan Rata-rata:</span>
-<span class="font-bold text-tertiary">≥ 4.0 N/mm²</span>
-</div>
-<div class="flex justify-between text-on-surface">
-<span class="text-secondary font-medium">Ketahanan Api:</span>
-<span class="font-bold text-on-surface">Class A1 (4 Jam)</span>
-</div>
-</div>
-<div class="relative w-full h-36 bg-surface-container-low rounded-lg overflow-hidden my-2 flex items-center justify-center">
-<img class="w-full h-full object-cover" data-alt="Stockyard of light grey autoclaved aerated concrete AAC Citicon blocks stacked in neat cubical pallets with strapping bands ready for logistics flatbed delivery." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCE9ElGhOpckxbIMs35vP79OEfZCjMoRXRYfnFbRT1tAfsvuKQYHWuLibIwBl7P-6FfdLaHxqneifHfzNdQGRwfBb87pA0gauosqCUUjxtWnkOFXpVbVQasQ8Iht9dtr1rHnkIJPBg4YdXSXI7lUpMpR1kfQdSb-aDRR62wIJeVKtMpKDtIVns1fwqTDqDelLWwZAl0OzcwmLNHENdFVFdARWx0KucNQYHk9bJQLN9px34DGYnjIhU4">
-<div class="absolute bottom-2 left-2 bg-on-surface/80 backdrop-blur text-white text-[10px] font-bold px-2 py-0.5 rounded">
-                Ready 120 m³ Gudang Cikarang
-              </div>
-</div>
-<div class="flex flex-col gap-1 bg-surface-container/60 p-2 rounded">
-<div class="flex items-baseline justify-between">
-<span class="text-xs text-secondary font-medium">Eceran per Kubik:</span>
-<div class="text-right">
-<span class="font-spec-numerical text-spec-numerical text-primary font-bold">Rp 630.000</span>
-<span class="text-xs text-secondary font-bold">/ m³</span>
-</div>
-</div>
-<div class="flex items-center justify-between text-xs bg-surface-container-lowest px-2 py-1 rounded">
-<span class="text-tertiary font-bold flex items-center gap-1">
-<span class="material-symbols-outlined text-xs">local_shipping</span> 1 Truk CDD (10.8 m³):
-                </span>
-<span class="font-bold text-on-surface">Rp 595.000 / m³</span>
-</div>
-</div>
-</div>
-<div class="p-space-md pt-0 flex flex-col gap-2">
-<div class="flex items-center gap-2">
-<div class="flex items-center bg-surface-container-low rounded px-2 py-1 h-9">
-<button class="text-secondary hover:text-on-surface font-bold px-1 text-sm">-</button>
-<input class="w-12 text-center bg-transparent text-xs font-bold text-on-surface focus:outline-none" type="number" value="11">
-<button class="text-secondary hover:text-on-surface font-bold px-1 text-sm">+</button>
-</div>
-<button class="flex-1 bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md py-2 px-3 rounded font-bold shadow-sm transition-colors flex items-center justify-center gap-1">
-<span class="material-symbols-outlined text-base">shopping_cart</span>
-                + Keranjang
-              </button>
-</div>
-<button class="w-full bg-surface-container text-on-surface hover:bg-surface-container-high font-label-sm text-label-sm py-1.5 rounded font-bold transition-colors flex items-center justify-center gap-1">
-<span class="material-symbols-outlined text-sm text-secondary">view_in_ar</span>
-              Simulasi Luas Dinding Proyek
-            </button>
-</div>
-</div>
-<!-- CARD 5: Baja Ringan Kanal C75 0.75mm BMT SNI -->
-<div class="bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between overflow-hidden relative group">
-<div class="p-space-md flex flex-col gap-space-xs">
-<div class="flex items-center justify-between">
-<span class="text-xs font-bold text-secondary tracking-widest uppercase">ZINCALUME STEEL</span>
-<span class="bg-tertiary-container text-on-tertiary-container font-label-sm text-label-sm px-2 py-0.5 rounded font-bold flex items-center gap-1">
-                G550 HIGH TENSILE
-              </span>
-</div>
-<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold group-hover:text-primary transition-colors">
-              Baja Ringan Kanal C75 Tebal 0.75mm BMT Standar SNI
-            </h3>
-<p class="font-body-sm text-body-sm text-secondary">SKU: BJ-C75-075-6M | SNI 8399:2017</p>
-<div class="bg-surface-container-low p-2 rounded-lg flex flex-col gap-1 mt-1 text-xs">
-<div class="flex justify-between text-on-surface">
-<span class="text-secondary font-medium">Panjang Batang:</span>
-<span class="font-bold">6.0 Meter</span>
-</div>
-<div class="flex justify-between text-on-surface">
-<span class="text-secondary font-medium">Lapisan Proteksi:</span>
-<span class="font-bold">AZ 100 g/m² (Tahan Karat)</span>
-</div>
-<div class="flex justify-between text-on-surface">
-<span class="text-secondary font-medium">Tegangan Tarik:</span>
-<span class="font-bold text-tertiary">550 MPa (Baja Mutu Tinggi)</span>
-</div>
-<div class="flex justify-between text-on-surface">
-<span class="text-secondary font-medium">Kesesuaian Rangka:</span>
-<span class="font-bold text-on-surface">Atap Genteng Metal &amp; Spandek</span>
-</div>
-</div>
-<div class="relative w-full h-36 bg-surface-container-low rounded-lg overflow-hidden my-2 flex items-center justify-center">
-<img class="w-full h-full object-cover" data-alt="Close up profile view of silver galvalume C-channel 75mm cold formed light gauge steel trusses neatly stacked with embossed manufacturer stamp in a modern logistics yard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDE_xk61OHFxMAulDE0-dwtf1uZMR1gwjgdKkYdQzFCh4ETYD62SFV0YomrJ2holUUeOqJPZ35o7bNivyExuSykibr7Zvspre4svUCPm4XJWlHmQtNWs1A8VsgtNkTheN9zAVbxtuFiYBp85OIwE29Wi88zxhOm0UmVAfXo26uxzl-itW6ZHRMqDHYbvuvPqB3UF_-gBLTF0jmCHHCiHrYsF7wNkr3Arvht7vyQUiKZlb3tME0mg7IG">
-<div class="absolute bottom-2 left-2 bg-on-surface/80 backdrop-blur text-white text-[10px] font-bold px-2 py-0.5 rounded">
-                Ready 1.250 Batang
-              </div>
-</div>
-<div class="flex flex-col gap-1 bg-surface-container/60 p-2 rounded">
-<div class="flex items-baseline justify-between">
-<span class="text-xs text-secondary font-medium">Harga Satuan Ecer:</span>
-<div class="text-right">
-<span class="font-spec-numerical text-spec-numerical text-primary font-bold">Rp 88.000</span>
-<span class="text-xs text-secondary font-bold">/ batang</span>
-</div>
-</div>
-<div class="flex items-center justify-between text-xs bg-surface-container-lowest px-2 py-1 rounded">
-<span class="text-tertiary font-bold flex items-center gap-1">
-<span class="material-symbols-outlined text-xs">inventory_2</span> Bundle &gt;200 Batang:
-                </span>
-<span class="font-bold text-on-surface">Rp 82.500 / btg</span>
-</div>
-</div>
-</div>
-<div class="p-space-md pt-0 flex flex-col gap-2">
-<div class="flex items-center gap-2">
-<div class="flex items-center bg-surface-container-low rounded px-2 py-1 h-9">
-<button class="text-secondary hover:text-on-surface font-bold px-1 text-sm">-</button>
-<input class="w-12 text-center bg-transparent text-xs font-bold text-on-surface focus:outline-none" type="number" value="50">
-<button class="text-secondary hover:text-on-surface font-bold px-1 text-sm">+</button>
-</div>
-<button class="flex-1 bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md py-2 px-3 rounded font-bold shadow-sm transition-colors flex items-center justify-center gap-1">
-<span class="material-symbols-outlined text-base">shopping_cart</span>
-                + Keranjang
-              </button>
-</div>
-<button class="w-full bg-surface-container text-on-surface hover:bg-surface-container-high font-label-sm text-label-sm py-1.5 rounded font-bold transition-colors flex items-center justify-center gap-1">
-<span class="material-symbols-outlined text-sm text-secondary">shield</span>
-              Garansi Anti Karat 15 Tahun
-            </button>
-</div>
-</div>
-<!-- CARD 6: Cat Pelapis Anti Bocor Aquaproof 20 Kg -->
-<div class="bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between overflow-hidden relative group">
-<div class="p-space-md flex flex-col gap-space-xs">
-<div class="flex items-center justify-between">
-<span class="text-xs font-bold text-secondary tracking-widest uppercase">AQUAPROOF INDONESIA</span>
-<span class="bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm px-2 py-0.5 rounded font-bold flex items-center gap-1">
-                ELASTIS 500-600%
-              </span>
-</div>
-<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold group-hover:text-primary transition-colors">
-              Cat Pelapis Anti Bocor Aquaproof 20 Kg (Pail Besar)
-            </h3>
-<p class="font-body-sm text-body-sm text-secondary">SKU: AQP-GREY-20KG | ISO 9001:2015</p>
-<div class="bg-surface-container-low p-2 rounded-lg flex flex-col gap-1 mt-1 text-xs">
-<div class="flex justify-between text-on-surface">
-<span class="text-secondary font-medium">Kemasan Produk:</span>
-<span class="font-bold">Pail Segel 20 Kilogram</span>
-</div>
-<div class="flex justify-between text-on-surface">
-<span class="text-secondary font-medium">Daya Sebar Rata-rata:</span>
-<span class="font-bold">20 m² (2 lapis pelapisan)</span>
-</div>
-<div class="flex justify-between text-on-surface">
-<span class="text-secondary font-medium">Ketahanan Cuaca:</span>
-<span class="font-bold text-tertiary">UV Resistant &amp; Anti Jamur</span>
-</div>
-<div class="flex justify-between text-on-surface">
-<span class="text-secondary font-medium">Varian Warna:</span>
-<span class="font-bold text-on-surface">Abu-Abu / Transparan / Hitam</span>
-</div>
-</div>
-<div class="relative w-full h-36 bg-surface-container-low rounded-lg overflow-hidden my-2 flex items-center justify-center">
-<img class="w-full h-full object-cover" data-alt="Industrial 20kg plastic pails of professional waterproofing elastomeric coating stacked neatly on wooden logistics pallets in a hardware warehouse distributor." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKkKSiq3AiWsgS9heCEXrzBTF5QHRcWKm2PHyQiF0cPZMng_o4tLN0B1O8aApTai6n-N7AV8U8RLl9DS8QE12lSLglUq7F5R8G1FRcSQ_UoPWc43RqGRRsW3pMisdpZ5ueZcEwzzDZxLVAUR8tIOJC2A7FA3qV5l6PG02NIEi5hZC14Ux0gWhcwyfInA2Y3fri39cXyEgKO1ZV7cLS-o4oWZ98IUOtfWWup0wO9277ByQNnPETvF6i">
-<div class="absolute bottom-2 left-2 bg-on-surface/80 backdrop-blur text-white text-[10px] font-bold px-2 py-0.5 rounded">
-                Ready 180 Pail di Gudang
-              </div>
-</div>
-<div class="flex flex-col gap-1 bg-surface-container/60 p-2 rounded">
-<div class="flex items-baseline justify-between">
-<span class="text-xs text-secondary font-medium">Harga Satuan Pail:</span>
-<div class="text-right">
-<span class="font-spec-numerical text-spec-numerical text-primary font-bold">Rp 890.000</span>
-<span class="text-xs text-secondary font-bold">/ pail</span>
-</div>
-</div>
-<div class="flex items-center justify-between text-xs bg-surface-container-lowest px-2 py-1 rounded">
-<span class="text-tertiary font-bold flex items-center gap-1">
-<span class="material-symbols-outlined text-xs">local_shipping</span> Grosir &gt;10 Pail:
-                </span>
-<span class="font-bold text-on-surface">Rp 845.000 / pail</span>
-</div>
-</div>
-</div>
-<div class="p-space-md pt-0 flex flex-col gap-2">
-<div class="flex items-center gap-2">
-<div class="flex items-center bg-surface-container-low rounded px-2 py-1 h-9">
-<button class="text-secondary hover:text-on-surface font-bold px-1 text-sm">-</button>
-<input class="w-12 text-center bg-transparent text-xs font-bold text-on-surface focus:outline-none" type="number" value="6">
-<button class="text-secondary hover:text-on-surface font-bold px-1 text-sm">+</button>
-</div>
-<button class="flex-1 bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md py-2 px-3 rounded font-bold shadow-sm transition-colors flex items-center justify-center gap-1">
-<span class="material-symbols-outlined text-base">shopping_cart</span>
-                + Keranjang
-              </button>
-</div>
-<button class="w-full bg-surface-container text-on-surface hover:bg-surface-container-high font-label-sm text-label-sm py-1.5 rounded font-bold transition-colors flex items-center justify-center gap-1">
-<span class="material-symbols-outlined text-sm text-secondary">handyman</span>
-              Download Metode Kerja (Method Statement)
-            </button>
-</div>
-</div>
+@forelse ($products as $product)
+@include('partials.product-card', ['product' => $product])
+@empty
+<div class="col-span-full bg-surface-container-lowest rounded-xl shadow-sm p-space-lg text-center">
+<span class="material-symbols-outlined text-4xl text-secondary">search_off</span>
+<p class="font-body-md text-body-md text-secondary mt-2">Tidak ada material yang cocok dengan filter Anda.</p>
+<a class="text-primary font-bold" href="{{ route('catalog.index') }}">Reset filter</a>
+</div>
+@endforelse
 </div>
 <!-- Pagination Component -->
 <div class="w-full bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col sm:flex-row items-center justify-between gap-space-sm mt-space-sm">
 <span class="font-body-sm text-body-sm text-secondary">
-          Menampilkan <span class="font-bold text-on-surface">1 - 6</span> dari <span class="font-bold text-on-surface">148</span> material konstruksi
-        </span>
+Menampilkan <span class="font-bold text-on-surface">{{ $products->firstItem() ?? 0 }} - {{ $products->lastItem() ?? 0 }}</span> dari <span class="font-bold text-on-surface">{{ $products->total() }}</span> material konstruksi
+</span>
+@if ($products->hasPages())
 <div class="flex items-center gap-1">
-<button class="w-9 h-9 flex items-center justify-center rounded bg-surface-container-low text-secondary hover:text-on-surface cursor-pointer">
+<a class="w-9 h-9 flex items-center justify-center rounded bg-surface-container-low text-secondary hover:text-on-surface {{ $products->onFirstPage() ? 'opacity-40 pointer-events-none' : '' }}" href="{{ $products->previousPageUrl() ?? '#' }}">
 <span class="material-symbols-outlined text-sm">chevron_left</span>
-</button>
-<button class="w-9 h-9 flex items-center justify-center rounded bg-primary text-on-primary font-bold text-xs shadow-sm">1</button>
-<button class="w-9 h-9 flex items-center justify-center rounded bg-surface-container-low hover:bg-surface-container text-on-surface font-bold text-xs">2</button>
-<button class="w-9 h-9 flex items-center justify-center rounded bg-surface-container-low hover:bg-surface-container text-on-surface font-bold text-xs">3</button>
+</a>
+@php($lastShown = 0)
+@foreach ($products->getUrlRange(1, $products->lastPage()) as $page => $url)
+@if ($page !== 1 && $page !== $products->lastPage() && abs($page - $products->currentPage()) > 1)
+@continue
+@endif
+@if ($page - $lastShown > 1)
 <span class="px-2 text-secondary font-bold">...</span>
-<button class="w-9 h-9 flex items-center justify-center rounded bg-surface-container-low hover:bg-surface-container text-on-surface font-bold text-xs">25</button>
-<button class="w-9 h-9 flex items-center justify-center rounded bg-surface-container-low text-secondary hover:text-on-surface cursor-pointer">
+@endif
+<a class="w-9 h-9 flex items-center justify-center rounded font-bold text-xs {{ $page === $products->currentPage() ? 'bg-primary text-on-primary shadow-sm' : 'bg-surface-container-low hover:bg-surface-container text-on-surface' }}" href="{{ $url }}">{{ $page }}</a>
+@php($lastShown = $page)
+@endforeach
+<a class="w-9 h-9 flex items-center justify-center rounded bg-surface-container-low text-secondary hover:text-on-surface {{ $products->hasMorePages() ? '' : 'opacity-40 pointer-events-none' }}" href="{{ $products->nextPageUrl() ?? '#' }}">
 <span class="material-symbols-outlined text-sm">chevron_right</span>
-</button>
+</a>
+</div>
+@endif
 </div>
 </div>
-</div>
+</main>
 </main>
 <!-- BOTTOM B2B QUOTATION CALLOUT & BOQ UPLOAD -->
 <section class="w-full bg-inverse-surface text-inverse-on-surface py-space-xl mt-space-lg">

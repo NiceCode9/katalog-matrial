@@ -2,10 +2,20 @@
 
 namespace Tests\Feature;
 
+use Database\Seeders\CatalogSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class TemplateMarkupTest extends TestCase
 {
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->seed(CatalogSeeder::class);
+    }
+
     public function test_home_has_hero_and_mini_calculator(): void
     {
         $this->get('/')->assertOk()
