@@ -1,4 +1,52 @@
+# KaryaMaterial
+
+Katalog material bangunan B2B: katalog publik, keranjang proyek berbasis session, RFQ dengan upload BoQ, kalkulator material, price list PDF, dan panel admin Filament. Tidak ada checkout, pembayaran online, akun pelanggan, atau reservasi stok.
+
+## Requirement
+
+- PHP 8.3 dengan ekstensi standar Laravel (pdo, mbstring, gd, fileinfo, dom)
+- Composer 2
+- Node.js 20+ dan npm
+- MySQL 8 untuk produksi (SQLite untuk lokal/test)
+
+## Instalasi Lokal
+
+```bash
+composer install
+npm ci
+cp .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+php artisan storage:link
+npm run build
+php artisan serve
+```
+
+Seeder membuat data demo katalog, kalkulator, konten, dan satu akun admin. Atur kredensial admin lewat environment sebelum seeding:
+
+```env
+ADMIN_EMAIL=admin@karyamaterial.test
+ADMIN_PASSWORD=password
+```
+
+Panel admin: `/admin`.
+
+## Produksi
+
+1. Salin `.env.example` menjadi `.env`, isi `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL`, koneksi MySQL, dan konfigurasi mail.
+2. Jalankan `composer install --no-dev --optimize-autoloader`, `npm ci && npm run build`, lalu `php artisan migrate --force --seed`.
+3. Jalankan `php artisan storage:link`.
+4. Pastikan `storage/` dan `bootstrap/cache/` dapat ditulis web server.
+5. Ganti password admin default dan atur `rfq_email` serta `whatsapp` di panel **Pengaturan Situs**.
+6. Jika memakai queue, jalankan worker dan cron `php artisan schedule:run`.
+7. Backup rutin: database, `storage/app/public`, dan `storage/app/private/boq`.
+
+File BoQ disimpan di disk privat (`storage/app/private/boq`) dan hanya dapat diunduh admin melalui route `/admin/inquiries/{inquiry}/boq`. Jangan memindahkannya ke disk publik.
+
+---
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+
 
 <p align="center">
 <a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
