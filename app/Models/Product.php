@@ -52,9 +52,14 @@ class Product extends Model
         return $this->belongsTo(Unit::class, 'sell_unit_id');
     }
 
-    public function specs(): HasMany
+    public function productSpecs(): HasMany
     {
         return $this->hasMany(ProductSpec::class);
+    }
+
+    public function specs(): HasMany
+    {
+        return $this->productSpecs();
     }
 
     public function priceTiers(): HasMany
