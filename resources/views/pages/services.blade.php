@@ -124,86 +124,23 @@
         </p>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
-<!-- Benefit Card 1 -->
+@foreach ($benefits as $benefit)
 <div class="bg-surface-container-lowest p-space-lg rounded shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
 <div>
 <div class="w-12 h-12 rounded bg-primary-fixed text-on-primary-fixed flex items-center justify-center mb-space-md">
-<span class="material-symbols-outlined text-2xl">account_balance_wallet</span>
+<span class="material-symbols-outlined text-2xl">{{ $benefit->icon ?: 'handshake' }}</span>
 </div>
-<div class="inline-block bg-primary text-on-primary font-label-sm text-label-sm px-2 py-0.5 rounded font-bold uppercase mb-space-xs">
-              Plafon s/d 2 Miliar
-            </div>
-<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold mb-space-xs">
-              Fasilitas Pembayaran Tempo (TOP)
-            </h3>
-<p class="font-body-md text-body-md text-on-surface-variant">
-              Fleksibilitas Term of Payment 14, 30, hingga 60 hari kerja dengan proses verifikasi legalitas cepat untuk kontraktor berkualifikasi.
-            </p>
+@if ($benefit->badge)
+<div class="inline-block bg-primary text-on-primary font-label-sm text-label-sm px-2 py-0.5 rounded font-bold uppercase mb-space-xs">{{ $benefit->badge }}</div>
+@endif
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold mb-space-xs">{{ $benefit->title }}</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">{{ $benefit->description }}</p>
 </div>
-<div class="mt-space-md pt-space-sm bg-surface-container-low p-space-xs rounded font-label-sm text-label-sm text-secondary">
-<span class="font-bold text-on-surface">Syarat:</span> SIUP / NIB &amp; Surat Kontrak Proyek SPK
-          </div>
+@if ($benefit->footnote)
+<div class="mt-space-md pt-space-sm bg-surface-container-low p-space-xs rounded font-label-sm text-label-sm text-secondary">{{ $benefit->footnote }}</div>
+@endif
 </div>
-<!-- Benefit Card 2 -->
-<div class="bg-surface-container-lowest p-space-lg rounded shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
-<div>
-<div class="w-12 h-12 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center mb-space-md">
-<span class="material-symbols-outlined text-2xl">support_agent</span>
-</div>
-<div class="inline-block bg-inverse-surface text-inverse-on-surface font-label-sm text-label-sm px-2 py-0.5 rounded font-bold uppercase mb-space-xs">
-              1-on-1 Dedicated
-            </div>
-<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold mb-space-xs">
-              Dedicated Project Specialist
-            </h3>
-<p class="font-body-md text-body-md text-on-surface-variant">
-              Satu technical account manager khusus yang menangani kalkulasi BoQ, locking harga tender jangka panjang, dan jadwal pengiriman harian.
-            </p>
-</div>
-<div class="mt-space-md pt-space-sm bg-surface-container-low p-space-xs rounded font-label-sm text-label-sm text-secondary">
-<span class="font-bold text-on-surface">Fitur:</span> Direct WhatsApp priority line 24/7
-          </div>
-</div>
-<!-- Benefit Card 3 -->
-<div class="bg-surface-container-lowest p-space-lg rounded shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
-<div>
-<div class="w-12 h-12 rounded bg-tertiary-container text-on-tertiary-container flex items-center justify-center mb-space-md">
-<span class="material-symbols-outlined text-2xl">fact_check</span>
-</div>
-<div class="inline-block bg-tertiary-container text-on-tertiary-container font-label-sm text-label-sm px-2 py-0.5 rounded font-bold uppercase mb-space-xs">
-              Audit &amp; Legal Ready
-            </div>
-<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold mb-space-xs">
-              Dokumen Teknis &amp; Legal Lengkap
-            </h3>
-<p class="font-body-md text-body-md text-on-surface-variant">
-              Disertai Mill Test Certificate (MTC), sertifikat uji tarik baja laboratorium independen, uji slump/tekan semen, serta e-Faktur Pajak PPN 11%.
-            </p>
-</div>
-<div class="mt-space-md pt-space-sm bg-surface-container-low p-space-xs rounded font-label-sm text-label-sm text-secondary">
-<span class="font-bold text-on-surface">Lampiran:</span> Siap masuk berkas as-built drawing BPK/Konsultan
-          </div>
-</div>
-<!-- Benefit Card 4 -->
-<div class="bg-surface-container-lowest p-space-lg rounded shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
-<div>
-<div class="w-12 h-12 rounded bg-surface-variant text-on-surface flex items-center justify-center mb-space-md">
-<span class="material-symbols-outlined text-2xl">local_shipping</span>
-</div>
-<div class="inline-block bg-secondary text-on-secondary font-label-sm text-label-sm px-2 py-0.5 rounded font-bold uppercase mb-space-xs">
-              JIT Delivery
-            </div>
-<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold mb-space-xs">
-              Manajemen Logistik &amp; Drop Bertahap
-            </h3>
-<p class="font-body-md text-body-md text-on-surface-variant">
-              Pengiriman terjadwal Just-in-Time menyesuaikan milestone site: tahap pondasi, struktur balok, hingga finishing arsitektural tanpa menumpuk di site.
-            </p>
-</div>
-<div class="mt-space-md pt-space-sm bg-surface-container-low p-space-xs rounded font-label-sm text-label-sm text-secondary">
-<span class="font-bold text-on-surface">Armada:</span> Tronton Crane siap bongkar langsung di lantai kerja
-          </div>
-</div>
+@endforeach
 </div>
 </div>
 </section>
@@ -245,46 +182,18 @@
 <div class="lg:col-span-6 bg-surface-container-low p-space-lg rounded-lg">
 <span class="font-label-sm text-label-sm text-secondary uppercase font-bold tracking-widest block mb-space-sm">Standar &amp; Akreditasi Lembaga Resmi</span>
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+@foreach ($certifications as $certification)
 <div class="bg-surface-container-lowest p-space-md rounded shadow-sm">
 <div class="flex items-center gap-space-sm mb-space-xs">
-<div class="w-8 h-8 rounded bg-tertiary-container text-on-tertiary-container flex items-center justify-center font-bold font-label-md text-label-md">SNI</div>
+<div class="w-8 h-8 rounded bg-tertiary-container text-on-tertiary-container flex items-center justify-center font-bold font-label-md text-label-md">{{ $certification->code }}</div>
 <div>
-<span class="font-headline-sm text-headline-sm font-bold text-on-surface block">SNI 2052:2017</span>
-<span class="font-body-sm text-body-sm text-tertiary font-bold">Besi Baja Tulangan Beton</span>
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface block">{{ $certification->title }}</span>
+<span class="font-body-sm text-body-sm text-tertiary font-bold">{{ $certification->subtitle }}</span>
 </div>
 </div>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Besi beton ulir (BjTS) dan polos (BjTP) dengan toleransi presisi standar ketat Badan Standardisasi Nasional.</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">{{ $certification->description }}</p>
 </div>
-<div class="bg-surface-container-lowest p-space-md rounded shadow-sm">
-<div class="flex items-center gap-space-sm mb-space-xs">
-<div class="w-8 h-8 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold font-label-md text-label-md">ISO</div>
-<div>
-<span class="font-headline-sm text-headline-sm font-bold text-on-surface block">ISO 9001:2015</span>
-<span class="font-body-sm text-body-sm text-secondary font-bold">Sistem Manajemen Mutu</span>
-</div>
-</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Standardisasi pengadaan, penyimpanan bebas karat, dan kepatuhan sistem pergudangan terintegrasi.</p>
-</div>
-<div class="bg-surface-container-lowest p-space-md rounded shadow-sm">
-<div class="flex items-center gap-space-sm mb-space-xs">
-<div class="w-8 h-8 rounded bg-surface-variant text-on-surface flex items-center justify-center font-bold font-label-md text-label-md">KAN</div>
-<div>
-<span class="font-headline-sm text-headline-sm font-bold text-on-surface block">Akreditasi KAN</span>
-<span class="font-body-sm text-body-sm text-primary font-bold">Komite Akreditasi Nasional</span>
-</div>
-</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Laporan uji kekuatan tekan beton dan kuat tarik baja dari laboratorium penguji terakreditasi.</p>
-</div>
-<div class="bg-surface-container-lowest p-space-md rounded shadow-sm">
-<div class="flex items-center gap-space-sm mb-space-xs">
-<div class="w-8 h-8 rounded bg-primary-fixed text-on-primary-fixed flex items-center justify-center font-bold font-label-md text-label-md">DJP</div>
-<div>
-<span class="font-headline-sm text-headline-sm font-bold text-on-surface block">Faktur Pajak Sah</span>
-<span class="font-body-sm text-body-sm text-on-surface font-bold">Kepatuhan Pajak 100%</span>
-</div>
-</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Penerbitan e-Faktur resmi PPN 11% tercatat di DJP untuk kelancaran laporan pajak badan usaha PT / CV Anda.</p>
-</div>
+@endforeach
 </div>
 </div>
 </div>
@@ -298,54 +207,19 @@
 <span class="font-body-sm text-body-sm text-secondary mt-2 sm:mt-0">Tersedia pelacakan GPS armada secara real-time ke penanggung jawab site.</span>
 </div>
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
-<!-- Fleet 1 -->
+@foreach ($fleets as $fleet)
 <div class="bg-surface-container-low p-space-md rounded shadow-sm">
 <div class="h-32 bg-surface-container rounded mb-space-sm flex items-center justify-center text-secondary">
-<span class="material-symbols-outlined text-5xl">local_shipping</span>
+<span class="material-symbols-outlined text-5xl">{{ $fleet->icon ?: 'local_shipping' }}</span>
 </div>
 <div class="flex items-center justify-between mb-1">
-<span class="font-headline-sm text-headline-sm font-bold text-on-surface">Pickup L300 Box/Bak</span>
-<span class="font-label-sm text-label-sm bg-surface-container-highest px-2 py-0.5 rounded font-bold">1 - 2 Ton</span>
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">{{ $fleet->name }}</span>
+<span class="font-label-sm text-label-sm bg-surface-container-highest px-2 py-0.5 rounded font-bold">{{ $fleet->capacity_label }}</span>
 </div>
-<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-xs">Ideal untuk proyek renovasi kavling permukiman perkotaan dan gang sempit.</p>
-<span class="font-label-sm text-label-sm text-secondary font-bold block">Aplikasi: Cat, Perkakas, Mortar, Keramik</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-xs">{{ $fleet->description }}</p>
+<span class="font-label-sm text-label-sm text-secondary font-bold block">Aplikasi: {{ $fleet->application }}</span>
 </div>
-<!-- Fleet 2 -->
-<div class="bg-surface-container-low p-space-md rounded shadow-sm">
-<div class="h-32 bg-surface-container rounded mb-space-sm flex items-center justify-center text-secondary">
-<span class="material-symbols-outlined text-5xl">airport_shuttle</span>
-</div>
-<div class="flex items-center justify-between mb-1">
-<span class="font-headline-sm text-headline-sm font-bold text-on-surface">Truk Engkel (4 Roda)</span>
-<span class="font-label-sm text-label-sm bg-surface-container-highest px-2 py-0.5 rounded font-bold">3 - 4 Ton</span>
-</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-xs">Leluasa bermanuver di cluster perumahan dan jalan lingkungan sekunder.</p>
-<span class="font-label-sm text-label-sm text-secondary font-bold block">Aplikasi: Pasir 4 m³, 80 Sak Semen, Bata Ringan</span>
-</div>
-<!-- Fleet 3 -->
-<div class="bg-surface-container-low p-space-md rounded shadow-sm">
-<div class="h-32 bg-surface-container rounded mb-space-sm flex items-center justify-center text-secondary">
-<span class="material-symbols-outlined text-5xl">rv_hookup</span>
-</div>
-<div class="flex items-center justify-between mb-1">
-<span class="font-headline-sm text-headline-sm font-bold text-on-surface">Truk CDD (6 Roda)</span>
-<span class="font-label-sm text-label-sm bg-surface-container-highest px-2 py-0.5 rounded font-bold">8 - 10 Ton</span>
-</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-xs">Standar pengiriman proyek komersial, ruko, gedung kantor, dan pergudangan.</p>
-<span class="font-label-sm text-label-sm text-secondary font-bold block">Aplikasi: Besi Beton 12m, Semen 200 Sak, Baja Ringan</span>
-</div>
-<!-- Fleet 4 -->
-<div class="bg-surface-container-low p-space-md rounded shadow-sm">
-<div class="h-32 bg-surface-container rounded mb-space-sm flex items-center justify-center text-secondary">
-<span class="material-symbols-outlined text-5xl">precision_manufacturing</span>
-</div>
-<div class="flex items-center justify-between mb-1">
-<span class="font-headline-sm text-headline-sm font-bold text-on-surface">Tronton Crane (10 Roda)</span>
-<span class="font-label-sm text-label-sm bg-primary text-on-primary px-2 py-0.5 rounded font-bold">25 - 30 Ton</span>
-</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-xs">Dilengkapi lengan crane hidrolik untuk bongkar muat beban berat tanpa kuli manual.</p>
-<span class="font-label-sm text-label-sm text-secondary font-bold block">Aplikasi: Wiremesh Roll, Besi Ulir Jumbo, Precast</span>
-</div>
+@endforeach
 </div>
 </div>
 </div>
@@ -368,123 +242,38 @@
         </div>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
-<!-- Project 1 -->
+@foreach ($projects as $project)
 <div class="bg-surface-container-lowest rounded-lg overflow-hidden shadow-sm flex flex-col justify-between">
 <div>
 <div class="relative h-56 w-full">
-<img class="w-full h-full object-cover" data-alt="A modern high-rise residential apartment building construction site in BSD City Indonesia, showing reinforced concrete core, safety nets, heavy cranes lifting steel rebar cages on an active bright day, architectural photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtbSGOmAixFIe-x4wnTWyqXjgMWBzYJE0Pm9HDzlVIXUM_Ml-mYrzSaN36-KrMyJTh9h6cY1UKf5iaNr_r4DPzlc0ZcLFz4gHU_uhT1iNmtMs80HBUPLZATXOlJ9WOpfWGzeuxJtFxxqoibdby1XSW7KVIPP3vSx7GGD8cskUc2BWyFrTgOQ1Tic9uWmfcIxQcpgdMFVysO7_wRQOl6D_BPh8UPT7AHGfuDIl5e7P1vyBvHQMVsNya">
-<div class="absolute top-3 left-3 bg-inverse-surface/90 text-inverse-on-surface font-label-sm text-label-sm px-2 py-1 rounded">
-                Selesai Tepat Waktu
-              </div>
+@if ($project->image)
+<img class="w-full h-full object-cover" src="{{ $project->image }}" alt="{{ $project->title }}">
+@endif
+<div class="absolute top-3 left-3 bg-inverse-surface/90 text-inverse-on-surface font-label-sm text-label-sm px-2 py-1 rounded">{{ $project->status_label }}</div>
 </div>
 <div class="p-space-md">
-<span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-wider">High-Rise Residential</span>
-<h3 class="font-headline-md text-headline-md font-bold text-on-surface mt-1 mb-space-xs">
-                Apartemen Grand Tower BSD City
-              </h3>
-<p class="font-body-md text-body-md text-on-surface-variant mb-space-sm">
-                Penyediaan material struktur kolom dan pelat lantai secara kontinu tanpa penundaan pengecoran cor mix design tinggi.
-              </p>
+<span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-wider">{{ $project->category }}</span>
+<h3 class="font-headline-md text-headline-md font-bold text-on-surface mt-1 mb-space-xs">{{ $project->title }}</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-sm">{{ $project->description }}</p>
 <div class="bg-surface-container-low p-space-sm rounded space-y-1">
+@foreach ($project->specs ?? [] as $spec)
 <div class="flex justify-between font-body-sm text-body-sm">
-<span class="text-secondary">Volume Besi Beton:</span>
-<span class="font-bold text-on-surface">450 Ton (SNI Ulir 16-25mm)</span>
+<span class="text-secondary">{{ $spec['label'] ?? '' }}:</span>
+<span class="font-bold text-on-surface">{{ $spec['value'] ?? '' }}</span>
 </div>
-<div class="flex justify-between font-body-sm text-body-sm">
-<span class="text-secondary">Semen Struktural:</span>
-<span class="font-bold text-on-surface">12.000 Sak PCC 50kg</span>
-</div>
-<div class="flex justify-between font-body-sm text-body-sm">
-<span class="text-secondary">Durasi Kontrak:</span>
-<span class="font-bold text-on-surface">8 Bulan Bertahap</span>
+@endforeach
 </div>
 </div>
 </div>
-</div>
+@if ($project->footer_note)
 <div class="px-space-md pb-space-md">
 <span class="font-label-sm text-label-sm text-tertiary font-bold flex items-center gap-1">
-<span class="material-symbols-outlined text-base">check_circle</span> 100% Lulus Uji Tarik Baja Lab Independen
-            </span>
+<span class="material-symbols-outlined text-base">check_circle</span> {{ $project->footer_note }}
+</span>
 </div>
+@endif
 </div>
-<!-- Project 2 -->
-<div class="bg-surface-container-lowest rounded-lg overflow-hidden shadow-sm flex flex-col justify-between">
-<div>
-<div class="relative h-56 w-full">
-<img class="w-full h-full object-cover" data-alt="Massive logistics warehouse and industrial factory construction in KIIC Karawang with structural steel portal frames, insulated roofing installation, concrete slab flooring, bright industrial lighting, professional engineering angle." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0o28npNDukbTCPNo5DkMxzWkD3923BxuWY_3HgtKsmwopgJ_4aTAa0sckPuehTcQcihjZMX1X2kNGzx14UE3d1w1B7cZfPACl67Vk91evPDusS1nNYJFT3E8GkLRMpewYjYrFeqszLlzoTYAXWF6nddiSjqbg-QTz2a5LFqcp1EGS_lVxID3Pk3phOL_NXMfXVweisQlen-OpEDbNRtId2KF_5GOy0vrd3jA5DIzAFcndAJ87LFLY">
-<div class="absolute top-3 left-3 bg-tertiary-container text-on-tertiary-container font-label-sm text-label-sm px-2 py-1 rounded font-bold uppercase">
-                Proyek Berjalan
-              </div>
-</div>
-<div class="p-space-md">
-<span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-wider">Industrial Warehouse Hub</span>
-<h3 class="font-headline-md text-headline-md font-bold text-on-surface mt-1 mb-space-xs">
-                Kawasan Industri KIIC Karawang
-              </h3>
-<p class="font-body-md text-body-md text-on-surface-variant mb-space-sm">
-                Pengadaan sistem atap bentang lebar, gording CNP galvanis, dan spandek anti-korosi dengan proteksi cuaca ekstrem pesisir industri.
-              </p>
-<div class="bg-surface-container-low p-space-sm rounded space-y-1">
-<div class="flex justify-between font-body-sm text-body-sm">
-<span class="text-secondary">Luas Spandek &amp; Insulasi:</span>
-<span class="font-bold text-on-surface">28.000 m² (0.45mm Zincalume)</span>
-</div>
-<div class="flex justify-between font-body-sm text-body-sm">
-<span class="text-secondary">Rangka Baja Ringan:</span>
-<span class="font-bold text-on-surface">1.800 Batang Kanal C SNI</span>
-</div>
-<div class="flex justify-between font-body-sm text-body-sm">
-<span class="text-secondary">Metode Pengiriman:</span>
-<span class="font-bold text-on-surface">Fleet Tronton 10 Roda</span>
-</div>
-</div>
-</div>
-</div>
-<div class="px-space-md pb-space-md">
-<span class="font-label-sm text-label-sm text-tertiary font-bold flex items-center gap-1">
-<span class="material-symbols-outlined text-base">check_circle</span> Garansi Korosi Pabrikan 15 Tahun
-            </span>
-</div>
-</div>
-<!-- Project 3 -->
-<div class="bg-surface-container-lowest rounded-lg overflow-hidden shadow-sm flex flex-col justify-between">
-<div>
-<div class="relative h-56 w-full">
-<img class="w-full h-full object-cover" data-alt="Public hospital wing and medical center expansion in West Java, featuring clean architectural facade framing, drywall partitioning installation, acoustic ceiling tiles, clean construction environment, daytime photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0oP9a83awG6Rm0BjqzcrC5_C0K39nhLqke98UQ2Hy_ophx_mcmwQlu9rycZkz46qxEUt-pTCTmdmEB3h_T7i7DRqi0QJTwbPsONuGCVY5qgfdkXSUFrN8n0MnmlRbOYxIENJ5BUF_1Hjed_Q0Rro9vohdDOG3x_JF5cfcabc8PK3V4CQXO2TNAOq1j09I-LAx_7HqomHrmGq8hIJaecv4iC-36bfKmk8pbGXBwtEKZxy1Gn-XaU9K">
-<div class="absolute top-3 left-3 bg-inverse-surface/90 text-inverse-on-surface font-label-sm text-label-sm px-2 py-1 rounded">
-                Selesai Tepat Waktu
-              </div>
-</div>
-<div class="p-space-md">
-<span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-wider">Infrastruktur Kesehatan</span>
-<h3 class="font-headline-md text-headline-md font-bold text-on-surface mt-1 mb-space-xs">
-                RSUD &amp; Gedung Layanan Publik Jawa Barat
-              </h3>
-<p class="font-body-md text-body-md text-on-surface-variant mb-space-sm">
-                Material interior standar higienis rumah sakit, dinding hebel presisi, plester acian anti-retak, dan granit heavy duty antislip.
-              </p>
-<div class="bg-surface-container-low p-space-sm rounded space-y-1">
-<div class="flex justify-between font-body-sm text-body-sm">
-<span class="text-secondary">Bata Ringan AAC:</span>
-<span class="font-bold text-on-surface">620 m³ Presisi Grade A</span>
-</div>
-<div class="flex justify-between font-body-sm text-body-sm">
-<span class="text-secondary">Mortar Instan:</span>
-<span class="font-bold text-on-surface">3.400 Sak Perekat &amp; Acian</span>
-</div>
-<div class="flex justify-between font-body-sm text-body-sm">
-<span class="text-secondary">PPN &amp; Legal:</span>
-<span class="font-bold text-on-surface">Faktur Pajak BUMN/Pemda</span>
-</div>
-</div>
-</div>
-</div>
-<div class="px-space-md pb-space-md">
-<span class="font-label-sm text-label-sm text-tertiary font-bold flex items-center gap-1">
-<span class="material-symbols-outlined text-base">check_circle</span> Audit BPK &amp; Konsultan Pengawas Lolos Murni
-            </span>
-</div>
-</div>
+@endforeach
 </div>
 </div>
 </section>
@@ -539,101 +328,7 @@
 </div>
 <!-- Form Right: RFQ Form Input -->
 <div class="lg:col-span-7 bg-surface-container-lowest p-space-lg rounded-lg shadow-md">
-<form class="space-y-space-md" id="rfq-form">
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
-<div>
-<label class="block font-label-md text-label-md text-on-surface font-bold mb-1">Nama Perusahaan / PT / CV <span class="text-error">*</span></label>
-<input class="w-full h-11 px-3 bg-surface-container-low rounded border-none text-on-surface placeholder:text-secondary font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Contoh: PT Bangun Mandiri Jaya" required="" type="text">
-</div>
-<div>
-<label class="block font-label-md text-label-md text-on-surface font-bold mb-1">Nama Penanggung Jawab / PIC <span class="text-error">*</span></label>
-<input class="w-full h-11 px-3 bg-surface-container-low rounded border-none text-on-surface placeholder:text-secondary font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Contoh: Ir. Hendra Saputra" required="" type="text">
-</div>
-</div>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
-<div>
-<label class="block font-label-md text-label-md text-on-surface font-bold mb-1">Nomor WhatsApp Aktif <span class="text-error">*</span></label>
-<div class="flex">
-<span class="inline-flex items-center px-3 bg-surface-container text-secondary font-label-md text-label-md rounded-l">+62</span>
-<input class="w-full h-11 px-3 bg-surface-container-low rounded-r border-none text-on-surface placeholder:text-secondary font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary" placeholder="812-3456-7890" required="" type="tel">
-</div>
-</div>
-<div>
-<label class="block font-label-md text-label-md text-on-surface font-bold mb-1">Email Resmi Perusahaan <span class="text-error">*</span></label>
-<input class="w-full h-11 px-3 bg-surface-container-low rounded border-none text-on-surface placeholder:text-secondary font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary" placeholder="procurement@perusahaan.co.id" required="" type="email">
-</div>
-</div>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
-<div>
-<label class="block font-label-md text-label-md text-on-surface font-bold mb-1">Nama &amp; Lokasi Proyek <span class="text-error">*</span></label>
-<input class="w-full h-11 px-3 bg-surface-container-low rounded border-none text-on-surface placeholder:text-secondary font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Contoh: Gedung Ruko 4 Lantai, Serpong" required="" type="text">
-</div>
-<div>
-<label class="block font-label-md text-label-md text-on-surface font-bold mb-1">Estimasi Nilai Pengadaan Material</label>
-<select class="w-full h-11 px-3 bg-surface-container-low rounded border-none text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary">
-<option>&lt; Rp 100 Juta</option>
-<option>Rp 100 Juta - Rp 500 Juta</option>
-<option selected="">Rp 500 Juta - Rp 2 Miliar</option>
-<option>&gt; Rp 2 Miliar (Enterprise Scale)</option>
-</select>
-</div>
-</div>
-<div>
-<label class="block font-label-md text-label-md text-on-surface font-bold mb-1">Kebutuhan Fasilitas Pembayaran</label>
-<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-xs">
-<label class="flex items-center gap-space-xs p-space-xs bg-surface-container-low rounded cursor-pointer hover:bg-surface-container">
-<input class="text-primary focus:ring-0" name="payment_pref" type="radio" value="cash">
-<span class="font-body-sm text-body-sm font-bold">Cash / CBD (Diskon+)</span>
-</label>
-<label class="flex items-center gap-space-xs p-space-xs bg-surface-container-low rounded cursor-pointer hover:bg-surface-container">
-<input class="text-primary focus:ring-0" name="payment_pref" type="radio" value="top14">
-<span class="font-body-sm text-body-sm font-bold">Tempo TOP 14 Hari</span>
-</label>
-<label class="flex items-center gap-space-xs p-space-xs bg-surface-container-low rounded cursor-pointer hover:bg-surface-container">
-<input checked="" class="text-primary focus:ring-0" name="payment_pref" type="radio" value="top30">
-<span class="font-body-sm text-body-sm font-bold">Tempo TOP 30 Hari</span>
-</label>
-<label class="flex items-center gap-space-xs p-space-xs bg-surface-container-low rounded cursor-pointer hover:bg-surface-container">
-<input class="text-primary focus:ring-0" name="payment_pref" type="radio" value="top60">
-<span class="font-body-sm text-body-sm font-bold">Tempo TOP 60 Hari</span>
-</label>
-</div>
-</div>
-<!-- Drag & Drop Upload BoQ/RAB Document -->
-<div>
-<label class="block font-label-md text-label-md text-on-surface font-bold mb-1">Lampiran Dokumen BoQ / RAB / Daftar Kebutuhan</label>
-<div class="border-2 border-dashed border-secondary/30 hover:border-primary bg-surface-container-low p-space-md rounded text-center cursor-pointer transition-colors" id="drop-zone">
-<input accept=".pdf,.xlsx,.xls,.doc,.docx" class="hidden" id="file-input" type="file">
-<span class="material-symbols-outlined text-4xl text-primary mx-auto mb-1">upload_file</span>
-<span class="font-label-md text-label-md text-on-surface font-bold block" id="upload-label">Klik atau Tarik File BoQ / RAB ke Sini</span>
-<span class="font-body-sm text-body-sm text-secondary">Mendukung format: PDF, Excel (.xlsx/.xls) hingga maks. 25 MB</span>
-</div>
-</div>
-<div>
-<label class="block font-label-md text-label-md text-on-surface font-bold mb-1">Catatan Tambahan Spesifikasi / Merek Tertentu</label>
-<textarea class="w-full p-3 bg-surface-container-low rounded border-none text-on-surface placeholder:text-secondary font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Tuliskan jika memerlukan uji lab khusus, merek tertentu (misal: Semen Gresik, Krakatau Steel), atau milestone jadwal drop lapangan..." rows="2"></textarea>
-</div>
-<div class="flex flex-col sm:flex-row items-center justify-between gap-space-md pt-space-xs">
-<label class="flex items-center gap-2 cursor-pointer">
-<input class="w-4 h-4 text-primary rounded border-none focus:ring-0" required="" type="checkbox">
-<span class="font-body-sm text-body-sm text-on-surface-variant">Saya menyetujui data diverifikasi untuk penawaran &amp; fasilitas B2B.</span>
-</label>
-<button class="w-full sm:w-auto inline-flex items-center justify-center gap-space-xs bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg px-space-xl py-3 rounded transition-colors shadow-sm" type="submit">
-<span class="material-symbols-outlined text-lg">send</span>
-<span>Kirim Permintaan Penawaran Resmi</span>
-</button>
-</div>
-</form>
-<!-- Success Notification Mock -->
-<div class="hidden mt-space-md p-space-md bg-tertiary-container text-on-tertiary-container rounded" id="form-success">
-<div class="flex items-center gap-space-sm">
-<span class="material-symbols-outlined text-2xl text-tertiary-fixed">check_circle</span>
-<div>
-<span class="font-headline-sm text-headline-sm font-bold block">Dokumen Berhasil Diterima</span>
-<span class="font-body-md text-body-md">Tim Estimator &amp; Account Specialist B2B KaryaMaterial akan segera menghubungi WhatsApp PIC Anda dalam waktu &lt; 4 jam kerja dengan draft penawaran resmi.</span>
-</div>
-</div>
-</div>
+@include('partials.rfq-form', ['source' => 'layanan'])
 </div>
 </div>
 </div>
@@ -651,46 +346,15 @@
         </p>
 </div>
 <div class="max-w-4xl mx-auto space-y-space-sm" id="contractor-faq">
-<!-- FAQ 1 -->
+@foreach ($faqs as $faq)
 <div class="bg-surface-container-lowest rounded p-space-md shadow-sm">
-<button class="w-full flex justify-between items-center text-left font-headline-sm text-headline-sm font-bold text-on-surface">
-<span>Apa saja syarat dan dokumen untuk pengajuan fasilitas pembayaran Tempo (TOP)?</span>
+<button class="w-full flex justify-between items-center text-left font-headline-sm text-headline-sm font-bold text-on-surface" type="button">
+<span>{{ $faq->question }}</span>
 <span class="material-symbols-outlined text-secondary transition-transform">expand_more</span>
 </button>
-<div class="mt-space-sm pt-space-xs text-on-surface-variant font-body-md text-body-md">
-            Syarat utama pengajuan akun tempo adalah: Legalitas Perusahaan (NIB / SIUP, NPWP Badan), KTP Direktur, Rekening Koran 3 bulan terakhir, serta Surat Perjanjian Kontrak (SPK) proyek yang sedang ditangani. Tim kredit komite KaryaMaterial akan memproses evaluasi limit kredit s/d 2 Miliar dalam tempo 1-2 hari kerja.
-          </div>
+<div class="mt-space-sm pt-space-xs text-on-surface-variant font-body-md text-body-md">{{ $faq->answer }}</div>
 </div>
-<!-- FAQ 2 -->
-<div class="bg-surface-container-lowest rounded p-space-md shadow-sm">
-<button class="w-full flex justify-between items-center text-left font-headline-sm text-headline-sm font-bold text-on-surface">
-<span>Berapa radius pengiriman armada KaryaMaterial dan ketentuan Bebas Ongkir (Free Ongkir)?</span>
-<span class="material-symbols-outlined text-secondary transition-transform">expand_more</span>
-</button>
-<div class="mt-space-sm pt-space-xs text-on-surface-variant font-body-md text-body-md">
-            Kami melayani pengiriman di seluruh wilayah Jabodetabek, Banten, dan Jawa Barat. Fasilitas Bebas Ongkir (Free Delivery) berlaku untuk pemesanan armada Truk CDD 6 Roda minimal 8 Ton atau tronton penuh dalam radius 40 km dari gudang distribusi terdekat (Bekasi MM2100, Pulogadung, Tangerang Bitung, atau Cilegon).
-          </div>
-</div>
-<!-- FAQ 3 -->
-<div class="bg-surface-container-lowest rounded p-space-md shadow-sm">
-<button class="w-full flex justify-between items-center text-left font-headline-sm text-headline-sm font-bold text-on-surface">
-<span>Bagaimana prosedur garansi jika material yang tiba di site tidak sesuai spesifikasi / cacat?</span>
-<span class="material-symbols-outlined text-secondary transition-transform">expand_more</span>
-</button>
-<div class="mt-space-sm pt-space-xs text-on-surface-variant font-body-md text-body-md">
-            Seluruh pengiriman wajib diinspeksi oleh mandor / logistik site Anda bersama supir pengantar sebelum penandatanganan Surat Jalan (Surat Pengantar Barang). Apabila ditemukan ketidaksesuaian merek, dimensi toleransi SNI di luar batas izin, atau kerusakan sak semen akibat basah, material tersebut dapat ditolak langsung saat bongkar muat dan diganti unit baru maksimal 1x24 jam kerja tanpa biaya tambahan.
-          </div>
-</div>
-<!-- FAQ 4 -->
-<div class="bg-surface-container-lowest rounded p-space-md shadow-sm">
-<button class="w-full flex justify-between items-center text-left font-headline-sm text-headline-sm font-bold text-on-surface">
-<span>Apakah KaryaMaterial dapat menerbitkan Faktur Pajak resmi (PPN 11%) untuk pelaporan tender?</span>
-<span class="material-symbols-outlined text-secondary transition-transform">expand_more</span>
-</button>
-<div class="mt-space-sm pt-space-xs text-on-surface-variant font-body-md text-body-md">
-            Ya, PT Karya Material Perkasa adalah Pengusaha Kena Pajak (PKP) resmi. Semua transaksi B2B dan kontraktor otomatis disertakan Faktur Pajak elektronik (e-Faktur) resmi terintegrasi DJP sesuai NPWP perusahaan Anda untuk keperluan pembukuan, rekonsiliasi PPN, dan pelaporan audit konsultan proyek.
-          </div>
-</div>
+@endforeach
 </div>
 </div>
 </section>
