@@ -254,6 +254,12 @@ Sertifikasi Standar
           </a>
 </div>
 </div>
+@if (session('status'))
+<div class="w-full bg-tertiary-container text-on-tertiary-container font-body-md text-body-md px-space-md py-space-sm rounded-xl flex items-center gap-2" role="status">
+<span class="material-symbols-outlined text-base">check_circle</span>
+{{ session('status') }}
+</div>
+@endif
 <!-- PRODUCT CARDS GRID (3 Columns Desktop) -->
 <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter">
 @forelse ($products as $product)

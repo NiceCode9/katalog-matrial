@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\CalculatorController;
+use App\Http\Controllers\CartController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PageController;
@@ -12,5 +13,9 @@ Route::get('/', HomeController::class)->name('home');
 Route::get('/katalog', CatalogController::class)->name('catalog.index');
 Route::get('/katalog/pricelist', PriceListController::class)->name('pricelist.download');
 Route::get('/katalog/{product:slug}', ProductController::class)->name('catalog.show');
+Route::get('/keranjang', [CartController::class, 'index'])->name('cart.index');
+Route::post('/keranjang', [CartController::class, 'store'])->name('cart.store');
+Route::patch('/keranjang/{product}', [CartController::class, 'update'])->name('cart.update');
+Route::delete('/keranjang/{product}', [CartController::class, 'destroy'])->name('cart.destroy');
 Route::get('/kalkulator', CalculatorController::class)->name('calculator.index');
 Route::get('/layanan', PageController::class)->name('services');

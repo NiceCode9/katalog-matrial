@@ -1,6 +1,7 @@
 @php
     $navBase = 'font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-space-md py-1.5 rounded transition-colors whitespace-nowrap';
     $navActive = 'font-label-md text-label-md px-space-md py-1.5 rounded transition-colors whitespace-nowrap bg-primary-container text-on-primary-container font-bold';
+    $cartCount = app(\App\Services\CartService::class)->count();
 @endphp
 <header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest shadow-[0_1px_8px_rgba(11,28,48,0.06)]">
     <div class="bg-inverse-surface text-inverse-on-surface font-label-sm text-label-sm">
@@ -69,7 +70,7 @@
                 </button>
                 <a href="{{ url('/keranjang') }}" class="relative flex items-center justify-center w-10 h-10 rounded bg-surface-container-low text-on-surface hover:bg-surface-container cursor-pointer transition-colors">
                     <span class="material-symbols-outlined text-xl">shopping_cart</span>
-                    <span class="absolute -top-1 -right-1 bg-primary text-on-primary font-label-sm text-label-sm w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
+                    <span data-cart-count="{{ $cartCount }}" class="absolute -top-1 -right-1 bg-primary text-on-primary font-label-sm text-label-sm w-4 h-4 rounded-full flex items-center justify-center font-bold">{{ $cartCount }}</span>
                 </a>
                 <a href="{{ url('/layanan?type=credit_application#form-rfq') }}" class="flex items-center gap-space-xs bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md px-space-md py-space-sm rounded transition-colors whitespace-nowrap">
                     <span class="material-symbols-outlined text-base">badge</span>
