@@ -248,7 +248,7 @@ Sertifikasi Standar
 <p class="font-body-md text-body-md text-surface-container-high mt-1">Stok terjamin 100% toleransi presisi SNI 2052:2017 lengkap dengan sertifikat uji tarik pabrik &amp; pengiriman armada tronton langsung ke site.</p>
 </div>
 <div class="relative z-10 flex flex-col sm:flex-row items-center gap-2 shrink-0">
-<a class="bg-white text-on-surface hover:bg-surface-container-low font-label-md text-label-md px-4 py-2.5 rounded font-bold shadow-md transition-all flex items-center gap-2" href="#">
+<a class="bg-white text-on-surface hover:bg-surface-container-low font-label-md text-label-md px-4 py-2.5 rounded font-bold shadow-md transition-all flex items-center gap-2" href="{{ route('pricelist.download') }}">
 <span class="material-symbols-outlined text-primary text-base">download</span>
             Download Pricelist Besi PDF
           </a>
