@@ -30,4 +30,6 @@ Route::get('/admin/inquiries/{inquiry}/boq', function (Inquiry $inquiry) {
 })->middleware('auth')->name('admin.inquiries.boq');
 Route::get('/kalkulator', [CalculatorController::class, 'index'])->name('calculator.index');
 Route::post('/kalkulator/hitung', [CalculatorController::class, 'calculate'])->middleware('throttle:60,1')->name('calculator.calculate');
+Route::post('/kalkulator/keranjang', [CartController::class, 'addCalculation'])->name('calculator.cart');
+Route::get('/kalkulator/pdf', [CalculatorController::class, 'pdf'])->name('calculator.pdf');
 Route::get('/layanan', PageController::class)->name('services');

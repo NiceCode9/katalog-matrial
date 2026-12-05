@@ -7,9 +7,11 @@ use App\Models\CalcMethod;
 use App\Models\Setting;
 use App\Models\WorkType;
 use App\Services\CalculatorService;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\Response;
 
 class CalculatorController extends Controller
 {
@@ -112,5 +114,30 @@ class CalculatorController extends Controller
         ]);
 
         return response()->json($result);
+    }
+
+    public function pdf(): Response
+    {
+        $last = session('last_bom');
+
+        if (! $last) {
+            return redirect('/kalkulator');
+        }
+
+        $workType = WorkType::query()->where('slug', $last['work'])->firstOrFail();
+        $method = $workType->methods()->where('code', $last['method'])->firstOrFail();
+
+        $inputs = $last['inputs'];
+        $inputs['openings'] = $last['openings'] ?? [];
+
+        $result = $this->calculator->calculate($workType, $method, $inputs, $last['wastage'] ?? null);
+
+        return Pdf::loadView('pdf.bom', [
+            'workType' => $workType,
+            'method' => $method,
+            'inputs' => $inputs,
+            'wastage' => $last['wastage'] ?? (float) $workType->default_wastage,
+            'result' => $result,
+        ])->setPaper('a4')->download('bom-karyamaterial-'.date('Ymd').'.pdf');
     }
 }
