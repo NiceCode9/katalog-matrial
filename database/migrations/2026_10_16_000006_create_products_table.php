@@ -27,7 +27,7 @@ return new class extends Migration
             $table->decimal('moq', 12, 4)->default(1);
             $table->decimal('weight_kg', 10, 3)->nullable();
             $table->decimal('min_stock', 12, 4)->default(0);
-            $table->string('image')->nullable();
+            $table->text('image')->nullable();
             $table->string('image_path')->nullable();
             $table->string('badge_note', 60)->nullable();
             $table->string('badge_tone', 20)->nullable();

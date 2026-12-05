@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('title');
             $table->string('category', 80)->nullable();
             $table->text('description')->nullable();
-            $table->string('image')->nullable();
+            $table->text('image')->nullable();
             $table->string('status_label', 60)->nullable();
             $table->json('specs')->nullable();
             $table->text('footer_note')->nullable();

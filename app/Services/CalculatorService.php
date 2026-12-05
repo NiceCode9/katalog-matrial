@@ -123,7 +123,10 @@ class CalculatorService
         }
 
         $qtySell = $this->roundQty($component, $product, $qtyBase);
-        $qtySell = max($qtySell, (float) $component->min_qty);
+
+        if ($qtyBase > 0) {
+            $qtySell = max($qtySell, (float) $component->min_qty);
+        }
         $price = $this->pricing->priceForQty($product, $qtySell);
         $lineSubtotal = (int) round($price['unit_price'] * $qtySell);
 

@@ -34,7 +34,7 @@ Panel admin: `/admin`.
 ## Produksi
 
 1. Salin `.env.example` menjadi `.env`, isi `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL`, koneksi MySQL, dan konfigurasi mail.
-2. Jalankan `composer install --no-dev --optimize-autoloader`, `npm ci && npm run build`, lalu `php artisan migrate --force --seed`.
+2. Jalankan `composer install --no-dev --optimize-autoloader`, `npm ci && npm run build`, lalu `php artisan migrate --force --seed` (seed hanya sekali pada instalasi baru; seeder menimpa data demo dan password admin).
 3. Jalankan `php artisan storage:link`.
 4. Pastikan `storage/` dan `bootstrap/cache/` dapat ditulis web server.
 5. Ganti password admin default dan atur `rfq_email` serta `whatsapp` di panel **Pengaturan Situs**.

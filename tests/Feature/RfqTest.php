@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Mail\NewInquiryMail;
 use App\Models\Inquiry;
 use App\Models\Product;
+use App\Models\Setting;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Mail;
@@ -51,6 +52,33 @@ class RfqTest extends TestCase
         Storage::disk('local')->assertExists($inquiry->file_path);
         $this->assertNull(session('cart'));
         Mail::assertSent(NewInquiryMail::class);
+    }
+
+    public function test_success_page_requires_matching_session(): void
+    {
+        $inquiry = Inquiry::factory()->create();
+
+        $this->get('/rfq/sukses/'.$inquiry->code)->assertNotFound();
+
+        $this->withSession(['inquiry_code' => $inquiry->code])
+            ->get('/rfq/sukses/'.$inquiry->code)
+            ->assertOk()
+            ->assertSee($inquiry->code);
+    }
+
+    public function test_success_page_uses_whatsapp_setting(): void
+    {
+        Mail::fake();
+        Setting::set('whatsapp', '628111222333');
+        $this->withSession(['cart' => []]);
+
+        $this->post('/rfq', $this->payload())->assertRedirectContains('/rfq/sukses/');
+
+        $inquiry = Inquiry::firstOrFail();
+
+        $this->get('/rfq/sukses/'.$inquiry->code)
+            ->assertOk()
+            ->assertSee('wa.me/628111222333', false);
     }
 
     public function test_rejects_invalid_and_oversized_files(): void

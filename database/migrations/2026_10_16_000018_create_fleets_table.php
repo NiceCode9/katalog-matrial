@@ -20,7 +20,7 @@ return new class extends Migration
             $table->text('description')->nullable();
             $table->string('application', 200)->nullable();
             $table->string('icon', 60)->nullable();
-            $table->string('image')->nullable();
+            $table->text('image')->nullable();
             $table->boolean('is_active')->default(true);
             $table->unsignedSmallInteger('sort_order')->default(0);
             $table->timestamps();

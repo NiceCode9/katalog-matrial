@@ -4,6 +4,7 @@ namespace Tests\Unit;
 
 use App\Models\CalcMethod;
 use App\Models\Opening;
+use App\Models\Product;
 use App\Models\Setting;
 use App\Models\WorkType;
 use App\Services\CalculatorService;
@@ -64,6 +65,25 @@ class CalculatorServiceTest extends TestCase
         $this->assertSame(0.0, $result['basis']);
         $this->assertSame(0, $result['subtotal']);
         $this->assertSame(0, $result['grand_total']);
+        $this->assertNull($result['truck']);
+    }
+
+    public function test_zero_basis_ignores_component_min_qty(): void
+    {
+        $wall = WorkType::where('slug', 'dinding-plesteran')->firstOrFail();
+        $pintu = Opening::where('work_type_id', $wall->id)->where('label', 'Pintu')->firstOrFail();
+        $method = CalcMethod::where('work_type_id', $wall->id)->where('code', 'hebel-thinbed')->firstOrFail();
+        $product = Product::where('sku', 'CTC-AAC-100MM')->firstOrFail();
+
+        $method->components()->where('product_id', $product->id)->update(['min_qty' => 5]);
+
+        $result = $this->calculate('dinding-plesteran', 'hebel-thinbed', [
+            'panjang' => 2, 'tinggi' => 2, 'sisi' => 1,
+            'openings' => [$pintu->id => 3],
+        ]);
+
+        $this->assertSame(0.0, $result['basis']);
+        $this->assertSame(0, $result['subtotal']);
         $this->assertNull($result['truck']);
     }
 

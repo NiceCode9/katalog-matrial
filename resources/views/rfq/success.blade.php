@@ -7,7 +7,7 @@
     use App\Models\Setting;
     use App\Support\Rupiah;
 
-    $whatsapp = Setting::get('whatsapp_number', '6281288990000');
+    $whatsapp = Setting::get('whatsapp', '6281288990000');
     $message = rawurlencode('Halo KaryaMaterial, saya ingin menindaklanjuti RFQ '.$inquiry->code.'.');
 @endphp
 <main class="w-full pt-[164px] bg-background min-h-[calc(100vh-164px)]">

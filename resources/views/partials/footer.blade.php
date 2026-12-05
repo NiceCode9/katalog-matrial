@@ -42,11 +42,11 @@
             <div class="flex flex-col gap-space-xs font-body-md text-body-md text-on-surface-variant">
                 <div>
                     <span class="font-bold text-on-surface block">Kantor Operasional &amp; Hub Logistik:</span>
-                    <span>Kawasan Industri MM2100, Cikarang Barat, Bekasi &amp; Pulogadung, Jakarta Timur</span>
+                    <span>{{ \App\Models\Setting::get('address', 'Kawasan Industri MM2100, Cikarang Barat, Bekasi & Pulogadung, Jakarta Timur') }}</span>
                 </div>
                 <div>
                     <span class="font-bold text-on-surface block">Kontak Proyek &amp; WhatsApp 24/7:</span>
-                    <span>+62 812-8899-5279 / (021) 899-2345</span>
+                    <span>{{ \App\Models\Setting::get('hotline', '0812-8899-5279') }} / {{ \App\Models\Setting::get('email', 'procurement@karyamaterial.test') }}</span>
                 </div>
                 <div>
                     <span class="font-bold text-on-surface block">Jam Operasional Armada:</span>

@@ -9,7 +9,7 @@
             <div class="flex items-center gap-space-lg">
                 <span class="flex items-center gap-space-xs">
                     <span class="material-symbols-outlined text-sm text-tertiary-fixed">call</span>
-                    <span>Hotline Proyek: 0812-8899-KARYA</span>
+                    <span>Hotline Proyek: {{ \App\Models\Setting::get('hotline', '0812-8899-KARYA') }}</span>
                 </span>
                 <span class="hidden lg:flex items-center gap-space-xs">
                     <span class="material-symbols-outlined text-sm text-tertiary-fixed">local_shipping</span>

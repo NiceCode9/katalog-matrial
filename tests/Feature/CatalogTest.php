@@ -73,4 +73,12 @@ class CatalogTest extends TestCase
         $response = $this->get('/katalog');
         $response->assertViewHas('products', fn ($products) => $products->count() === 12);
     }
+
+    public function test_secondary_calculator_link_uses_real_work_slug(): void
+    {
+        $category = Category::factory()->create(['slug' => 'semen-mortar']);
+        Product::factory()->for($category)->create(['sku' => 'SEMEN-1']);
+
+        $this->get('/katalog')->assertSee('work=pengecoran-beton', false);
+    }
 }

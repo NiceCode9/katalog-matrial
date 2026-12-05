@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('company', 120)->nullable();
             $table->text('quote');
             $table->unsignedTinyInteger('rating')->default(5);
-            $table->string('image')->nullable();
+            $table->text('image')->nullable();
             $table->string('project_label', 120)->nullable();
             $table->string('project_meta', 80)->nullable();
             $table->unsignedSmallInteger('sort_order')->default(0);

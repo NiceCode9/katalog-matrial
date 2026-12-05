@@ -35,4 +35,11 @@ class SchemaTest extends TestCase
         $this->assertTrue(Schema::hasColumn('calc_components', 'rounding'));
         $this->assertTrue(Schema::hasColumn('units', 'is_discrete'));
     }
+
+    public function test_image_url_columns_can_hold_long_template_urls(): void
+    {
+        foreach (['products', 'projects', 'fleets', 'testimonials'] as $table) {
+            $this->assertSame('text', Schema::getColumnType($table, 'image'), "Kolom {$table}.image harus text");
+        }
+    }
 }

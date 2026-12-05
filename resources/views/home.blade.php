@@ -385,7 +385,9 @@ Buka Katalog {{ $category->name }}
 </div>
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
 @foreach ($testimonials as $index => $testimonial)
-@php($project = $projects[$index] ?? null)
+@php
+    $project = $projects[$index] ?? null;
+@endphp
 <div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm flex flex-col">
 <div class="relative h-60 w-full">
 @if ($project?->image)
@@ -481,8 +483,9 @@ Buka Katalog {{ $category->name }}
                   class="font-label-md text-label-md font-bold text-inverse-on-surface"
                   >Upload Berkas Proyek Cepat:</span
                 >
-                <label
+                <a
                   class="flex flex-col items-center justify-center p-space-md bg-surface-container-lowest/5 hover:bg-surface-container-lowest/15 rounded-lg cursor-pointer transition-colors text-center"
+                  href="{{ route('rfq.create') }}"
                 >
                   <span
                     class="material-symbols-outlined text-3xl text-primary-fixed mb-1"
@@ -496,11 +499,7 @@ Buka Katalog {{ $category->name }}
                     class="font-label-sm text-label-sm text-secondary-container"
                     >PDF, XLSX, DWG (Maks. 25MB)</span
                   >
-                  <input
-                    class="hidden"
-                    type="file"
-                  />
-                </label>
+                </a>
                 <a
                   class="w-full bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md font-bold py-3 rounded text-center transition-colors flex items-center justify-center gap-2"
                   href="https://wa.me/6281288995279?text=Halo%20KaryaMaterial,%20saya%20ingin%20konsultasi%20RAB%20material%20proyek"

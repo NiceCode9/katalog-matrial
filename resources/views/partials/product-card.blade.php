@@ -12,9 +12,9 @@
     $stockQty = $stock ? $stock->qty / max((float) $product->sell_unit_qty, 0.0001) : 0;
     $toneClasses = $product->badgeToneClasses();
     $secondary = match ($product->category?->slug) {
-        'semen-mortar' => ['label' => 'Hitung Kubikasi Adukan', 'icon' => 'calculate', 'url' => route('calculator.index', ['work' => 'cor'])],
+        'semen-mortar' => ['label' => 'Hitung Kubikasi Adukan', 'icon' => 'calculate', 'url' => route('calculator.index', ['work' => 'pengecoran-beton'])],
         'keramik-granit' => ['label' => 'Kirim Sampel Gratis', 'icon' => 'palette', 'url' => url('/rfq?type=sample_request&product='.$product->slug)],
-        'pasir-bata' => ['label' => 'Simulasi Luas Dinding Proyek', 'icon' => 'view_in_ar', 'url' => route('calculator.index', ['work' => 'dinding'])],
+        'pasir-bata' => ['label' => 'Simulasi Luas Dinding Proyek', 'icon' => 'view_in_ar', 'url' => route('calculator.index', ['work' => 'dinding-plesteran'])],
         'baja-ringan' => ['label' => 'Garansi Anti Karat', 'icon' => 'shield', 'url' => route('services').'#layanan-b2b'],
         'cat-waterproofing' => ['label' => 'Download Metode Kerja', 'icon' => 'handyman', 'url' => url('/rfq?type=document_request&product='.$product->slug)],
         default => ['label' => 'Request Surat Uji Tarik Pabrik', 'icon' => 'description', 'url' => url('/rfq?type=document_request&product='.$product->slug)],

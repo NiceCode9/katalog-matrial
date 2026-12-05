@@ -34,4 +34,17 @@ class CartTest extends TestCase
 
         $this->get('/katalog')->assertSee('data-cart-count="3"', false);
     }
+
+    public function test_catalog_floating_cart_uses_session_totals(): void
+    {
+        $this->get('/katalog')->assertSee('Keranjang Proyek: 0 Item');
+
+        $product = Product::factory()->create(['base_price' => 1000]);
+        $this->withSession(['cart' => [$product->id => 3]]);
+
+        $this->get('/katalog')
+            ->assertSee('data-floating-cart-count="3"', false)
+            ->assertSee('Keranjang Proyek: 3 Item')
+            ->assertSee('Rp 3.000');
+    }
 }

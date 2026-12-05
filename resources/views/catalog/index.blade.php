@@ -223,7 +223,7 @@ Sertifikasi Standar
 <span class="font-label-md text-label-md text-on-surface font-bold uppercase tracking-wider">Tipe Pembelian</span>
 <div class="grid grid-cols-2 gap-2 text-center font-label-sm text-label-sm">
 <button class="bg-primary text-on-primary py-2 rounded font-bold shadow-sm">Retail &amp; DO</button>
-<button class="bg-surface-container text-on-surface hover:bg-surface-container-high py-2 rounded font-bold transition-colors">Tender BoQ</button>
+<a class="bg-surface-container text-on-surface hover:bg-surface-container-high py-2 rounded font-bold transition-colors" href="{{ route('rfq.create', ['mode' => 'tender']) }}">Tender BoQ</a>
 </div>
 </div>
 <!-- Sidebar Promo Callout -->
@@ -233,9 +233,9 @@ Sertifikasi Standar
 <span>B2B CREDIT LINE</span>
 </div>
 <p class="text-xs text-surface-container-high leading-relaxed">Ajukan fasilitas pembayaran tempo termin 30 - 60 hari khusus General Contractor &amp; Subkon.</p>
-<button class="bg-tertiary hover:bg-tertiary-container text-on-tertiary font-label-sm text-label-sm py-1.5 px-2 rounded font-bold transition-colors text-center w-full">
+<a class="bg-tertiary hover:bg-tertiary-container text-on-tertiary font-label-sm text-label-sm py-1.5 px-2 rounded font-bold transition-colors text-center w-full" href="{{ url('/layanan?type=credit_application#form-rfq') }}">
           Daftar Rekening Tempo
-        </button>
+        </a>
 </div>
 </aside>
 <!-- RIGHT MAIN PRODUCT GRID & CONTROLS -->
@@ -244,8 +244,8 @@ Sertifikasi Standar
 <div class="w-full bg-gradient-to-r from-inverse-surface via-inverse-surface to-primary-container p-space-lg rounded-xl text-inverse-on-surface flex flex-col md:flex-row justify-between items-start md:items-center gap-space-md shadow-md relative overflow-hidden">
 <div class="relative z-10 max-w-xl">
 <span class="bg-primary text-on-primary font-label-sm text-label-sm px-2 py-0.5 rounded font-bold uppercase tracking-wider inline-block mb-1">Pemberitahuan Suplai Proyek</span>
-<h2 class="font-headline-md text-headline-md font-extrabold text-white">Pasokan Besi Beton &amp; Semen Struktural Termurah</h2>
-<p class="font-body-md text-body-md text-surface-container-high mt-1">Stok terjamin 100% toleransi presisi SNI 2052:2017 lengkap dengan sertifikat uji tarik pabrik &amp; pengiriman armada tronton langsung ke site.</p>
+<h2 class="font-headline-md text-headline-md font-extrabold text-white">{{ \App\Models\Setting::get('catalog_banner_title', 'Pasokan Besi Beton & Semen Struktural Termurah') }}</h2>
+<p class="font-body-md text-body-md text-surface-container-high mt-1">{{ \App\Models\Setting::get('catalog_banner_subtitle', 'Stok terjamin 100% toleransi presisi SNI 2052:2017 lengkap dengan sertifikat uji tarik pabrik & pengiriman armada tronton langsung ke site.') }}</p>
 </div>
 <div class="relative z-10 flex flex-col sm:flex-row items-center gap-2 shrink-0">
 <a class="bg-white text-on-surface hover:bg-surface-container-low font-label-md text-label-md px-4 py-2.5 rounded font-bold shadow-md transition-all flex items-center gap-2" href="{{ route('pricelist.download') }}">
@@ -282,7 +282,9 @@ Menampilkan <span class="font-bold text-on-surface">{{ $products->firstItem() ??
 <a class="w-9 h-9 flex items-center justify-center rounded bg-surface-container-low text-secondary hover:text-on-surface {{ $products->onFirstPage() ? 'opacity-40 pointer-events-none' : '' }}" href="{{ $products->previousPageUrl() ?? '#' }}">
 <span class="material-symbols-outlined text-sm">chevron_left</span>
 </a>
-@php($lastShown = 0)
+@php
+    $lastShown = 0;
+@endphp
 @foreach ($products->getUrlRange(1, $products->lastPage()) as $page => $url)
 @if ($page !== 1 && $page !== $products->lastPage() && abs($page - $products->currentPage()) > 1)
 @continue
@@ -291,7 +293,9 @@ Menampilkan <span class="font-bold text-on-surface">{{ $products->firstItem() ??
 <span class="px-2 text-secondary font-bold">...</span>
 @endif
 <a class="w-9 h-9 flex items-center justify-center rounded font-bold text-xs {{ $page === $products->currentPage() ? 'bg-primary text-on-primary shadow-sm' : 'bg-surface-container-low hover:bg-surface-container text-on-surface' }}" href="{{ $url }}">{{ $page }}</a>
-@php($lastShown = $page)
+@php
+    $lastShown = $page;
+@endphp
 @endforeach
 <a class="w-9 h-9 flex items-center justify-center rounded bg-surface-container-low text-secondary hover:text-on-surface {{ $products->hasMorePages() ? '' : 'opacity-40 pointer-events-none' }}" href="{{ $products->nextPageUrl() ?? '#' }}">
 <span class="material-symbols-outlined text-sm">chevron_right</span>
@@ -319,31 +323,35 @@ Menampilkan <span class="font-bold text-on-surface">{{ $products->firstItem() ??
 </div>
 </div>
 <div class="flex flex-col sm:flex-row items-center gap-space-sm w-full lg:w-auto shrink-0">
-<button class="w-full sm:w-auto bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md px-6 py-3 rounded-lg font-bold shadow-md transition-colors flex items-center justify-center gap-2">
+<a class="w-full sm:w-auto bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md px-6 py-3 rounded-lg font-bold shadow-md transition-colors flex items-center justify-center gap-2" href="{{ route('rfq.create') }}">
 <span class="material-symbols-outlined text-lg">upload_file</span>
           Upload File BoQ (Excel/PDF)
-        </button>
-<button class="w-full sm:w-auto bg-surface-container-low/10 hover:bg-surface-container-low/20 text-white font-label-md text-label-md px-5 py-3 rounded-lg font-bold transition-colors flex items-center justify-center gap-2">
+        </a>
+<a class="w-full sm:w-auto bg-surface-container-low/10 hover:bg-surface-container-low/20 text-white font-label-md text-label-md px-5 py-3 rounded-lg font-bold transition-colors flex items-center justify-center gap-2" href="https://wa.me/{{ \App\Models\Setting::get('whatsapp', '6281288990000') }}" target="_blank" rel="noopener">
 <span class="material-symbols-outlined text-lg text-tertiary-fixed">call</span>
           Hubungi Estimator Proyek
-        </button>
+        </a>
 </div>
 </div>
 </section>
+@php
+    $floatingCartCount = app(\App\Services\CartService::class)->count();
+    $floatingCartSubtotal = app(\App\Services\CartService::class)->subtotal();
+@endphp
 <!-- FLOATING LIVE CART DRAWER TRIGGER -->
-<div class="fixed bottom-6 right-6 z-40 flex items-center">
+<div class="fixed bottom-6 right-6 z-40 flex items-center" data-floating-cart-count="{{ $floatingCartCount }}">
 <div class="bg-inverse-surface text-inverse-on-surface pl-4 pr-3 py-2.5 rounded-full shadow-2xl flex items-center gap-4 border border-outline/20 backdrop-blur">
 <div class="flex flex-col text-left">
 <div class="flex items-center gap-1.5">
 <span class="w-2 h-2 rounded-full bg-tertiary"></span>
-<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider text-surface-container-high">Keranjang Proyek: 3 Item</span>
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider text-surface-container-high">Keranjang Proyek: {{ $floatingCartCount }} Item</span>
 </div>
-<span class="font-spec-numerical text-spec-numerical font-extrabold text-white">Rp 28.520.000</span>
+<span class="font-spec-numerical text-spec-numerical font-extrabold text-white">{{ \App\Support\Rupiah::format($floatingCartSubtotal) }}</span>
 </div>
-<button class="bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md px-4 py-2 rounded-full font-bold shadow-md transition-all flex items-center gap-1.5">
-<span>Kalkulasi Kirim</span>
+<a class="bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md px-4 py-2 rounded-full font-bold shadow-md transition-all flex items-center gap-1.5" href="{{ route('cart.index') }}">
+<span>Lihat Keranjang</span>
 <span class="material-symbols-outlined text-sm">arrow_forward</span>
-</button>
+</a>
 </div>
 </div>
 </div></main>

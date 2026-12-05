@@ -231,7 +231,7 @@
 <div class="flex items-end justify-between">
 <div>
 <span class="font-label-sm text-label-sm uppercase font-bold text-secondary block">Total Estimasi Siap Kirim</span>
-<span class="font-body-sm text-body-sm text-tertiary font-bold">Harga sudah termasuk ongkir Jabodetabek</span>
+<span class="font-body-sm text-body-sm text-tertiary font-bold">Ongkir final ditetapkan dalam penawaran sales</span>
 </div>
 <div class="text-right">
 <span class="font-headline-lg text-headline-lg font-black text-primary leading-tight" data-bom-total>Rp 0</span>
@@ -301,9 +301,9 @@
 </div>
 <div class="mt-space-md pt-space-md bg-surface-container-low -mx-space-lg -mb-space-lg p-space-md rounded-b-xl flex items-center justify-between">
 <span class="font-label-sm text-label-sm font-bold text-secondary">Rekomendasi Wastage: 10%</span>
-<button class="bg-inverse-surface hover:bg-on-surface text-inverse-on-surface font-label-md text-label-md px-space-md py-1.5 rounded font-bold transition-colors">
+<a class="bg-inverse-surface hover:bg-on-surface text-inverse-on-surface font-label-md text-label-md px-space-md py-1.5 rounded font-bold transition-colors" href="{{ route('calculator.index', ['work' => 'lantai-keramik']) }}">
               Buka Modul
-            </button>
+            </a>
 </div>
 </div>
 <!-- Preset Card 2: Atap Baja Ringan -->
@@ -322,9 +322,9 @@
 </div>
 <div class="mt-space-md pt-space-md bg-surface-container-low -mx-space-lg -mb-space-lg p-space-md rounded-b-xl flex items-center justify-between">
 <span class="font-label-sm text-label-sm font-bold text-secondary">Standar Profil: C75.75 SNI</span>
-<button class="bg-inverse-surface hover:bg-on-surface text-inverse-on-surface font-label-md text-label-md px-space-md py-1.5 rounded font-bold transition-colors">
+<a class="bg-inverse-surface hover:bg-on-surface text-inverse-on-surface font-label-md text-label-md px-space-md py-1.5 rounded font-bold transition-colors" href="{{ route('catalog.index', ['category' => 'baja-ringan']) }}">
               Buka Modul
-            </button>
+            </a>
 </div>
 </div>
 <!-- Preset Card 3: Pengecatan Dinding -->
@@ -343,9 +343,9 @@
 </div>
 <div class="mt-space-md pt-space-md bg-surface-container-low -mx-space-lg -mb-space-lg p-space-md rounded-b-xl flex items-center justify-between">
 <span class="font-label-sm text-label-sm font-bold text-secondary">Daya Sebar Rata: 12 m²/kg</span>
-<button class="bg-inverse-surface hover:bg-on-surface text-inverse-on-surface font-label-md text-label-md px-space-md py-1.5 rounded font-bold transition-colors">
+<a class="bg-inverse-surface hover:bg-on-surface text-inverse-on-surface font-label-md text-label-md px-space-md py-1.5 rounded font-bold transition-colors" href="{{ route('calculator.index', ['work' => 'pengecatan']) }}">
               Buka Modul
-            </button>
+            </a>
 </div>
 </div>
 </div>
