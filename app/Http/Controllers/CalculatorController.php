@@ -38,6 +38,14 @@ class CalculatorController extends Controller
 
         abort_if(! $method, 404);
 
+        $values = $workType->inputs->mapWithKeys(fn ($input) => [$input->code => (float) $input->default_value])->all();
+
+        foreach ((array) $request->query('inputs', []) as $code => $value) {
+            if (array_key_exists($code, $values) && is_numeric($value)) {
+                $values[$code] = (float) $value;
+            }
+        }
+
         $config = [
             'work' => [
                 'slug' => $workType->slug,
@@ -47,7 +55,7 @@ class CalculatorController extends Controller
                 'default_wastage' => (float) $workType->default_wastage,
             ],
             'method' => $method->code,
-            'inputs' => $workType->inputs->mapWithKeys(fn ($input) => [$input->code => (float) $input->default_value])->all(),
+            'inputs' => $values,
             'openings' => $workType->openings->map(fn ($opening) => [
                 'id' => $opening->id,
                 'label' => $opening->label,
@@ -81,6 +89,7 @@ class CalculatorController extends Controller
             'workType' => $workType,
             'methods' => $workType->methods,
             'inputs' => $workType->inputs,
+            'values' => $values,
             'openings' => $workType->openings,
             'method' => $method,
             'config' => $config,

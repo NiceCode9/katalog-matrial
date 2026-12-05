@@ -18,105 +18,40 @@
               class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center"
             >
               <!-- Hero Text & Value Prop -->
-              <div class="lg:col-span-7 flex flex-col gap-space-md z-10">
-                <div
-                  class="inline-flex items-center gap-space-xs bg-primary-fixed text-on-primary-fixed px-space-md py-1.5 rounded-full w-fit"
-                >
-                  <span
-                    class="material-symbols-outlined text-sm font-bold text-primary"
-                    >verified</span
-                  >
-                  <span
-                    class="font-label-sm text-label-sm uppercase tracking-wider font-extrabold"
-                    >Supplier Resmi Tangan Pertama • Standar SNI &amp; ISO</span
-                  >
-                </div>
-                <h1
-                  class="font-display-lg text-display-lg text-on-surface tracking-tight font-extrabold"
-                >
-                  Pengadaan Bahan Bangunan Terlengkap, Tepat Waktu,
-                  <span class="text-primary">Langsung ke Lokasi Proyek.</span>
-                </h1>
-                <p
-                  class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl"
-                >
-                  Dapatkan kepastian harga pabrik untuk semen, besi beton, baja
-                  ringan, keramik, hingga finishing cat dengan garansi armada
-                  logistik terjadwal dan kemudahan fasilitas invoice tempo
-                  kontraktor.
-                </p>
-                <div
-                  class="flex flex-wrap items-center gap-space-md pt-space-xs"
-                >
-                  <a
-                    class="inline-flex items-center gap-space-xs bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg px-space-lg py-3 rounded-lg shadow-md transition-all duration-200 hover:shadow-lg"
-                    href="#kalkulator-cepat"
-                  >
-                    <span class="material-symbols-outlined text-xl"
-                      >calculate</span
-                    >
-                    <span>Mulai Simulasi Kebutuhan</span>
-                  </a>
-                  <button
-                    class="inline-flex items-center gap-space-xs bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-lg text-label-lg px-space-lg py-3 rounded-lg shadow-sm transition-all duration-200"
-                  >
-                    <span class="material-symbols-outlined text-xl text-primary"
-                      >download</span
-                    >
-                    <span>Unduh Katalog Harga 2025 (PDF)</span>
-                  </button>
-                </div>
-                <!-- Trust Badges Bar -->
-                <div
-                  class="grid grid-cols-2 sm:grid-cols-4 gap-space-md pt-space-md"
-                >
-                  <div
-                    class="flex flex-col bg-surface-container-lowest p-space-sm rounded-lg shadow-sm"
-                  >
-                    <span
-                      class="font-headline-sm text-headline-sm font-bold text-on-surface"
-                      >500+</span
-                    >
-                    <span class="font-body-sm text-body-sm text-secondary"
-                      >Kontraktor Rekanan</span
-                    >
-                  </div>
-                  <div
-                    class="flex flex-col bg-surface-container-lowest p-space-sm rounded-lg shadow-sm"
-                  >
-                    <span
-                      class="font-headline-sm text-headline-sm font-bold text-on-surface"
-                      >12.000+</span
-                    >
-                    <span class="font-body-sm text-body-sm text-secondary"
-                      >Ton Material Terkirim</span
-                    >
-                  </div>
-                  <div
-                    class="flex flex-col bg-surface-container-lowest p-space-sm rounded-lg shadow-sm"
-                  >
-                    <span
-                      class="font-headline-sm text-headline-sm font-bold text-tertiary"
-                      >100%</span
-                    >
-                    <span class="font-body-sm text-body-sm text-secondary"
-                      >Produk SNI Terverifikasi</span
-                    >
-                  </div>
-                  <div
-                    class="flex flex-col bg-surface-container-lowest p-space-sm rounded-lg shadow-sm"
-                  >
-                    <span
-                      class="font-headline-sm text-headline-sm font-bold text-primary"
-                      >24 Jam</span
-                    >
-                    <span class="font-body-sm text-body-sm text-secondary"
-                      >Siap Kirim Jabodetabek</span
-                    >
-                  </div>
-                </div>
-              </div>
-              <!-- Hero Visual / Real Warehouse Showcase -->
+<div class="lg:col-span-7 flex flex-col gap-space-md z-10">
+<div class="inline-flex items-center gap-space-xs bg-primary-fixed text-on-primary-fixed px-space-md py-1.5 rounded-full w-fit">
+<span class="material-symbols-outlined text-sm font-bold text-primary">verified</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-extrabold">{{ $settings['hero_badge'] }}</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-surface tracking-tight font-extrabold">
+{{ $settings['hero_title'] }}
+<span class="text-primary">{{ $settings['hero_title_accent'] }}</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">{{ $settings['hero_subtitle'] }}</p>
+<div class="flex flex-wrap items-center gap-space-md pt-space-xs">
+<a class="inline-flex items-center gap-space-xs bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg px-space-lg py-3 rounded-lg shadow-md transition-all duration-200 hover:shadow-lg" href="{{ $settings['hero_cta_url'] }}">
+<span class="material-symbols-outlined text-xl">calculate</span>
+<span>{{ $settings['hero_cta_label'] }}</span>
+</a>
+<a class="inline-flex items-center gap-space-xs bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-lg text-label-lg px-space-lg py-3 rounded-lg shadow-sm transition-all duration-200" href="{{ route('pricelist.download') }}">
+<span class="material-symbols-outlined text-xl text-primary">download</span>
+<span>Unduh Katalog Harga PDF</span>
+</a>
+</div>
+<!-- Trust Badges Bar -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-md pt-space-md">
+@foreach ($stats as $stat)
+@php
+    $statTone = match ($stat->tone) { 'tertiary' => 'text-tertiary', 'primary' => 'text-primary', default => 'text-on-surface' };
+@endphp
+<div class="flex flex-col bg-surface-container-lowest p-space-sm rounded-lg shadow-sm">
+<span class="font-headline-sm text-headline-sm font-bold {{ $statTone }}">{{ $stat->value }}</span>
+<span class="font-body-sm text-body-sm text-secondary">{{ $stat->label }}</span>
+</div>
+@endforeach
+</div>
+</div>
+<!-- Hero Visual / Real Warehouse Showcase -->
               <div class="lg:col-span-5 relative">
                 <div
                   class="relative rounded-xl overflow-hidden shadow-xl bg-surface-container-lowest"
@@ -125,7 +60,7 @@
                     <img
                       class="w-full h-full object-cover"
                       data-alt="Massive organized industrial warehouse interior loaded with stacked pallets of certified cement bags, neatly arranged structural steel rebar bundles, and yellow overhead gantry crane in pristine modern lighting"
-                      src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVmICVUxuHfr4iVXXnlEp4f41ZIcS_jRf_fN36eN66VTkeLNdB-WSkB_Cu6O9nReIDbfwgXO-wZMkhBc7oiMfbHDxQhooTrdVKalkbLkvz2niu3lxkLj2FOXjdogOnao992K0Ksr78ou0EZFAYSL6aKDFKruDPO51TcXNc-DcAx-0rW8wfcjqgMVyCDM8lYbB9as4rfAp052RLwpJj8ovDI1wz4-K2lSzifUfRfs3oSrQsUogoekC6"
+                      src="{{ $settings['hero_image'] }}"
                     />
                     <div
                       class="absolute inset-0 bg-gradient-to-t from-inverse-surface/90 via-inverse-surface/20 to-transparent"
@@ -191,214 +126,87 @@
           </div>
         </section>
         <!-- QUICK ESTIMATOR / MINI CALCULATOR WIDGET -->
-        <section
-          class="relative max-w-[1440px] mx-auto px-margin -mt-12 z-20 w-full mb-space-xl"
-          id="kalkulator-cepat"
-        >
-          <div
-            class="bg-surface-container-lowest rounded-xl shadow-xl p-space-lg"
-          >
-            <div
-              class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-space-md pb-space-md"
-            >
-              <div>
-                <div
-                  class="flex items-center gap-space-xs text-primary font-bold"
-                >
-                  <span class="material-symbols-outlined text-xl"
-                    >analytics</span
-                  >
-                  <span
-                    class="font-label-sm text-label-sm uppercase tracking-wider"
-                    >Kalkulator Simulasi Instan</span
-                  >
-                </div>
-                <h2
-                  class="font-headline-md text-headline-md font-bold text-on-surface"
-                >
-                  Hitung Kebutuhan Bahan Konstruksi Dalam 10 Detik
-                </h2>
-              </div>
-              <p class="font-body-sm text-body-sm text-secondary max-w-md">
-                Hindari kelebihan atau kekurangan material di lokasi. Formula
-                kami mengacu pada standar SNI Analisis Harga Satuan Pekerjaan
-                (AHSP).
-              </p>
-            </div>
-            <!-- Segmented Calculator Types -->
-            <div class="flex flex-wrap gap-space-xs pb-space-md">
-              <button
-                class="calc-tab px-space-md py-space-sm rounded font-label-md text-label-md font-bold bg-primary text-on-primary transition-colors flex items-center gap-1.5"
-                id="btn-tab-dinding"
-              >
-                <span class="material-symbols-outlined text-base"
-                  >square_foot</span
-                >
-                Dinding Bata Merah
-              </button>
-              <button
-                class="calc-tab px-space-md py-space-sm rounded font-label-md text-label-md font-semibold bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors flex items-center gap-1.5"
-                id="btn-tab-lantai"
-              >
-                <span class="material-symbols-outlined text-base"
-                  >grid_view</span
-                >
-                Keramik / Granit Lantai
-              </button>
-              <button
-                class="calc-tab px-space-md py-space-sm rounded font-label-md text-label-md font-semibold bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors flex items-center gap-1.5"
-                id="btn-tab-cat"
-              >
-                <span class="material-symbols-outlined text-base"
-                  >format_paint</span
-                >
-                Pengecatan Tembok
-              </button>
-            </div>
-            <!-- Estimator Body -->
-            <div
-              class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-center bg-surface-container-low p-space-lg rounded-lg"
-            >
-              <!-- Input Fields -->
-              <div
-                class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-space-md"
-              >
-                <div class="flex flex-col gap-1.5">
-                  <label
-                    class="font-label-md text-label-md font-bold text-on-surface flex justify-between"
-                  >
-                    <span>Panjang Bidang / Ruang</span>
-                    <span class="text-primary font-bold" id="label-panjang-val"
-                      >10 Meter</span
-                    >
-                  </label>
-                  <div class="relative flex items-center">
-                    <input
-                      class="w-full h-2 bg-surface-container-highest rounded-lg appearance-none cursor-pointer accent-primary"
-                      id="input-panjang"
-                      max="50"
-                      min="1"
-                      type="range"
-                      value="10"
-                    />
-                  </div>
-                  <div
-                    class="flex justify-between font-label-sm text-label-sm text-secondary"
-                  >
-                    <span>1 m</span>
-                    <span>25 m</span>
-                    <span>50 m</span>
-                  </div>
-                </div>
-                <div class="flex flex-col gap-1.5">
-                  <label
-                    class="font-label-md text-label-md font-bold text-on-surface flex justify-between"
-                  >
-                    <span id="label-lebar-name">Tinggi Dinding</span>
-                    <span class="text-primary font-bold" id="label-lebar-val"
-                      >3.5 Meter</span
-                    >
-                  </label>
-                  <div class="relative flex items-center">
-                    <input
-                      class="w-full h-2 bg-surface-container-highest rounded-lg appearance-none cursor-pointer accent-primary"
-                      id="input-lebar"
-                      max="15"
-                      min="1"
-                      step="0.5"
-                      type="range"
-                      value="3.5"
-                    />
-                  </div>
-                  <div
-                    class="flex justify-between font-label-sm text-label-sm text-secondary"
-                  >
-                    <span>1 m</span>
-                    <span>8 m</span>
-                    <span>15 m</span>
-                  </div>
-                </div>
-                <div
-                  class="sm:col-span-2 flex items-center justify-between pt-space-xs font-body-sm text-body-sm text-secondary"
-                >
-                  <span class="flex items-center gap-1 text-tertiary font-bold">
-                    <span class="material-symbols-outlined text-sm">tune</span>
-                    Toleransi Waste / Susut Material: 5% Otomatis Dihitung
-                  </span>
-                  <span class="text-on-surface font-semibold"
-                    >Total Luas:
-                    <span class="text-primary font-bold" id="val-luas">35</span>
-                    m²</span
-                  >
-                </div>
-              </div>
-              <!-- Instant Calculation Result Summary -->
-              <div
-                class="lg:col-span-5 bg-surface-container-lowest p-space-md rounded-lg shadow-sm flex flex-col gap-space-sm"
-              >
-                <div class="flex items-center justify-between">
-                  <span
-                    class="font-label-sm text-label-sm uppercase font-bold text-secondary"
-                    >Estimasi Kebutuhan Anda</span
-                  >
-                  <span
-                    class="bg-tertiary-container text-on-tertiary-container font-label-sm text-label-sm px-2 py-0.5 rounded font-bold"
-                    >AHSP Standar SNI</span
-                  >
-                </div>
-                <div class="grid grid-cols-2 gap-space-sm pt-space-xs">
-                  <div class="bg-surface-container-low p-space-sm rounded">
-                    <span
-                      class="font-body-sm text-body-sm text-secondary block"
-                      id="res-item1-label"
-                      >Bata Merah Standar</span
-                    >
-                    <span
-                      class="font-spec-numerical text-spec-numerical text-on-surface font-extrabold"
-                      id="res-item1-val"
-                      >2.572 Pcs</span
-                    >
-                  </div>
-                  <div class="bg-surface-container-low p-space-sm rounded">
-                    <span
-                      class="font-body-sm text-body-sm text-secondary block"
-                      id="res-item2-label"
-                      >Semen Portland (50kg)</span
-                    >
-                    <span
-                      class="font-spec-numerical text-spec-numerical text-on-surface font-extrabold"
-                      id="res-item2-val"
-                      >12 Sak</span
-                    >
-                  </div>
-                </div>
-                <div class="flex items-center justify-between pt-space-xs">
-                  <div>
-                    <span
-                      class="font-label-sm text-label-sm text-secondary block"
-                      >Estimasi Biaya Material</span
-                    >
-                    <span
-                      class="font-headline-sm text-headline-sm font-bold text-primary"
-                      id="res-total-cost"
-                      >Rp 3.820.000*</span
-                    >
-                  </div>
-                  <a
-                    class="bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md font-bold px-space-md py-2.5 rounded transition-colors inline-flex items-center gap-1"
-                    href="#"
-                  >
-                    <span>Buka Rincian &amp; Order</span>
-                    <span class="material-symbols-outlined text-base"
-                      >arrow_forward</span
-                    >
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-        <!-- KATEGORI BAHAN BANGUNAN UNGGULAN -->
+<section class="relative max-w-[1440px] mx-auto px-margin -mt-12 z-20 w-full mb-space-xl" id="kalkulator-cepat">
+<div class="bg-surface-container-lowest rounded-xl shadow-xl p-space-lg" data-mini-calculator data-config="{{ json_encode($miniConfig) }}">
+<form id="mini-csrf" class="hidden">@csrf</form>
+<div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-space-md pb-space-md">
+<div>
+<div class="flex items-center gap-space-xs text-primary font-bold">
+<span class="material-symbols-outlined text-xl">analytics</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Kalkulator Simulasi Instan</span>
+</div>
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface">Hitung Kebutuhan Bahan Konstruksi Dalam 10 Detik</h2>
+</div>
+<p class="font-body-sm text-body-sm text-secondary max-w-md">Hindari kelebihan atau kekurangan material di lokasi. Formula kami mengacu pada standar SNI Analisis Harga Satuan Pekerjaan (AHSP).</p>
+</div>
+<!-- Segmented Calculator Types -->
+<div class="flex flex-wrap gap-space-xs pb-space-md">
+@foreach ($miniWorkTypes as $index => $type)
+<button class="calc-tab px-space-md py-space-sm rounded font-label-md text-label-md transition-colors flex items-center gap-1.5 {{ $index === 0 ? 'font-bold bg-primary text-on-primary' : 'font-semibold bg-surface-container text-on-surface hover:bg-surface-container-high' }}" data-mini-work="{{ $type->slug }}" type="button">
+<span class="material-symbols-outlined text-base">{{ $type->icon ?: 'square_foot' }}</span>
+{{ $type->name }}
+</button>
+@endforeach
+</div>
+<!-- Estimator Body -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-center bg-surface-container-low p-space-lg rounded-lg">
+<!-- Input Fields -->
+<div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+@foreach ([0, 1] as $sliderIndex)
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md font-bold text-on-surface flex justify-between">
+<span data-mini-slider-label="{{ $sliderIndex }}">-</span>
+<span class="text-primary font-bold" data-mini-slider-value="{{ $sliderIndex }}">-</span>
+</label>
+<div class="relative flex items-center">
+<input class="w-full h-2 bg-surface-container-highest rounded-lg appearance-none cursor-pointer accent-primary" data-mini-slider-input="{{ $sliderIndex }}" max="50" min="1" step="0.1" type="range" value="1">
+</div>
+<div class="flex justify-between font-label-sm text-label-sm text-secondary">
+<span data-mini-slider-min="{{ $sliderIndex }}">1 m</span>
+<span data-mini-slider-mid="{{ $sliderIndex }}">25 m</span>
+<span data-mini-slider-max="{{ $sliderIndex }}">50 m</span>
+</div>
+</div>
+@endforeach
+<div class="sm:col-span-2 flex items-center justify-between pt-space-xs font-body-sm text-body-sm text-secondary">
+<span class="flex items-center gap-1 text-tertiary font-bold">
+<span class="material-symbols-outlined text-sm">tune</span>
+Toleransi Waste / Susut Material: 5% Otomatis Dihitung
+</span>
+<span class="text-on-surface font-semibold">Total Luas: <span class="text-primary font-bold" data-mini-basis>0</span> <span data-mini-basis-unit>m²</span></span>
+</div>
+</div>
+<!-- Instant Calculation Result Summary -->
+<div class="lg:col-span-5 bg-surface-container-lowest p-space-md rounded-lg shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase font-bold text-secondary">Estimasi Kebutuhan Anda</span>
+<span class="bg-tertiary-container text-on-tertiary-container font-label-sm text-label-sm px-2 py-0.5 rounded font-bold">AHSP Standar SNI</span>
+</div>
+<div class="grid grid-cols-2 gap-space-sm pt-space-xs">
+<div class="bg-surface-container-low p-space-sm rounded">
+<span class="font-body-sm text-body-sm text-secondary block" data-mini-item1-label>-</span>
+<span class="font-spec-numerical text-spec-numerical text-on-surface font-extrabold" data-mini-item1-value>-</span>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded">
+<span class="font-body-sm text-body-sm text-secondary block" data-mini-item2-label>-</span>
+<span class="font-spec-numerical text-spec-numerical text-on-surface font-extrabold" data-mini-item2-value>-</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<div>
+<span class="font-label-sm text-label-sm text-secondary block">Estimasi Biaya Material</span>
+<span class="font-headline-sm text-headline-sm font-bold text-primary" data-mini-total>Rp 0*</span>
+</div>
+<a class="bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md font-bold px-space-md py-2.5 rounded transition-colors inline-flex items-center gap-1" href="{{ route('calculator.index', ['work' => $miniWorkTypes->first()?->slug]) }}" data-mini-link>
+<span>Buka Rincian &amp; Order</span>
+<span class="material-symbols-outlined text-base">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- KATEGORI BAHAN BANGUNAN UNGGULAN -->
         <section class="max-w-[1440px] mx-auto px-margin py-space-lg w-full">
           <div
             class="flex flex-col md:flex-row md:items-end justify-between mb-space-lg gap-space-sm"
@@ -423,388 +231,35 @@
             </a>
           </div>
           <!-- Category Grid -->
-          <div
-            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter"
-          >
-            <!-- Card 1: Besi & Baja -->
-            <div
-              class="group bg-surface-container-lowest p-space-lg rounded-xl shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between"
-            >
-              <div>
-                <div class="flex items-center justify-between mb-space-md">
-                  <div
-                    class="w-12 h-12 rounded bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors"
-                  >
-                    <span class="material-symbols-outlined text-2xl">iron</span>
-                  </div>
-                  <span
-                    class="font-label-sm text-label-sm bg-surface-container text-secondary px-2.5 py-1 rounded font-bold"
-                    >Mulai Rp 68.000 /btg</span
-                  >
-                </div>
-                <h3
-                  class="font-headline-sm text-headline-sm font-bold text-on-surface mb-space-xs group-hover:text-primary transition-colors"
-                >
-                  Besi &amp; Baja Struktural
-                </h3>
-                <p class="font-body-sm text-body-sm text-secondary mb-space-md">
-                  Besi beton polos &amp; ulir SNI sertifikat uji tarik, kawat
-                  bronjong, dan baja ringan.
-                </p>
-                <div class="space-y-1.5 pb-space-md">
-                  <div
-                    class="flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant"
-                  >
-                    <span>Besi Ulir D10 - D25 SNI</span>
-                    <span class="font-semibold text-on-surface">Tersedia</span>
-                  </div>
-                  <div
-                    class="flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant"
-                  >
-                    <span>Wiremesh M6, M8, M10 Lembar/Roll</span>
-                    <span class="font-semibold text-on-surface">Tersedia</span>
-                  </div>
-                  <div
-                    class="flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant"
-                  >
-                    <span>Baja Ringan Canal C &amp; Reng Zinc</span>
-                    <span class="font-semibold text-on-surface">Tersedia</span>
-                  </div>
-                </div>
-              </div>
-              <a
-                class="inline-flex items-center gap-1 font-label-md text-label-md font-bold text-primary group-hover:translate-x-1 transition-transform"
-                href="#"
-              >
-                Buka Katalog Besi Baja
-                <span class="material-symbols-outlined text-base"
-                  >chevron_right</span
-                >
-              </a>
-            </div>
-            <!-- Card 2: Semen & Mortar -->
-            <div
-              class="group bg-surface-container-lowest p-space-lg rounded-xl shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between"
-            >
-              <div>
-                <div class="flex items-center justify-between mb-space-md">
-                  <div
-                    class="w-12 h-12 rounded bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors"
-                  >
-                    <span class="material-symbols-outlined text-2xl"
-                      >hardware</span
-                    >
-                  </div>
-                  <span
-                    class="font-label-sm text-label-sm bg-surface-container text-secondary px-2.5 py-1 rounded font-bold"
-                    >Mulai Rp 48.000 /sak</span
-                  >
-                </div>
-                <h3
-                  class="font-headline-sm text-headline-sm font-bold text-on-surface mb-space-xs group-hover:text-primary transition-colors"
-                >
-                  Semen &amp; Mortar Instan
-                </h3>
-                <p class="font-body-sm text-body-sm text-secondary mb-space-md">
-                  Semen portland tipe 1, mortar thinbed hebel, acian halus, dan
-                  plester cepat kering.
-                </p>
-                <div class="space-y-1.5 pb-space-md">
-                  <div
-                    class="flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant"
-                  >
-                    <span>Semen Gresik, Holcim, Tiga Roda 40-50kg</span>
-                    <span class="font-semibold text-on-surface"
-                      >Ready Stock</span
-                    >
-                  </div>
-                  <div
-                    class="flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant"
-                  >
-                    <span>Mortar Utama (MU) Pasangan Bata Ringan</span>
-                    <span class="font-semibold text-on-surface"
-                      >Ready Stock</span
-                    >
-                  </div>
-                  <div
-                    class="flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant"
-                  >
-                    <span>Semen Putih &amp; Tile Adhesive</span>
-                    <span class="font-semibold text-on-surface"
-                      >Ready Stock</span
-                    >
-                  </div>
-                </div>
-              </div>
-              <a
-                class="inline-flex items-center gap-1 font-label-md text-label-md font-bold text-primary group-hover:translate-x-1 transition-transform"
-                href="#"
-              >
-                Buka Katalog Semen
-                <span class="material-symbols-outlined text-base"
-                  >chevron_right</span
-                >
-              </a>
-            </div>
-            <!-- Card 3: Pasir & Agregat -->
-            <div
-              class="group bg-surface-container-lowest p-space-lg rounded-xl shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between"
-            >
-              <div>
-                <div class="flex items-center justify-between mb-space-md">
-                  <div
-                    class="w-12 h-12 rounded bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors"
-                  >
-                    <span class="material-symbols-outlined text-2xl"
-                      >grain</span
-                    >
-                  </div>
-                  <span
-                    class="font-label-sm text-label-sm bg-surface-container text-secondary px-2.5 py-1 rounded font-bold"
-                    >Mulai Rp 220.000 /m³</span
-                  >
-                </div>
-                <h3
-                  class="font-headline-sm text-headline-sm font-bold text-on-surface mb-space-xs group-hover:text-primary transition-colors"
-                >
-                  Pasir, Batu &amp; Agregat
-                </h3>
-                <p class="font-body-sm text-body-sm text-secondary mb-space-md">
-                  Material curah bersih lumpur rendah, siap kirim armada dump
-                  truck Colt Diesel s/d Tronton.
-                </p>
-                <div class="space-y-1.5 pb-space-md">
-                  <div
-                    class="flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant"
-                  >
-                    <span>Pasir Bangka Asli (Super Halus)</span>
-                    <span class="font-semibold text-on-surface"
-                      >Dump Truck</span
-                    >
-                  </div>
-                  <div
-                    class="flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant"
-                  >
-                    <span>Batu Split 1-2 Cor &amp; Abu Batu</span>
-                    <span class="font-semibold text-on-surface"
-                      >Dump Truck</span
-                    >
-                  </div>
-                  <div
-                    class="flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant"
-                  >
-                    <span>Batu Kali Pondasi &amp; Makadam</span>
-                    <span class="font-semibold text-on-surface"
-                      >Dump Truck</span
-                    >
-                  </div>
-                </div>
-              </div>
-              <a
-                class="inline-flex items-center gap-1 font-label-md text-label-md font-bold text-primary group-hover:translate-x-1 transition-transform"
-                href="#"
-              >
-                Buka Katalog Agregat Curah
-                <span class="material-symbols-outlined text-base"
-                  >chevron_right</span
-                >
-              </a>
-            </div>
-            <!-- Card 4: Keramik & Granit -->
-            <div
-              class="group bg-surface-container-lowest p-space-lg rounded-xl shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between"
-            >
-              <div>
-                <div class="flex items-center justify-between mb-space-md">
-                  <div
-                    class="w-12 h-12 rounded bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors"
-                  >
-                    <span class="material-symbols-outlined text-2xl"
-                      >dashboard</span
-                    >
-                  </div>
-                  <span
-                    class="font-label-sm text-label-sm bg-surface-container text-secondary px-2.5 py-1 rounded font-bold"
-                    >Mulai Rp 115.000 /dus</span
-                  >
-                </div>
-                <h3
-                  class="font-headline-sm text-headline-sm font-bold text-on-surface mb-space-xs group-hover:text-primary transition-colors"
-                >
-                  Keramik &amp; Granit Lantai
-                </h3>
-                <p class="font-body-sm text-body-sm text-secondary mb-space-md">
-                  Pilihan motif marmer, polished porcelain tile 60x60, matte
-                  anti-slip kamar mandi.
-                </p>
-                <div class="space-y-1.5 pb-space-md">
-                  <div
-                    class="flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant"
-                  >
-                    <span>Granite Tile 60x60 Glazed Polished</span>
-                    <span class="font-semibold text-on-surface"
-                      >Seri Premium</span
-                    >
-                  </div>
-                  <div
-                    class="flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant"
-                  >
-                    <span>Keramik Lantai 40x40 &amp; 50x50 Roman</span>
-                    <span class="font-semibold text-on-surface"
-                      >Kualitas KW1</span
-                    >
-                  </div>
-                  <div
-                    class="flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant"
-                  >
-                    <span>Stepnosing &amp; Plint Tangga Granit</span>
-                    <span class="font-semibold text-on-surface"
-                      >Presisi Tinggi</span
-                    >
-                  </div>
-                </div>
-              </div>
-              <a
-                class="inline-flex items-center gap-1 font-label-md text-label-md font-bold text-primary group-hover:translate-x-1 transition-transform"
-                href="#"
-              >
-                Buka Katalog Granit
-                <span class="material-symbols-outlined text-base"
-                  >chevron_right</span
-                >
-              </a>
-            </div>
-            <!-- Card 5: Atap & Partisi -->
-            <div
-              class="group bg-surface-container-lowest p-space-lg rounded-xl shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between"
-            >
-              <div>
-                <div class="flex items-center justify-between mb-space-md">
-                  <div
-                    class="w-12 h-12 rounded bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors"
-                  >
-                    <span class="material-symbols-outlined text-2xl"
-                      >roofing</span
-                    >
-                  </div>
-                  <span
-                    class="font-label-sm text-label-sm bg-surface-container text-secondary px-2.5 py-1 rounded font-bold"
-                    >Mulai Rp 42.000 /lbr</span
-                  >
-                </div>
-                <h3
-                  class="font-headline-sm text-headline-sm font-bold text-on-surface mb-space-xs group-hover:text-primary transition-colors"
-                >
-                  Atap, Plafon &amp; Partisi
-                </h3>
-                <p class="font-body-sm text-body-sm text-secondary mb-space-md">
-                  Spandek pasir peredam panas, genteng metal color, gypsum board
-                  Jayaboard, &amp; hollow galvalum.
-                </p>
-                <div class="space-y-1.5 pb-space-md">
-                  <div
-                    class="flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant"
-                  >
-                    <span>Spandek Pasir 0.30mm - 0.40mm</span>
-                    <span class="font-semibold text-on-surface"
-                      >Potong Custom</span
-                    >
-                  </div>
-                  <div
-                    class="flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant"
-                  >
-                    <span>Gypsum Board 9mm Elephant/Jaya</span>
-                    <span class="font-semibold text-on-surface"
-                      >SNI Tahan Lembab</span
-                    >
-                  </div>
-                  <div
-                    class="flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant"
-                  >
-                    <span>Rangka Hollow 2x4 &amp; 4x4 Tebal 0.3mm</span>
-                    <span class="font-semibold text-on-surface"
-                      >Anti Karat</span
-                    >
-                  </div>
-                </div>
-              </div>
-              <a
-                class="inline-flex items-center gap-1 font-label-md text-label-md font-bold text-primary group-hover:translate-x-1 transition-transform"
-                href="#"
-              >
-                Buka Katalog Atap
-                <span class="material-symbols-outlined text-base"
-                  >chevron_right</span
-                >
-              </a>
-            </div>
-            <!-- Card 6: Cat & Waterproofing -->
-            <div
-              class="group bg-surface-container-lowest p-space-lg rounded-xl shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between"
-            >
-              <div>
-                <div class="flex items-center justify-between mb-space-md">
-                  <div
-                    class="w-12 h-12 rounded bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors"
-                  >
-                    <span class="material-symbols-outlined text-2xl"
-                      >format_paint</span
-                    >
-                  </div>
-                  <span
-                    class="font-label-sm text-label-sm bg-surface-container text-secondary px-2.5 py-1 rounded font-bold"
-                    >Mulai Rp 180.000 /pail</span
-                  >
-                </div>
-                <h3
-                  class="font-headline-sm text-headline-sm font-bold text-on-surface mb-space-xs group-hover:text-primary transition-colors"
-                >
-                  Cat &amp; Waterproofing
-                </h3>
-                <p class="font-body-sm text-body-sm text-secondary mb-space-md">
-                  Pelapis membran anti rembes dak beton, cat eksterior cuaca
-                  tropis, dan cat primer anti alkali.
-                </p>
-                <div class="space-y-1.5 pb-space-md">
-                  <div
-                    class="flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant"
-                  >
-                    <span>Aquaproof, No Drop, Sika Coat 20kg</span>
-                    <span class="font-semibold text-on-surface"
-                      >Waterproof Kuat</span
-                    >
-                  </div>
-                  <div
-                    class="flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant"
-                  >
-                    <span>Dulux Weathershield / Jotun Jotashield</span>
-                    <span class="font-semibold text-on-surface"
-                      >Garansi 8 Tahun</span
-                    >
-                  </div>
-                  <div
-                    class="flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant"
-                  >
-                    <span>Sikadur Epoxy Grouting &amp; Sealant</span>
-                    <span class="font-semibold text-on-surface"
-                      >Kelas Industri</span
-                    >
-                  </div>
-                </div>
-              </div>
-              <a
-                class="inline-flex items-center gap-1 font-label-md text-label-md font-bold text-primary group-hover:translate-x-1 transition-transform"
-                href="#"
-              >
-                Buka Katalog Cat &amp; Pelapis
-                <span class="material-symbols-outlined text-base"
-                  >chevron_right</span
-                >
-              </a>
-            </div>
-          </div>
-        </section>
-        <!-- PRODUK TERLARIS & PROMO GROSIR KONTRAKTOR -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+@foreach ($categories as $category)
+<div class="group bg-surface-container-lowest p-space-lg rounded-xl shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<div class="w-12 h-12 rounded bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-2xl">{{ $category->icon ?: 'category' }}</span>
+</div>
+<span class="font-label-sm text-label-sm bg-surface-container text-secondary px-2.5 py-1 rounded font-bold">{{ $category->products_count }} Produk</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface mb-space-xs group-hover:text-primary transition-colors">{{ $category->name }}</h3>
+<p class="font-body-sm text-body-sm text-secondary mb-space-md">{{ $category->description }}</p>
+<div class="space-y-1.5 pb-space-md">
+@foreach (collect($category->highlights ?? [])->take(3) as $highlight)
+<div class="flex items-center justify-between text-body-sm font-body-sm text-on-surface-variant">
+<span>{{ $highlight['label'] ?? '' }}</span>
+<span class="font-semibold text-on-surface">{{ $highlight['note'] ?? '' }}</span>
+</div>
+@endforeach
+</div>
+</div>
+<a class="inline-flex items-center gap-1 font-label-md text-label-md font-bold text-primary group-hover:translate-x-1 transition-transform" href="{{ route('catalog.index', ['category' => $category->slug]) }}">
+Buka Katalog {{ $category->name }}
+<span class="material-symbols-outlined text-base">chevron_right</span>
+</a>
+</div>
+@endforeach
+</div>
+<!-- PRODUK TERLARIS & PROMO GROSIR KONTRAKTOR -->
         <section class="max-w-[1440px] mx-auto px-margin py-space-xl w-full">
           <div
             class="bg-surface-container-low rounded-2xl p-space-lg md:p-space-xl"
@@ -846,649 +301,120 @@
               </div>
             </div>
             <!-- Product Cards Grid -->
-            <div
-              class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter"
-            >
-              <!-- Item 1: Semen Gresik 40kg -->
-              <div
-                class="bg-surface-container-lowest rounded-lg p-space-md shadow-sm flex flex-col justify-between"
-              >
-                <div>
-                  <div
-                    class="relative w-full h-44 rounded bg-surface-container overflow-hidden mb-space-sm"
-                  >
-                    <img
-                      class="w-full h-full object-cover"
-                      data-alt="Stacked authentic branded paper sacks of Portland Cement Gresik on wooden delivery pallet in clean construction warehouse"
-                      src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpkamlLSm8TtVjgFBS7LvyfbL-of3tKjPROh8eYvImTtvkCIyBxgFyHvsqfnoLu1wpeGYOqP-gIRXypZRnX5RhJXWiNBrzuhIVFR3PzxNibZn_2OM31IobGekp9ISjO1K_XujCeYfFK0h1AfEVw7g0YuupTmIFlhTYBfssxa5r0hTjRRx97GmtINqQshnul5BQysDLwshgwVHRlRRvK_ucVvLe8C4g2E3mcYx5jo9Gz-ZoYVVKaGZy"
-                    />
-                    <span
-                      class="absolute top-2 left-2 bg-tertiary-container text-on-tertiary-container font-label-sm text-label-sm px-2 py-0.5 rounded font-bold uppercase"
-                      >SNI 2049:2015</span
-                    >
-                    <span
-                      class="absolute bottom-2 right-2 bg-surface-container-lowest/90 text-on-surface font-label-sm text-label-sm px-1.5 py-0.5 rounded font-bold"
-                      >SKU: SMN-GRS-40</span
-                    >
-                  </div>
-                  <span
-                    class="font-label-sm text-label-sm font-bold text-secondary uppercase tracking-wider"
-                    >PT Semen Indonesia</span
-                  >
-                  <h4
-                    class="font-headline-sm text-headline-sm font-bold text-on-surface leading-snug"
-                  >
-                    Semen Portland Tipe I (40kg)
-                  </h4>
-                  <div class="mt-space-sm pt-space-xs">
-                    <div class="flex items-baseline gap-1">
-                      <span
-                        class="font-spec-numerical text-spec-numerical font-extrabold text-on-surface"
-                        >Rp 53.500</span
-                      >
-                      <span class="font-body-sm text-body-sm text-secondary"
-                        >/sak</span
-                      >
-                    </div>
-                    <div
-                      class="bg-surface-container p-2 rounded mt-1 flex items-center justify-between"
-                    >
-                      <span
-                        class="font-label-sm text-label-sm font-bold text-primary"
-                        >Min. 100 Sak:</span
-                      >
-                      <span
-                        class="font-label-md text-label-md font-extrabold text-primary"
-                        >Rp 50.800 /sak</span
-                      >
-                    </div>
-                  </div>
-                </div>
-                <div class="pt-space-md">
-                  <div
-                    class="flex items-center gap-1 text-tertiary font-label-sm text-label-sm font-bold mb-2"
-                  >
-                    <span class="w-2 h-2 rounded-full bg-tertiary"></span> Stok
-                    Gudang: 4.800 Sak
-                  </div>
-                  <button
-                    class="w-full bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md font-bold py-2.5 rounded transition-colors flex items-center justify-center gap-1.5"
-                  >
-                    <span class="material-symbols-outlined text-base"
-                      >add_shopping_cart</span
-                    >
-                    <span>+ Keranjang Proyek</span>
-                  </button>
-                </div>
-              </div>
-              <!-- Item 2: Besi Beton Ulir D13 -->
-              <div
-                class="bg-surface-container-lowest rounded-lg p-space-md shadow-sm flex flex-col justify-between"
-              >
-                <div>
-                  <div
-                    class="relative w-full h-44 rounded bg-surface-container overflow-hidden mb-space-sm"
-                  >
-                    <img
-                      class="w-full h-full object-cover"
-                      data-alt="Close up view of certified ribbed structural deformed steel rebar rods with manufacturer stamp in industrial metal workshop"
-                      src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgjvXdNsQ4UMaX4xRNz5ThIJbnsPMTw16rFOKfusvJpAT_Ynf5UK32BLs0IINo5IZwbPyIs0kuyIvPthfvBZNw03u4IblOJrabzAU81R08SRIOSGsn-NEoEM9Kghu_CqStjUHhCII_6dtePytZbD9McPA1YoXAtpNXV1k_QI8fSEOent4X-Vxwcp7ThLRID9DvavywVw3RNepXP6Ipzcvxq9hWmbxKr3_Li-SOEPWtCK6UFDwjxIIx"
-                    />
-                    <span
-                      class="absolute top-2 left-2 bg-tertiary-container text-on-tertiary-container font-label-sm text-label-sm px-2 py-0.5 rounded font-bold uppercase"
-                      >SNI BjTS 420B</span
-                    >
-                    <span
-                      class="absolute bottom-2 right-2 bg-surface-container-lowest/90 text-on-surface font-label-sm text-label-sm px-1.5 py-0.5 rounded font-bold"
-                      >SKU: BST-ULR-13</span
-                    >
-                  </div>
-                  <span
-                    class="font-label-sm text-label-sm font-bold text-secondary uppercase tracking-wider"
-                    >Krakatau Steel / Master</span
-                  >
-                  <h4
-                    class="font-headline-sm text-headline-sm font-bold text-on-surface leading-snug"
-                  >
-                    Besi Beton Ulir D13 (12 Meter)
-                  </h4>
-                  <div class="mt-space-sm pt-space-xs">
-                    <div class="flex items-baseline gap-1">
-                      <span
-                        class="font-spec-numerical text-spec-numerical font-extrabold text-on-surface"
-                        >Rp 128.500</span
-                      >
-                      <span class="font-body-sm text-body-sm text-secondary"
-                        >/batang</span
-                      >
-                    </div>
-                    <div
-                      class="bg-surface-container p-2 rounded mt-1 flex items-center justify-between"
-                    >
-                      <span
-                        class="font-label-sm text-label-sm font-bold text-primary"
-                        >Min. 50 Btg:</span
-                      >
-                      <span
-                        class="font-label-md text-label-md font-extrabold text-primary"
-                        >Rp 124.000 /btg</span
-                      >
-                    </div>
-                  </div>
-                </div>
-                <div class="pt-space-md">
-                  <div
-                    class="flex items-center gap-1 text-tertiary font-label-sm text-label-sm font-bold mb-2"
-                  >
-                    <span class="w-2 h-2 rounded-full bg-tertiary"></span>
-                    Toleransi Full 0.2mm (SNI)
-                  </div>
-                  <button
-                    class="w-full bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md font-bold py-2.5 rounded transition-colors flex items-center justify-center gap-1.5"
-                  >
-                    <span class="material-symbols-outlined text-base"
-                      >add_shopping_cart</span
-                    >
-                    <span>+ Keranjang Proyek</span>
-                  </button>
-                </div>
-              </div>
-              <!-- Item 3: Mortar Thinbed MU-380 -->
-              <div
-                class="bg-surface-container-lowest rounded-lg p-space-md shadow-sm flex flex-col justify-between"
-              >
-                <div>
-                  <div
-                    class="relative w-full h-44 rounded bg-surface-container overflow-hidden mb-space-sm"
-                  >
-                    <img
-                      class="w-full h-full object-cover"
-                      data-alt="Neat stacked bags of adhesive thinbed mortar for lightweight aerated concrete blocks inside a building materials distribution center"
-                      src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmSRxNVdRplC3ZAbmrXvdSqyJTEQJ24VwR7aIOtPxg7OlgRle-EJh8eq_qtEr6sR6_u7Cs3zUzJkkP_7xLXMGT5k-xIxtIF8iJNjSMfRechitlg84mRvIv3YFcB8CL9R8BlaQfXrOCwwwzX2jUCd8G0R1Sk7jjHz65vdDFgYn3lo3SN-YB3FJTd5lVPQPRQa4RUSHT_s--idTLoTnKsl1vKfcyubEZ1Ppd0Yt1kAZAC-d7SitYhSuY"
-                    />
-                    <span
-                      class="absolute top-2 left-2 bg-tertiary-container text-on-tertiary-container font-label-sm text-label-sm px-2 py-0.5 rounded font-bold uppercase"
-                      >ISO 9001:2015</span
-                    >
-                    <span
-                      class="absolute bottom-2 right-2 bg-surface-container-lowest/90 text-on-surface font-label-sm text-label-sm px-1.5 py-0.5 rounded font-bold"
-                      >SKU: MRT-MU380-40</span
-                    >
-                  </div>
-                  <span
-                    class="font-label-sm text-label-sm font-bold text-secondary uppercase tracking-wider"
-                    >Mortar Utama Weber</span
-                  >
-                  <h4
-                    class="font-headline-sm text-headline-sm font-bold text-on-surface leading-snug"
-                  >
-                    Mortar Thinbed MU-380 (40kg)
-                  </h4>
-                  <div class="mt-space-sm pt-space-xs">
-                    <div class="flex items-baseline gap-1">
-                      <span
-                        class="font-spec-numerical text-spec-numerical font-extrabold text-on-surface"
-                        >Rp 89.000</span
-                      >
-                      <span class="font-body-sm text-body-sm text-secondary"
-                        >/sak</span
-                      >
-                    </div>
-                    <div
-                      class="bg-surface-container p-2 rounded mt-1 flex items-center justify-between"
-                    >
-                      <span
-                        class="font-label-sm text-label-sm font-bold text-primary"
-                        >Min. 40 Sak:</span
-                      >
-                      <span
-                        class="font-label-md text-label-md font-extrabold text-primary"
-                        >Rp 84.500 /sak</span
-                      >
-                    </div>
-                  </div>
-                </div>
-                <div class="pt-space-md">
-                  <div
-                    class="flex items-center gap-1 text-tertiary font-label-sm text-label-sm font-bold mb-2"
-                  >
-                    <span class="w-2 h-2 rounded-full bg-tertiary"></span> Daya
-                    Sebar: 10m² Hebel
-                  </div>
-                  <button
-                    class="w-full bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md font-bold py-2.5 rounded transition-colors flex items-center justify-center gap-1.5"
-                  >
-                    <span class="material-symbols-outlined text-base"
-                      >add_shopping_cart</span
-                    >
-                    <span>+ Keranjang Proyek</span>
-                  </button>
-                </div>
-              </div>
-              <!-- Item 4: Granit 60x60 Glazed Polished -->
-              <div
-                class="bg-surface-container-lowest rounded-lg p-space-md shadow-sm flex flex-col justify-between"
-              >
-                <div>
-                  <div
-                    class="relative w-full h-44 rounded bg-surface-container overflow-hidden mb-space-sm"
-                  >
-                    <img
-                      class="w-full h-full object-cover"
-                      data-alt="High gloss white polished marble veined porcelain tiles displayed vertically in luxury architectural sample showroom"
-                      src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxjNUaHvA1LFnTRnSO9KNPRBMQ2f7DJwkqNiaqI7FHm17Mm0QZGw5sVg36gXq5vLmZ-3-YNMCfWEpITrq-X_zJgfTeloibTn6I-RGLpwj8k5X5tGGtcFQfYCjrvm33lS91yEvEsmAEDLTejBtj_4bT8PPbQwNbkgEbpCU3fp8FvU81xgDKXn8e89RsJq7seQkifevaIcbh-U7QTrQ5x4Dg9XMTMp-yoRjQG84geI_8fuQ_pirSHgMf"
-                    />
-                    <span
-                      class="absolute top-2 left-2 bg-tertiary-container text-on-tertiary-container font-label-sm text-label-sm px-2 py-0.5 rounded font-bold uppercase"
-                      >Kualitas KW1</span
-                    >
-                    <span
-                      class="absolute bottom-2 right-2 bg-surface-container-lowest/90 text-on-surface font-label-sm text-label-sm px-1.5 py-0.5 rounded font-bold"
-                      >SKU: GRN-CARR-60</span
-                    >
-                  </div>
-                  <span
-                    class="font-label-sm text-label-sm font-bold text-secondary uppercase tracking-wider"
-                    >Indogress Porcelain</span
-                  >
-                  <h4
-                    class="font-headline-sm text-headline-sm font-bold text-on-surface leading-snug"
-                  >
-                    Granit Carrara White 60x60
-                  </h4>
-                  <div class="mt-space-sm pt-space-xs">
-                    <div class="flex items-baseline gap-1">
-                      <span
-                        class="font-spec-numerical text-spec-numerical font-extrabold text-on-surface"
-                        >Rp 178.000</span
-                      >
-                      <span class="font-body-sm text-body-sm text-secondary"
-                        >/dus (1.44m²)</span
-                      >
-                    </div>
-                    <div
-                      class="bg-surface-container p-2 rounded mt-1 flex items-center justify-between"
-                    >
-                      <span
-                        class="font-label-sm text-label-sm font-bold text-primary"
-                        >Min. 50 Dus:</span
-                      >
-                      <span
-                        class="font-label-md text-label-md font-extrabold text-primary"
-                        >Rp 165.000 /dus</span
-                      >
-                    </div>
-                  </div>
-                </div>
-                <div class="pt-space-md">
-                  <div
-                    class="flex items-center gap-1 text-tertiary font-label-sm text-label-sm font-bold mb-2"
-                  >
-                    <span class="w-2 h-2 rounded-full bg-tertiary"></span> Stok
-                    Ready: 620 Dus
-                  </div>
-                  <button
-                    class="w-full bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md font-bold py-2.5 rounded transition-colors flex items-center justify-center gap-1.5"
-                  >
-                    <span class="material-symbols-outlined text-base"
-                      >add_shopping_cart</span
-                    >
-                    <span>+ Keranjang Proyek</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-        <!-- VALUE PILLARS / MENGAPA MEMILIH KARYAMATERIAL -->
-        <section class="max-w-[1440px] mx-auto px-margin py-space-xl w-full">
-          <div class="text-center max-w-2xl mx-auto mb-space-xl">
-            <span
-              class="font-label-sm text-label-sm uppercase tracking-wider font-extrabold text-primary"
-              >Kemitraan Terpercaya</span
-            >
-            <h2
-              class="font-headline-xl text-headline-xl font-bold text-on-surface mt-1"
-            >
-              Mengapa Kontraktor &amp; Pengembang Memilih KaryaMaterial?
-            </h2>
-            <p class="font-body-md text-body-md text-secondary mt-2">
-              Infrastruktur pasokan terintegrasi yang dirancang untuk mencegah
-              keterlambatan jadwal konstruksi dan menjaga efisiensi cashflow.
-            </p>
-          </div>
-          <div
-            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter"
-          >
-            <!-- Pillar 1 -->
-            <div
-              class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-sm"
-            >
-              <div
-                class="w-12 h-12 rounded bg-surface-container flex items-center justify-center text-primary"
-              >
-                <span class="material-symbols-outlined text-2xl"
-                  >rv_hookup</span
-                >
-              </div>
-              <h3
-                class="font-headline-sm text-headline-sm font-bold text-on-surface"
-              >
-                Armada Lengkap Sendiri
-              </h3>
-              <p class="font-body-sm text-body-sm text-secondary">
-                Tersedia armada Pick-up, Colt Diesel Double (CDD), Dump Truck,
-                hingga Tronton Crane untuk un-loading material berat langsung di
-                titik proyek.
-              </p>
-            </div>
-            <!-- Pillar 2 -->
-            <div
-              class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-sm"
-            >
-              <div
-                class="w-12 h-12 rounded bg-surface-container flex items-center justify-center text-primary"
-              >
-                <span class="material-symbols-outlined text-2xl">factory</span>
-              </div>
-              <h3
-                class="font-headline-sm text-headline-sm font-bold text-on-surface"
-              >
-                Harga Pabrik Tanpa Calo
-              </h3>
-              <p class="font-body-sm text-body-sm text-secondary">
-                Kontrak langsung dengan pabrikan semen, pabrik peleburan baja,
-                dan produsen keramik terkemuka. Harga transparan dan bersaing
-                untuk tender.
-              </p>
-            </div>
-            <!-- Pillar 3 -->
-            <div
-              class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-sm"
-            >
-              <div
-                class="w-12 h-12 rounded bg-surface-container flex items-center justify-center text-primary"
-              >
-                <span class="material-symbols-outlined text-2xl"
-                  >verified_user</span
-                >
-              </div>
-              <h3
-                class="font-headline-sm text-headline-sm font-bold text-on-surface"
-              >
-                Sertifikasi &amp; Uji Tarik
-              </h3>
-              <p class="font-body-sm text-body-sm text-secondary">
-                Seluruh baja tulangan dilengkapi Mill Certificate resmi pabrik
-                dan lolos uji bending/tarik laboratorium independen sesuai
-                standar SNI.
-              </p>
-            </div>
-            <!-- Pillar 4 -->
-            <div
-              class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-sm"
-            >
-              <div
-                class="w-12 h-12 rounded bg-surface-container flex items-center justify-center text-primary"
-              >
-                <span class="material-symbols-outlined text-2xl"
-                  >credit_score</span
-                >
-              </div>
-              <h3
-                class="font-headline-sm text-headline-sm font-bold text-on-surface"
-              >
-                Fasilitas TOP Tempo B2B
-              </h3>
-              <p class="font-body-sm text-body-sm text-secondary">
-                Kemudahan pembayaran bertahap (Term of Payment 14 hingga 45 hari
-                kalender) untuk kontraktor bersertifikat dengan legalitas
-                lengkap.
-              </p>
-            </div>
-          </div>
-        </section>
-        <!-- TESTIMONI KONTRAKTOR & GALERI PROYEK -->
-        <section class="max-w-[1440px] mx-auto px-margin py-space-xl w-full">
-          <div
-            class="flex flex-col md:flex-row md:items-end justify-between mb-space-lg gap-space-sm"
-          >
-            <div>
-              <span
-                class="font-label-sm text-label-sm uppercase tracking-wider font-extrabold text-primary"
-                >Rekam Jejak Lapangan</span
-              >
-              <h2
-                class="font-headline-xl text-headline-xl font-bold text-on-surface"
-              >
-                Proyek yang Telah Kami Suplai
-              </h2>
-            </div>
-            <span class="font-body-sm text-body-sm text-secondary">
-              Telah dipercaya menyuplai lebih dari 1.200 cluster hunian,
-              pergudangan, dan gedung komersial di Indonesia.
-            </span>
-          </div>
-          <!-- Gallery & Testimonial Cards Mosaic -->
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
-            <!-- Project 1 -->
-            <div
-              class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm flex flex-col"
-            >
-              <div class="relative h-60 w-full">
-                <img
-                  class="w-full h-full object-cover"
-                  data-alt="Active modern residential development construction site with multiple two-story houses being framed, concrete mixers, and pallets of red brick masonry under bright daylight"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0BX19mxInfm_vUFN2QASjZmjFnUElAiz5CtO_Pu5M3UrYYS8ndzrK584vbLnKZzRlNc1N9H-QFEQqXNifUeSXcYPx3DrAWBs1FT92zXi87GALESXVPqkenxDJmvUe6p7rgSLyzPmKIntCa-gwM7VzUVdGvEQW2___5P1ZoF604cwqLpf-CUTmTpqBk802PSb3KSrwpLh8R4Csy8uNz28DYW8A5lFpxY-94knBYf20VTpTwX22YrLh"
-                />
-                <div
-                  class="absolute top-3 left-3 bg-inverse-surface/85 backdrop-blur-sm text-inverse-on-surface px-2.5 py-1 rounded font-label-sm text-label-sm font-bold"
-                >
-                  Perumahan Grand Bekasi
-                </div>
-              </div>
-              <div class="p-space-lg flex-1 flex flex-col justify-between">
-                <div>
-                  <div class="flex items-center gap-1 text-primary mb-2">
-                    <span
-                      class="material-symbols-outlined text-sm"
-                      style="font-variation-settings: &quot;FILL&quot; 1"
-                      >star</span
-                    >
-                    <span
-                      class="material-symbols-outlined text-sm"
-                      style="font-variation-settings: &quot;FILL&quot; 1"
-                      >star</span
-                    >
-                    <span
-                      class="material-symbols-outlined text-sm"
-                      style="font-variation-settings: &quot;FILL&quot; 1"
-                      >star</span
-                    >
-                    <span
-                      class="material-symbols-outlined text-sm"
-                      style="font-variation-settings: &quot;FILL&quot; 1"
-                      >star</span
-                    >
-                    <span
-                      class="material-symbols-outlined text-sm"
-                      style="font-variation-settings: &quot;FILL&quot; 1"
-                      >star</span
-                    >
-                  </div>
-                  <p
-                    class="font-body-sm text-body-sm text-on-surface-variant italic mb-space-md"
-                  >
-                    "KaryaMaterial menyuplai 320 ton besi beton dan 14.000 sak
-                    semen tanpa pernah telat 1 haripun dari jadwal cor kami.
-                    Timbangan akurat dan faktur pajaknya selalu tertib."
-                  </p>
-                </div>
-                <div class="pt-space-sm flex items-center justify-between">
-                  <div>
-                    <span
-                      class="font-label-md text-label-md font-bold text-on-surface block"
-                      >Ir. Bambang Trihatmojo</span
-                    >
-                    <span
-                      class="font-label-sm text-label-sm text-secondary block"
-                      >Project Director • PT Nusa Graha Utama</span
-                    >
-                  </div>
-                  <span
-                    class="bg-surface-container text-secondary font-label-sm text-label-sm px-2 py-1 rounded font-semibold"
-                    >180 Unit Rumah</span
-                  >
-                </div>
-              </div>
-            </div>
-            <!-- Project 2 -->
-            <div
-              class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm flex flex-col"
-            >
-              <div class="relative h-60 w-full">
-                <img
-                  class="w-full h-full object-cover"
-                  data-alt="Expansive industrial logistics warehouse construction with massive steel structural portal frames, heavy concrete slab floor curing, and engineering trucks parked"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDK9e2nr0xSIYQUuWrDCACrqPt8G0eh0h_gvE6l1xwfV8Wlj2qEVVrnpMJWiPtmV0NeZMwy9Fzbin3mPSw0EptScU5B0vHyeOHVBOxjSO2EWh9RZKoa01Tyewfa0c5k_BYZBIgH4Ztbq-BjwWh2mb1GPgR0fdziTApYNnm6GRfNC1aLZRN6cs_CC8NPA5t3JW0paxPu6SywIOIbo7fAU9RR_PphNMu7fexZgwxAP1Ln1JgQhriVMv9W"
-                />
-                <div
-                  class="absolute top-3 left-3 bg-inverse-surface/85 backdrop-blur-sm text-inverse-on-surface px-2.5 py-1 rounded font-label-sm text-label-sm font-bold"
-                >
-                  Pabrik &amp; Pergudangan KIIC Karawang
-                </div>
-              </div>
-              <div class="p-space-lg flex-1 flex flex-col justify-between">
-                <div>
-                  <div class="flex items-center gap-1 text-primary mb-2">
-                    <span
-                      class="material-symbols-outlined text-sm"
-                      style="font-variation-settings: &quot;FILL&quot; 1"
-                      >star</span
-                    >
-                    <span
-                      class="material-symbols-outlined text-sm"
-                      style="font-variation-settings: &quot;FILL&quot; 1"
-                      >star</span
-                    >
-                    <span
-                      class="material-symbols-outlined text-sm"
-                      style="font-variation-settings: &quot;FILL&quot; 1"
-                      >star</span
-                    >
-                    <span
-                      class="material-symbols-outlined text-sm"
-                      style="font-variation-settings: &quot;FILL&quot; 1"
-                      >star</span
-                    >
-                    <span
-                      class="material-symbols-outlined text-sm"
-                      style="font-variation-settings: &quot;FILL&quot; 1"
-                      >star</span
-                    >
-                  </div>
-                  <p
-                    class="font-body-sm text-body-sm text-on-surface-variant italic mb-space-md"
-                  >
-                    "Untuk spesifikasi lantai cor heavy duty 5.000 m², kami
-                    memesan wiremesh M10 dan aditif beton. Kemampuan mereka
-                    koordinasi logistik tronton masuk site jam 11 malam sangat
-                    membantu."
-                  </p>
-                </div>
-                <div class="pt-space-sm flex items-center justify-between">
-                  <div>
-                    <span
-                      class="font-label-md text-label-md font-bold text-on-surface block"
-                      >Hendrik S.T.</span
-                    >
-                    <span
-                      class="font-label-sm text-label-sm text-secondary block"
-                      >Site Manager • PT Total Citra Kontraktor</span
-                    >
-                  </div>
-                  <span
-                    class="bg-surface-container text-secondary font-label-sm text-label-sm px-2 py-1 rounded font-semibold"
-                    >Gudang 5.000 m²</span
-                  >
-                </div>
-              </div>
-            </div>
-            <!-- Project 3 -->
-            <div
-              class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm flex flex-col"
-            >
-              <div class="relative h-60 w-full">
-                <img
-                  class="w-full h-full object-cover"
-                  data-alt="Modern commercial shophouse facade renovation in Serpong showing aluminum composite panels, sleek ceramic exterior cladding, and scaffold staging"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuCur_z_k-OPjL1sSmNu0JbLkTDrQYFYjqS7dS1TWj6yalYUCQSXBnFnGD3lZm2iKwOYyKNrYF-2TVmKWXbSWORqs0_bK9xApgLjpptlQA4ceEb8bb6pC-9hfZGeehylIUfvWrtJTCLQj0Z0B99caz9b6ZQNw06qr6C9yrdfwJ4V0AZACftpmc21gl55K7Pv6is4BTKZ1gI9xP2WAn6GLhE1A8oNmrq2wv0S1cXKup6yWnv8pTw7bFIN"
-                />
-                <div
-                  class="absolute top-3 left-3 bg-inverse-surface/85 backdrop-blur-sm text-inverse-on-surface px-2.5 py-1 rounded font-label-sm text-label-sm font-bold"
-                >
-                  Renovasi Kompleks Ruko Gading Serpong
-                </div>
-              </div>
-              <div class="p-space-lg flex-1 flex flex-col justify-between">
-                <div>
-                  <div class="flex items-center gap-1 text-primary mb-2">
-                    <span
-                      class="material-symbols-outlined text-sm"
-                      style="font-variation-settings: &quot;FILL&quot; 1"
-                      >star</span
-                    >
-                    <span
-                      class="material-symbols-outlined text-sm"
-                      style="font-variation-settings: &quot;FILL&quot; 1"
-                      >star</span
-                    >
-                    <span
-                      class="material-symbols-outlined text-sm"
-                      style="font-variation-settings: &quot;FILL&quot; 1"
-                      >star</span
-                    >
-                    <span
-                      class="material-symbols-outlined text-sm"
-                      style="font-variation-settings: &quot;FILL&quot; 1"
-                      >star</span
-                    >
-                    <span
-                      class="material-symbols-outlined text-sm"
-                      style="font-variation-settings: &quot;FILL&quot; 1"
-                      >star</span
-                    >
-                  </div>
-                  <p
-                    class="font-body-sm text-body-sm text-on-surface-variant italic mb-space-md"
-                  >
-                    "Fitur kalkulator simulasi di websitenya presisi banget
-                    untuk estimasi keramik 60x60 dan semen instan. Layanan
-                    invoice tempo 30 harinya sangat menopang cashflow proyek
-                    kami."
-                  </p>
-                </div>
-                <div class="pt-space-sm flex items-center justify-between">
-                  <div>
-                    <span
-                      class="font-label-md text-label-md font-bold text-on-surface block"
-                      >Denny Wijaya</span
-                    >
-                    <span
-                      class="font-label-sm text-label-sm text-secondary block"
-                      >Owner • CV Bangun Mitra Sejahtera</span
-                    >
-                  </div>
-                  <span
-                    class="bg-surface-container text-secondary font-label-sm text-label-sm px-2 py-1 rounded font-semibold"
-                    >12 Unit Ruko 3 Lt</span
-                  >
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-        <!-- CTA BANNER KONSULTASI RAB & BoQ MATERIAL -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+@foreach ($products as $product)
+@php
+    $tier = $product->priceTiers->sortBy('min_qty')->first();
+    $unit = $product->sellUnit?->symbol ?? '';
+    $stock = $product->stocks->sum('qty') / max((float) $product->sell_unit_qty, 0.0001);
+@endphp
+<div class="bg-surface-container-lowest rounded-lg p-space-md shadow-sm flex flex-col justify-between">
+<div>
+<a class="block relative w-full h-44 rounded bg-surface-container overflow-hidden mb-space-sm" href="{{ route('catalog.show', $product) }}">
+@if ($product->imageUrl())
+<img class="w-full h-full object-cover" src="{{ $product->imageUrl() }}" alt="{{ $product->name }}">
+@else
+<span class="material-symbols-outlined text-5xl text-secondary absolute inset-0 flex items-center justify-center">inventory_2</span>
+@endif
+@if ($product->standard_code)
+<span class="absolute top-2 left-2 bg-tertiary-container text-on-tertiary-container font-label-sm text-label-sm px-2 py-0.5 rounded font-bold uppercase">{{ $product->standard_code }}</span>
+@endif
+<span class="absolute bottom-2 right-2 bg-surface-container-lowest/90 text-on-surface font-label-sm text-label-sm px-1.5 py-0.5 rounded font-bold">SKU: {{ $product->sku }}</span>
+</a>
+<span class="font-label-sm text-label-sm font-bold text-secondary uppercase tracking-wider">{{ $product->brand?->name ?? $product->category?->name }}</span>
+<h4 class="font-headline-sm text-headline-sm font-bold text-on-surface leading-snug">
+<a class="hover:text-primary transition-colors" href="{{ route('catalog.show', $product) }}">{{ $product->name }}</a>
+</h4>
+<div class="mt-space-sm pt-space-xs">
+<div class="flex items-baseline gap-1">
+<span class="font-spec-numerical text-spec-numerical font-extrabold text-on-surface">{{ \App\Support\Rupiah::format($product->base_price) }}</span>
+<span class="font-body-sm text-body-sm text-secondary">/{{ mb_strtolower($unit) }}</span>
+</div>
+@if ($tier)
+<div class="bg-surface-container p-2 rounded mt-1 flex items-center justify-between">
+<span class="font-label-sm text-label-sm font-bold text-primary">Min. {{ number_format($tier->min_qty, 0, ',', '.') }} {{ $unit }}:</span>
+<span class="font-label-md text-label-md font-extrabold text-primary">{{ \App\Support\Rupiah::format($tier->price) }} /{{ mb_strtolower($unit) }}</span>
+</div>
+@endif
+</div>
+</div>
+<div class="pt-space-md">
+<div class="flex items-center gap-1 text-tertiary font-label-sm text-label-sm font-bold mb-2">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span> Stok Gudang: {{ number_format($stock, 0, ',', '.') }} {{ $unit }}
+</div>
+<form action="{{ route('cart.store') }}" method="POST" class="flex items-center gap-2">
+@csrf
+<input type="hidden" name="product_id" value="{{ $product->id }}">
+<input class="w-14 h-9 text-center bg-surface-container-low rounded text-xs font-bold text-on-surface focus:outline-none" type="number" name="qty" value="{{ (int) max(1, $product->moq) }}" min="{{ (int) max(1, $product->moq) }}" step="{{ $product->sellUnit?->is_discrete ? 1 : '0.01' }}">
+<button class="flex-1 bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md font-bold py-2.5 rounded transition-colors flex items-center justify-center gap-1.5" type="submit">
+<span class="material-symbols-outlined text-base">add_shopping_cart</span>
+<span>+ Keranjang Proyek</span>
+</button>
+</form>
+</div>
+</div>
+@endforeach
+</div>
+<!-- VALUE PILLARS / MENGAPA MEMILIH KARYAMATERIAL -->
+<section class="max-w-[1440px] mx-auto px-margin py-space-xl w-full">
+<div class="text-center max-w-2xl mx-auto mb-space-xl">
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-extrabold text-primary">Kemitraan Terpercaya</span>
+<h2 class="font-headline-xl text-headline-xl font-bold text-on-surface mt-1">Mengapa Kontraktor &amp; Pengembang Memilih KaryaMaterial?</h2>
+<p class="font-body-md text-body-md text-secondary mt-2">Infrastruktur pasokan terintegrasi yang dirancang untuk mencegah keterlambatan jadwal konstruksi dan menjaga efisiensi cashflow.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+@foreach ($features as $feature)
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-sm">
+<div class="w-12 h-12 rounded bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl">{{ $feature->icon ?: 'verified' }}</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">{{ $feature->title }}</h3>
+<p class="font-body-sm text-body-sm text-secondary">{{ $feature->description }}</p>
+</div>
+@endforeach
+</div>
+</section>
+<!-- TESTIMONI KONTRAKTOR & GALERI PROYEK -->
+<section class="max-w-[1440px] mx-auto px-margin py-space-xl w-full">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-space-lg gap-space-sm">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-extrabold text-primary">Rekam Jejak Lapangan</span>
+<h2 class="font-headline-xl text-headline-xl font-bold text-on-surface">Proyek yang Telah Kami Suplai</h2>
+</div>
+<span class="font-body-sm text-body-sm text-secondary">Telah dipercaya menyuplai lebih dari 1.200 cluster hunian, pergudangan, dan gedung komersial di Indonesia.</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+@foreach ($testimonials as $index => $testimonial)
+@php($project = $projects[$index] ?? null)
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm flex flex-col">
+<div class="relative h-60 w-full">
+@if ($project?->image)
+<img class="w-full h-full object-cover" src="{{ $project->image }}" alt="{{ $project->title }}">
+@endif
+<div class="absolute top-3 left-3 bg-inverse-surface/85 backdrop-blur-sm text-inverse-on-surface px-2.5 py-1 rounded font-label-sm text-label-sm font-bold">{{ $project?->title ?? $testimonial->project_label }}</div>
+</div>
+<div class="p-space-lg flex-1 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-1 text-primary mb-2">
+@for ($star = 0; $star < ($testimonial->rating ?: 5); $star++)
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: &quot;FILL&quot; 1">star</span>
+@endfor
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant italic mb-space-md">"{{ $testimonial->quote }}"</p>
+</div>
+<div class="pt-space-sm flex items-center justify-between">
+<div>
+<span class="font-label-md text-label-md font-bold text-on-surface block">{{ $testimonial->name }}</span>
+<span class="font-label-sm text-label-sm text-secondary block">{{ $testimonial->role }} • {{ $testimonial->company }}</span>
+</div>
+<span class="bg-surface-container text-secondary font-label-sm text-label-sm px-2 py-1 rounded font-semibold">{{ $testimonial->project_meta }}</span>
+</div>
+</div>
+</div>
+@endforeach
+</div>
+</section>
+<!-- CTA BANNER KONSULTASI RAB & BoQ MATERIAL -->
         <section class="max-w-[1440px] mx-auto px-margin pb-space-xl w-full">
           <div
             class="bg-inverse-surface text-inverse-on-surface rounded-2xl p-space-lg md:p-space-xl relative overflow-hidden shadow-2xl"

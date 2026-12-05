@@ -73,7 +73,7 @@
 <span class="text-secondary text-xs uppercase">{{ $input->code }}</span>
 </label>
 <div class="relative flex items-center">
-<input class="w-full h-11 px-space-md pr-12 rounded bg-surface-container-low text-on-surface font-spec-numerical text-spec-numerical focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary transition-all" id="input-{{ $input->code }}" data-input="{{ $input->code }}" min="{{ (float) $input->min_value }}" max="{{ (float) $input->max_value }}" step="{{ (float) $input->step }}" type="number" value="{{ (float) $input->default_value }}">
+<input class="w-full h-11 px-space-md pr-12 rounded bg-surface-container-low text-on-surface font-spec-numerical text-spec-numerical focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary transition-all" id="input-{{ $input->code }}" data-input="{{ $input->code }}" min="{{ (float) $input->min_value }}" max="{{ (float) $input->max_value }}" step="{{ (float) $input->step }}" type="number" value="{{ $values[$input->code] ?? (float) $input->default_value }}">
 <span class="absolute right-3 font-label-md text-label-md text-secondary font-semibold">{{ $unitForRole($input->role) }}</span>
 </div>
 <span class="font-body-sm text-body-sm text-secondary">Rentang {{ (float) $input->min_value }} - {{ (float) $input->max_value }}</span>

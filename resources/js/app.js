@@ -1,7 +1,8 @@
 import Alpine from 'alpinejs';
-import { initCalculator } from './calculator';
+import { initCalculator, initMiniCalculator } from './calculator';
 
 window.Alpine = Alpine;
 Alpine.start();
 
 initCalculator();
+initMiniCalculator();
