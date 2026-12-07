@@ -7,6 +7,7 @@
     $unitForRole = fn (string $role) => match ($role) {
         'coats' => 'lapis',
         'sides' => 'sisi',
+        'area' => 'm²',
         default => 'm',
     };
 @endphp
@@ -63,7 +64,7 @@
 <p class="font-body-sm text-body-sm text-on-surface-variant">Tentukan dimensi fisik total bentangan yang akan dikerjakan</p>
 </div>
 </div>
-<span class="bg-surface-container px-space-sm py-1 rounded font-label-sm text-label-sm text-secondary font-bold">Satuan Standar: Meter</span>
+<span class="bg-surface-container px-space-sm py-1 rounded font-label-sm text-label-sm text-secondary font-bold">Satuan: m / {{ $workType->basis_unit_code }}</span>
 </div>
 <div class="grid grid-cols-1 sm:grid-cols-3 gap-space-md">
 @foreach ($inputs as $input)

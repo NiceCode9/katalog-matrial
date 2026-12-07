@@ -28,7 +28,18 @@ class InputsRelationManager extends RelationManager
                     ->required(),
                 TextInput::make('label')
                     ->required(),
-                TextInput::make('role')
+                Select::make('role')
+                    ->label('Peran Input')
+                    ->options([
+                        'length' => 'Panjang',
+                        'width' => 'Lebar',
+                        'height' => 'Tinggi',
+                        'thickness' => 'Ketebalan',
+                        'sides' => 'Jumlah Sisi',
+                        'coats' => 'Jumlah Lapis',
+                        'area' => 'Luas Area (m²)',
+                    ])
+                    ->helperText('Gunakan "Luas Area" untuk paving atau pekerjaan yang dihitung langsung per m².')
                     ->required(),
                 Select::make('unit_id')
                     ->relationship('unit', 'name'),

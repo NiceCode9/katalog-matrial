@@ -20,6 +20,7 @@ class CalculatorService
      */
     public function calculate(WorkType $workType, CalcMethod $method, array $inputs, ?float $wastage = null): array
     {
+        $workType->loadMissing('inputs');
         $basis = max(0.0, $this->basis($workType, $inputs));
 
         $wastage = min(50, max(0, $wastage ?? (float) $workType->default_wastage));
@@ -73,11 +74,26 @@ class CalculatorService
 
         return match ($workType->geometry_kind) {
             'wall' => $panjang * $tinggi * $sisi - $this->openingsArea($workType, $inputs['openings'] ?? []),
-            'floor' => $panjang * $lebar,
+            'floor' => $this->floorBasis($workType, $inputs, $panjang * $lebar),
             'paint' => $panjang * $tinggi * $sisi,
             'concrete' => $panjang * $lebar * $tebal,
             default => 0.0,
         };
+    }
+
+    /**
+     * @param  array<string, mixed>  $inputs
+     */
+    private function floorBasis(WorkType $workType, array $inputs, float $default): float
+    {
+        $areaInput = $workType->inputs->firstWhere('role', 'area')
+            ?? $workType->inputs->firstWhere('code', 'luas');
+
+        if ($areaInput && isset($inputs[$areaInput->code]) && is_numeric($inputs[$areaInput->code])) {
+            return (float) $inputs[$areaInput->code];
+        }
+
+        return $default;
     }
 
     /**

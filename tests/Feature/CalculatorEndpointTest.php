@@ -53,4 +53,28 @@ class CalculatorEndpointTest extends TestCase
             ->assertSee('id="calculator-config"', false)
             ->assertSee('hebel-thinbed');
     }
+
+    public function test_calculates_area_based_work_type(): void
+    {
+        $paving = WorkType::create([
+            'slug' => 'paving-uji',
+            'name' => 'Paving Uji',
+            'geometry_kind' => 'floor',
+            'basis_unit_code' => 'm2',
+            'default_wastage' => 5,
+        ]);
+        $paving->inputs()->create([
+            'code' => 'luas', 'label' => 'Luas Paving', 'role' => 'area',
+            'min_value' => 1, 'max_value' => 1000, 'step' => 0.1, 'default_value' => 10,
+        ]);
+        $paving->methods()->create([
+            'code' => 'standar', 'name' => 'Paving Standar', 'is_default' => true, 'is_active' => true,
+        ]);
+
+        $this->postJson('/kalkulator/hitung', [
+            'work' => 'paving-uji',
+            'method' => 'standar',
+            'inputs' => ['luas' => 24],
+        ])->assertOk()->assertJsonPath('basis', 24);
+    }
 }

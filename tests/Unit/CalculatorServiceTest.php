@@ -125,4 +125,27 @@ class CalculatorServiceTest extends TestCase
         $this->assertSame(16.0, $granit['qty_sell']);
         $this->assertSame(185000, $granit['unit_price']);
     }
+
+    public function test_floor_uses_area_input_when_present(): void
+    {
+        $paving = WorkType::create([
+            'slug' => 'paving-uji',
+            'name' => 'Paving Uji',
+            'geometry_kind' => 'floor',
+            'basis_unit_code' => 'm2',
+            'default_wastage' => 5,
+        ]);
+        $paving->inputs()->create([
+            'code' => 'luas', 'label' => 'Luas Paving', 'role' => 'area',
+            'min_value' => 1, 'max_value' => 1000, 'step' => 0.1, 'default_value' => 10,
+        ]);
+        $method = $paving->methods()->create([
+            'code' => 'standar', 'name' => 'Paving Standar', 'is_default' => true, 'is_active' => true,
+        ]);
+
+        $result = app(CalculatorService::class)->calculate($paving, $method, ['luas' => 25], 10);
+
+        $this->assertEqualsWithDelta(25.0, $result['basis'], 0.001);
+        $this->assertEqualsWithDelta(27.5, $result['basis_with_wastage'], 0.001);
+    }
 }
