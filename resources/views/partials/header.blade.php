@@ -1,6 +1,6 @@
 @php
-    $navBase = 'font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-space-md py-1.5 rounded transition-colors whitespace-nowrap';
-    $navActive = 'font-label-md text-label-md px-space-md py-1.5 rounded transition-colors whitespace-nowrap bg-primary-container text-on-primary-container font-bold';
+    $navBase = 'font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-space-md py-1.5 min-h-11 inline-flex items-center rounded transition-colors whitespace-nowrap';
+    $navActive = 'font-label-md text-label-md px-space-md py-1.5 min-h-11 inline-flex items-center rounded transition-colors whitespace-nowrap bg-primary-container text-on-primary-container font-bold';
     $cartCount = app(\App\Services\CartService::class)->count();
 @endphp
 <header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest shadow-[0_1px_8px_rgba(11,28,48,0.06)]">
@@ -59,20 +59,20 @@
                         type="text"
                     />
                 </div>
-                <button type="submit" class="bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md px-space-md py-space-sm rounded transition-colors whitespace-nowrap">
+                <button type="submit" class="bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md px-space-md py-space-sm min-h-11 rounded transition-colors whitespace-nowrap">
                     Cari Material
                 </button>
             </form>
             <div class="flex items-center gap-space-md shrink-0">
-                <button class="hidden sm:flex items-center gap-space-xs bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md px-space-md py-space-sm rounded transition-colors">
+                <button class="hidden sm:flex items-center gap-space-xs bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md px-space-md py-space-sm min-h-11 rounded transition-colors">
                     <span class="material-symbols-outlined text-primary text-base">support_agent</span>
                     <span>Konsultasi Teknis</span>
                 </button>
-                <a href="{{ url('/keranjang') }}" class="relative flex items-center justify-center w-10 h-10 rounded bg-surface-container-low text-on-surface hover:bg-surface-container cursor-pointer transition-colors">
+                <a href="{{ url('/keranjang') }}" class="relative flex items-center justify-center w-11 h-11 rounded bg-surface-container-low text-on-surface hover:bg-surface-container cursor-pointer transition-colors">
                     <span class="material-symbols-outlined text-xl">shopping_cart</span>
                     <span data-cart-count="{{ $cartCount }}" class="absolute -top-1 -right-1 bg-primary text-on-primary font-label-sm text-label-sm w-4 h-4 rounded-full flex items-center justify-center font-bold">{{ $cartCount }}</span>
                 </a>
-                <a href="{{ url('/layanan?type=credit_application#form-rfq') }}" class="flex items-center gap-space-xs bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md px-space-md py-space-sm rounded transition-colors whitespace-nowrap">
+                <a href="{{ url('/layanan?type=credit_application#form-rfq') }}" class="flex items-center gap-space-xs bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md px-space-md py-space-sm min-h-11 rounded transition-colors whitespace-nowrap">
                     <span class="material-symbols-outlined text-base">badge</span>
                     <span>Ajukan Akun B2B</span>
                 </a>
