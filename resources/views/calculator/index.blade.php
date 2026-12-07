@@ -192,7 +192,9 @@
 <!-- Formula Inset Summary -->
 <div class="bg-surface-container-low px-space-lg py-space-sm flex items-center justify-between gap-2 font-label-sm text-label-sm text-secondary">
 <span>Dimensi: <strong class="text-on-surface" data-bom-dims>-</strong></span>
+@if ($openings->isNotEmpty())
 <span>Bukaan: <strong class="text-on-surface" data-bom-void>-</strong></span>
+@endif
 <span>Wastage: <strong class="text-primary font-bold" data-bom-waste>+{{ (float) $workType->default_wastage }}%</strong></span>
 </div>
 <!-- Breakdown List -->

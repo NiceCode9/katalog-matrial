@@ -60,6 +60,18 @@ class CalculatorSeeder extends Seeder
             'sort_order' => 4,
         ]);
 
+        $paving = WorkType::query()->updateOrCreate(['slug' => 'paving-block'], [
+            'name' => 'Paving Block & Hardscape',
+            'description' => 'Hitung kebutuhan paving block dan pasir bedding berdasarkan luas area.',
+            'icon' => 'grid_on',
+            'geometry_kind' => 'floor',
+            'basis_unit_code' => 'm2',
+            'default_wastage' => 5,
+            'show_in_mini' => false,
+            'is_active' => true,
+            'sort_order' => 5,
+        ]);
+
         $this->seedInput($wall, 'panjang', 'Panjang Dinding', 'length', 1, 100, 0.1, 10);
         $this->seedInput($wall, 'tinggi', 'Tinggi Dinding', 'height', 1, 10, 0.1, 3);
         $this->seedInput($wall, 'sisi', 'Jumlah Sisi', 'sides', 1, 4, 1, 2);
@@ -76,7 +88,9 @@ class CalculatorSeeder extends Seeder
         $this->seedInput($concrete, 'lebar', 'Lebar Cor', 'width', 1, 100, 0.1, 4);
         $this->seedInput($concrete, 'tebal', 'Ketebalan Cor', 'thickness', 0.05, 1, 0.01, 0.12);
 
-        foreach ([$wall, $floor, $paint, $concrete] as $type) {
+        $this->seedInput($paving, 'luas', 'Luas Area Paving', 'area', 1, 5000, 0.1, 50);
+
+        foreach ([$wall, $floor, $paint, $concrete, $paving] as $type) {
             $type->inputs()->orderBy('id')->get()->each(fn ($input, $index) => $input->update(['sort_order' => $index + 1]));
         }
 
@@ -177,6 +191,18 @@ class CalculatorSeeder extends Seeder
             ['SIG-PPC-40KG', 8.4, null, 'auto'],
             ['PAS-COR', 0.5, null, 'auto'],
             ['SPLIT-1-2', 0.7, null, 'auto'],
+        ]);
+
+        $this->seedMethod($paving, [
+            'code' => 'paving-6cm',
+            'name' => 'Paving Block 6 cm',
+            'note' => 'Paving block K-300 tebal 6 cm dengan pasir bedding 5 cm.',
+            'badge' => 'Area m²',
+            'is_default' => true,
+            'sort_order' => 1,
+        ], [
+            ['PAVING-6CM', 1, null, 'auto'],
+            ['PAS-COR', 0.05, null, 'auto'],
         ]);
 
         foreach ([

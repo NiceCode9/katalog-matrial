@@ -46,4 +46,20 @@ class CalculatorSeederTest extends TestCase
         $this->assertSame(4, Fleet::count());
         $this->assertSame(20.0, (float) Fleet::orderByDesc('capacity_ton')->value('capacity_ton'));
     }
+
+    public function test_paving_area_module_is_seeded(): void
+    {
+        $paving = WorkType::where('slug', 'paving-block')->firstOrFail();
+
+        $this->assertSame('floor', $paving->geometry_kind);
+        $this->assertSame('m2', $paving->basis_unit_code);
+        $this->assertSame('area', $paving->inputs()->where('code', 'luas')->value('role'));
+
+        $method = $paving->methods()->where('is_default', true)->firstOrFail();
+        $this->assertTrue(
+            $method->components()
+                ->whereHas('product', fn ($query) => $query->where('sku', 'PAVING-6CM'))
+                ->exists()
+        );
+    }
 }
