@@ -20,7 +20,7 @@
 
 <div class="flex flex-col gap-1">
 <div class="flex items-center gap-2">
-<span class="bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm px-2 py-0.5 rounded font-bold uppercase tracking-wider">Respon &lt; 4 Jam Kerja</span>
+<span class="bg-accent text-on-accent font-label-sm text-label-sm px-2 py-0.5 rounded font-bold uppercase tracking-wider">Respon &lt; 4 Jam Kerja</span>
 <span class="text-secondary font-label-sm text-label-sm">Tanpa login, tanpa komitmen pembelian</span>
 </div>
 <h1 class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">Pusat Penawaran Resmi (RFQ)</h1>

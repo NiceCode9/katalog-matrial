@@ -79,7 +79,7 @@
 <div class="flex items-baseline justify-between gap-2">
 <span class="text-sm text-secondary font-medium">Harga Eceran</span>
 <div class="text-right">
-<span class="font-headline-md text-headline-md text-primary font-bold">{{ Rupiah::format($product->base_price) }}</span>
+<span class="font-headline-md text-headline-md text-accent font-bold">{{ Rupiah::format($product->base_price) }}</span>
 <span class="text-xs text-secondary font-bold">/ {{ $unitLower }}</span>
 </div>
 </div>
@@ -112,8 +112,8 @@
 + Keranjang
 </button>
 </form>
-<a class="w-full bg-surface-container text-on-surface hover:bg-surface-container-high font-label-md text-label-md py-2.5 rounded font-bold transition-colors flex items-center justify-center gap-2" href="{{ url('/rfq?type=rfq&source=product&product='.$product->slug) }}">
-<span class="material-symbols-outlined text-base text-secondary">request_quote</span>
+<a class="w-full bg-accent hover:bg-accent-hover text-on-accent font-label-md text-label-md py-2.5 rounded font-bold transition-colors flex items-center justify-center gap-2" href="{{ url('/rfq?type=rfq&source=product&product='.$product->slug) }}">
+<span class="material-symbols-outlined text-base">request_quote</span>
 Request Penawaran (RFQ) untuk Item Ini
 </a>
 

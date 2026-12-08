@@ -41,8 +41,8 @@
 <div class="max-w-[1440px] mx-auto mt-space-lg">
 <div class="flex items-center gap-space-xs overflow-x-auto pb-space-xs" id="module-tabs">
 @foreach ($workTypes as $index => $type)
-<a class="flex items-center gap-space-xs px-space-md py-2.5 rounded font-label-lg text-label-lg whitespace-nowrap transition-colors {{ $type->id === $workType->id ? 'bg-inverse-surface text-inverse-on-surface shadow-sm' : 'bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:bg-surface-container' }}" href="{{ route('calculator.index', ['work' => $type->slug]) }}">
-<span class="material-symbols-outlined text-lg {{ $type->id === $workType->id ? 'text-primary-fixed' : '' }}">{{ $type->icon ?: 'calculate' }}</span>
+<a class="flex items-center gap-space-xs px-space-md py-2.5 rounded font-label-lg text-label-lg whitespace-nowrap transition-colors {{ $type->id === $workType->id ? 'bg-accent text-on-accent shadow-sm' : 'bg-surface-container-lowest text-on-surface-variant hover:text-on-surface hover:bg-surface-container' }}" href="{{ route('calculator.index', ['work' => $type->slug]) }}">
+<span class="material-symbols-outlined text-lg {{ $type->id === $workType->id ? 'text-on-accent' : '' }}">{{ $type->icon ?: 'calculate' }}</span>
 <span>{{ $index + 1 }}. {{ $type->name }}</span>
 </a>
 @endforeach
@@ -244,7 +244,7 @@
 <!-- Primary CTAs -->
 <div class="flex flex-col gap-space-xs pt-space-xs">
 <form id="bom-cart-form" action="{{ url('/kalkulator/keranjang') }}" method="POST" class="hidden">@csrf</form>
-<button class="w-full bg-primary hover:bg-primary-container text-on-primary font-headline-sm text-headline-sm py-3 rounded-lg shadow-sm font-bold flex items-center justify-center gap-space-sm transition-transform active:scale-[0.99]" id="btn-add-cart" type="button" data-add-to-cart>
+<button class="w-full bg-accent hover:bg-accent-hover text-on-accent font-headline-sm text-headline-sm py-3 rounded-lg shadow-sm font-bold flex items-center justify-center gap-space-sm transition-transform active:scale-[0.99]" id="btn-add-cart" type="button" data-add-to-cart>
 <span class="material-symbols-outlined text-xl">shopping_cart_checkout</span>
 <span>Masukkan Semua Item ke Keranjang</span>
 </button>
@@ -420,7 +420,7 @@
 <p class="font-body-sm text-body-sm text-on-surface-variant">Tim Estimator &amp; Quantity Surveyor KaryaMaterial siap mengonversi gambar kerja CAD/PDF proyek Anda menjadi Bill of Quantities (BQ) siap tender secara cuma-cuma.</p>
 </div>
 </div>
-<button class="bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg px-space-lg py-3 rounded-lg font-bold shrink-0 shadow-sm transition-colors whitespace-nowrap">
+<button class="bg-accent hover:bg-accent-hover text-on-accent font-label-lg text-label-lg px-space-lg py-3 rounded-lg font-bold shrink-0 shadow-sm transition-colors whitespace-nowrap">
           Upload Gambar &amp; Konsultasi B2B
         </button>
 </div>

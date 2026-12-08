@@ -89,7 +89,7 @@
 <input class="w-4 h-4 text-primary rounded border-none focus:ring-0" name="consent" value="1" @checked(old('consent')) required type="checkbox">
 <span class="font-body-sm text-body-sm text-on-surface-variant">Saya menyetujui data diverifikasi untuk penawaran &amp; fasilitas B2B.</span>
 </label>
-<button class="w-full sm:w-auto inline-flex items-center justify-center gap-space-xs bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg px-space-xl py-3 rounded transition-colors shadow-sm" type="submit">
+<button class="w-full sm:w-auto inline-flex items-center justify-center gap-space-xs bg-accent hover:bg-accent-hover text-on-accent font-label-lg text-label-lg px-space-xl py-3 rounded transition-colors shadow-sm" type="submit">
 <span class="material-symbols-outlined text-lg">send</span>
 <span>Kirim Permintaan Penawaran Resmi</span>
 </button>

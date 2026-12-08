@@ -130,7 +130,7 @@ Max: Rp {{ number_format((int) $filters['price_max'], 0, ',', '.') }}
 <span class="material-symbols-outlined text-primary text-xl">tune</span>
 <span class="font-headline-sm text-headline-sm text-on-surface font-bold">Filter Spesifikasi</span>
 </div>
-<span class="bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm px-1.5 py-0.5 rounded font-bold">B2B Ready</span>
+<span class="bg-accent text-on-accent font-label-sm text-label-sm px-1.5 py-0.5 rounded font-bold">B2B Ready</span>
 </div>
 <!-- Category Tree Section -->
 <div class="flex flex-col gap-space-xs pt-space-xs">
@@ -323,7 +323,7 @@ Menampilkan <span class="font-bold text-on-surface">{{ $products->firstItem() ??
 </div>
 </div>
 <div class="flex flex-col sm:flex-row items-center gap-space-sm w-full lg:w-auto shrink-0">
-<a class="w-full sm:w-auto bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md px-6 py-3 rounded-lg font-bold shadow-md transition-colors flex items-center justify-center gap-2" href="{{ route('rfq.create') }}">
+<a class="w-full sm:w-auto bg-accent hover:bg-accent-hover text-on-accent font-label-md text-label-md px-6 py-3 rounded-lg font-bold shadow-md transition-colors flex items-center justify-center gap-2" href="{{ route('rfq.create') }}">
 <span class="material-symbols-outlined text-lg">upload_file</span>
           Upload File BoQ (Excel/PDF)
         </a>
@@ -346,9 +346,9 @@ Menampilkan <span class="font-bold text-on-surface">{{ $products->firstItem() ??
 <span class="w-2 h-2 rounded-full bg-tertiary"></span>
 <span class="font-label-sm text-label-sm font-bold uppercase tracking-wider text-surface-container-high">Keranjang Proyek: {{ $floatingCartCount }} Item</span>
 </div>
-<span class="font-spec-numerical text-spec-numerical font-extrabold text-white">{{ \App\Support\Rupiah::format($floatingCartSubtotal) }}</span>
+<span class="font-spec-numerical text-spec-numerical font-extrabold text-accent">{{ \App\Support\Rupiah::format($floatingCartSubtotal) }}</span>
 </div>
-<a class="bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md px-4 py-2 rounded-full font-bold shadow-md transition-all flex items-center gap-1.5" href="{{ route('cart.index') }}">
+<a class="bg-accent hover:bg-accent-hover text-on-accent font-label-md text-label-md px-4 py-2 rounded-full font-bold shadow-md transition-all flex items-center gap-1.5" href="{{ route('cart.index') }}">
 <span>Lihat Keranjang</span>
 <span class="material-symbols-outlined text-sm">arrow_forward</span>
 </a>

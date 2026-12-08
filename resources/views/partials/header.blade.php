@@ -1,6 +1,6 @@
 @php
     $navBase = 'font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-space-md py-1.5 min-h-11 inline-flex items-center rounded transition-colors whitespace-nowrap';
-    $navActive = 'font-label-md text-label-md px-space-md py-1.5 min-h-11 inline-flex items-center rounded transition-colors whitespace-nowrap bg-primary-container text-on-primary-container font-bold';
+    $navActive = 'font-label-md text-label-md px-space-md py-1.5 min-h-11 inline-flex items-center rounded transition-colors whitespace-nowrap bg-accent text-on-accent font-bold';
     $cartCount = app(\App\Services\CartService::class)->count();
 @endphp
 <header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest shadow-[0_1px_8px_rgba(11,28,48,0.06)]">
@@ -26,7 +26,7 @@
                     <span>Daftar Harga Terbaru PDF</span>
                 </a>
                 <span class="text-outline">|</span>
-                <span class="text-tertiary-fixed font-bold tracking-wider">STATUS: GUDANG SIAP KIRIM</span>
+                <span class="text-accent font-bold tracking-wider">STATUS: GUDANG SIAP KIRIM</span>
             </div>
         </div>
     </div>
@@ -72,7 +72,7 @@
                     <span class="material-symbols-outlined text-xl">shopping_cart</span>
                     <span data-cart-count="{{ $cartCount }}" class="absolute -top-1 -right-1 bg-primary text-on-primary font-label-sm text-label-sm w-4 h-4 rounded-full flex items-center justify-center font-bold">{{ $cartCount }}</span>
                 </a>
-                <a href="{{ url('/layanan?type=credit_application#form-rfq') }}" class="flex items-center gap-space-xs bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md px-space-md py-space-sm min-h-11 rounded transition-colors whitespace-nowrap">
+                <a href="{{ url('/layanan?type=credit_application#form-rfq') }}" class="flex items-center gap-space-xs bg-accent hover:bg-accent-hover text-on-accent font-label-md text-label-md px-space-md py-space-sm min-h-11 rounded transition-colors whitespace-nowrap">
                     <span class="material-symbols-outlined text-base">badge</span>
                     <span>Ajukan Akun B2B</span>
                 </a>
@@ -81,7 +81,7 @@
     </div>
     <div class="bg-surface-container-low">
         <div class="max-w-[1440px] mx-auto px-margin flex items-center justify-between h-11">
-            <nav class="flex items-center gap-space-sm overflow-x-auto" data-active-classes="bg-primary-container text-on-primary-container font-bold">
+            <nav class="flex items-center gap-space-sm overflow-x-auto" data-active-classes="bg-accent text-on-accent font-bold">
                 <a
                     @if (request()->routeIs('home')) aria-current="page" @endif
                     class="{{ request()->routeIs('home') ? $navActive : $navBase }}"
@@ -93,7 +93,7 @@
                         class="{{ request()->routeIs('calculator.index') ? $navActive : $navBase }}"
                         href="{{ route('calculator.index') }}"
                     >Kalkulator Simulasi</a>
-                    <span class="bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm px-1.5 py-0.5 rounded uppercase font-bold tracking-wider">Fitur Unggulan</span>
+                    <span class="bg-accent text-on-accent font-label-sm text-label-sm px-1.5 py-0.5 rounded uppercase font-bold tracking-wider">Fitur Unggulan</span>
                 </div>
                 <a
                     @if (request()->routeIs('catalog.index')) aria-current="page" @endif

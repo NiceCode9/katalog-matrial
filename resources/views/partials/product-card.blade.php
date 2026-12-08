@@ -78,7 +78,7 @@
             <div class="flex items-baseline justify-between">
                 <span class="text-xs text-secondary font-medium">Harga Eceran:</span>
                 <div class="text-right">
-                    <span class="font-spec-numerical text-spec-numerical text-primary font-bold">{{ Rupiah::format($product->base_price) }}</span>
+                    <span class="font-spec-numerical text-spec-numerical text-accent font-bold">{{ Rupiah::format($product->base_price) }}</span>
                     <span class="text-xs text-secondary font-bold">/ {{ $unitLower }}</span>
                 </div>
             </div>

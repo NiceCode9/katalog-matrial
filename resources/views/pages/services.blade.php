@@ -29,7 +29,7 @@
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
 <!-- Hero Text & Procurement Actions -->
 <div class="lg:col-span-7 flex flex-col gap-space-md">
-<div class="inline-flex items-center gap-space-xs self-start bg-primary-fixed text-on-primary-fixed px-space-sm py-1 rounded">
+<div class="inline-flex items-center gap-space-xs self-start bg-accent text-on-accent px-space-sm py-1 rounded">
 <span class="material-symbols-outlined text-base">domain</span>
 <span class="font-label-sm text-label-sm font-bold tracking-wider uppercase">SOLUSI PENGADAAN MATERIAL SKALA MENENGAH &amp; BESAR</span>
 </div>
@@ -55,7 +55,7 @@
 </div>
 </div>
 <div class="flex flex-wrap items-center gap-space-md pt-space-sm">
-<a class="inline-flex items-center justify-center gap-space-xs bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg px-space-lg py-3 rounded transition-colors shadow-sm" href="#form-rfq">
+<a class="inline-flex items-center justify-center gap-space-xs bg-accent hover:bg-accent-hover text-on-accent font-label-lg text-label-lg px-space-lg py-3 rounded transition-colors shadow-sm" href="#form-rfq">
 <span class="material-symbols-outlined text-lg">badge</span>
 <span>Ajukan Akun Kontraktor / B2B</span>
 </a>
@@ -371,7 +371,7 @@
 </div>
 </div>
 <div class="flex items-center gap-space-sm shrink-0">
-<a class="bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md px-space-lg py-2.5 rounded font-bold transition-colors" href="#form-rfq">
+<a class="bg-accent hover:bg-accent-hover text-on-accent font-label-md text-label-md px-space-lg py-2.5 rounded font-bold transition-colors" href="#form-rfq">
           Ajukan Kemitraan Proyek
         </a>
 </div>

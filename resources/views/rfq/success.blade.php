@@ -31,7 +31,7 @@
 <span class="font-headline-md text-headline-md text-primary font-bold">{{ $inquiry->code }}</span>
 </div>
 <div class="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
-<a class="bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md px-5 py-2.5 rounded font-bold transition-colors flex items-center justify-center gap-2" href="https://wa.me/{{ $whatsapp }}?text={{ $message }}" target="_blank" rel="noopener">
+<a class="bg-accent hover:bg-accent-hover text-on-accent font-label-md text-label-md px-5 py-2.5 rounded font-bold transition-colors flex items-center justify-center gap-2" href="https://wa.me/{{ $whatsapp }}?text={{ $message }}" target="_blank" rel="noopener">
 <span class="material-symbols-outlined text-base">chat</span>
 Tindak Lanjuti via WhatsApp
 </a>

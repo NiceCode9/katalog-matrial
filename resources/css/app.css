@@ -5,54 +5,57 @@
 @source '../views/**/*.blade.php';
 
 @theme {
-    /* Colors — oranye CTA dipakai versi gelap supaya teks putih dan teks oranye sama-sama lolos AA. */
-    --color-surface-variant: #e2e8f0;
-    --color-on-surface: #0f172a;
-    --color-on-primary-fixed-variant: #7c2d12;
-    --color-tertiary-fixed: #a7f3d0;
-    --color-on-tertiary-container: #065f46;
-    --color-on-secondary-fixed: #0f172a;
-    --color-background: #f8fafc;
-    --color-inverse-on-surface: #f8fafc;
-    --color-surface-dim: #e2e8f0;
-    --color-on-tertiary: #ffffff;
-    --color-surface-container-lowest: #ffffff;
-    --color-surface-container-high: #d7dfe9;
-    --color-tertiary-fixed-dim: #6ee7b7;
-    --color-tertiary-container: #d1fae5;
-    --color-secondary: #475569;
-    --color-on-background: #0f172a;
-    --color-on-tertiary-fixed-variant: #065f46;
-    --color-inverse-surface: #0f172a;
-    --color-primary-container: #9a3412;
-    --color-primary: #c2410c;
-    --color-on-surface-variant: #475569;
-    --color-outline-variant: #e2e8f0;
-    --color-primary-fixed: #ffedd5;
-    --color-on-secondary: #ffffff;
-    --color-surface-container-low: #f1f5f9;
-    --color-on-primary-container: #ffffff;
-    --color-on-error-container: #991b1b;
-    --color-on-secondary-fixed-variant: #334155;
-    --color-on-error: #ffffff;
-    --color-surface-tint: #c2410c;
-    --color-primary-fixed-dim: #fdba74;
-    --color-on-primary-fixed: #7c2d12;
-    --color-surface: #f8fafc;
-    --color-secondary-container: #e2e8f0;
-    --color-on-secondary-container: #334155;
-    --color-tertiary: #047857;
-    --color-error-container: #fee2e2;
-    --color-outline: #94a3b8;
-    --color-secondary-fixed: #e2e8f0;
-    --color-on-tertiary-fixed: #022c22;
-    --color-secondary-fixed-dim: #cbd5e1;
-    --color-on-primary: #ffffff;
-    --color-surface-container-highest: #c3cedb;
-    --color-error: #b91c1c;
-    --color-inverse-primary: #fdba74;
-    --color-surface-container: #e2e8f0;
-    --color-surface-bright: #f8fafc;
+    /* Colors — krem sebagai kanvas, hitam sebagai struktur, burnt orange sebagai aksen tunggal. */
+    --color-surface-variant: #e4ded0;
+    --color-on-surface: #111111;
+    --color-on-primary-fixed-variant: #111111;
+    --color-tertiary-fixed: #ede7da;
+    --color-on-tertiary-container: #111111;
+    --color-on-secondary-fixed: #111111;
+    --color-background: #f3eee3;
+    --color-inverse-on-surface: #f3eee3;
+    --color-surface-dim: #e4ded0;
+    --color-on-tertiary: #f3eee3;
+    --color-surface-container-lowest: #fbf8f1;
+    --color-surface-container-high: #d8d1c1;
+    --color-tertiary-fixed-dim: #d8d1c1;
+    --color-tertiary-container: #ede7da;
+    --color-secondary: #5a574f;
+    --color-on-background: #111111;
+    --color-on-tertiary-fixed-variant: #5a574f;
+    --color-inverse-surface: #111111;
+    --color-primary-container: #2a2a2a;
+    --color-primary: #111111;
+    --color-on-surface-variant: #5a574f;
+    --color-outline-variant: #d8d1c1;
+    --color-primary-fixed: #ede7da;
+    --color-on-secondary: #f3eee3;
+    --color-surface-container-low: #ede7da;
+    --color-on-primary-container: #f3eee3;
+    --color-on-error-container: #111111;
+    --color-on-secondary-fixed-variant: #5a574f;
+    --color-on-error: #f3eee3;
+    --color-surface-tint: #d9541e;
+    --color-primary-fixed-dim: #d8d1c1;
+    --color-on-primary-fixed: #111111;
+    --color-surface: #f3eee3;
+    --color-secondary-container: #ede7da;
+    --color-on-secondary-container: #111111;
+    --color-tertiary: #111111;
+    --color-error-container: #ede7da;
+    --color-outline: #7f7c74;
+    --color-secondary-fixed: #ede7da;
+    --color-on-tertiary-fixed: #111111;
+    --color-secondary-fixed-dim: #d8d1c1;
+    --color-on-primary: #f3eee3;
+    --color-surface-container-highest: #cdc5b4;
+    --color-error: #111111;
+    --color-inverse-primary: #d9541e;
+    --color-surface-container: #e4ded0;
+    --color-surface-bright: #f3eee3;
+    --color-accent: #d9541e;
+    --color-accent-hover: #e06028;
+    --color-on-accent: #111111;
 
     /* Radius — nilai template, bukan bawaan v4 */
     --radius: 0.125rem;
@@ -154,7 +157,7 @@
 
     a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible,
     textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
-        outline: 2px solid var(--color-primary) !important;
+        outline: 2px solid var(--color-accent) !important;
         outline-offset: 2px !important;
     }
 }
@@ -164,6 +167,7 @@
     body { overscroll-behavior: none; }
     main > :first-child { margin-top: 0 !important; }
     main > :last-child { margin-bottom: 0 !important; }
+    main [class~='bg-surface-container-lowest'] { border: 1px solid rgb(17 17 17 / 0.5); }
     a[href], button, summary, select, label[for], input[type='checkbox'], input[type='radio'] { cursor: pointer; }
     button:disabled, a[aria-disabled='true'] { cursor: not-allowed; }
 

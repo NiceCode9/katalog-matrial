@@ -80,7 +80,7 @@ Lanjut Belanja
 <div class="flex flex-wrap items-end justify-between gap-space-sm mt-auto">
 <div class="flex flex-col gap-1">
 <span class="text-xs text-secondary font-medium">Harga Satuan</span>
-<span class="font-spec-numerical text-spec-numerical text-primary font-bold">{{ Rupiah::format($item['unit_price']) }} <span class="text-xs text-secondary font-bold">/ {{ mb_strtolower($unit) }}</span></span>
+<span class="font-spec-numerical text-spec-numerical text-accent font-bold">{{ Rupiah::format($item['unit_price']) }} <span class="text-xs text-secondary font-bold">/ {{ mb_strtolower($unit) }}</span></span>
 @if ($item['tier_label'])
 <span class="bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm px-2 py-0.5 rounded font-bold w-fit">{{ $item['tier_label'] }}</span>
 @endif
@@ -114,10 +114,10 @@ Lanjut Belanja
 </div>
 <div class="flex items-center justify-between text-sm">
 <span class="text-secondary">Subtotal estimasi</span>
-<span class="font-headline-md text-headline-md text-primary font-bold">{{ Rupiah::format($subtotal) }}</span>
+<span class="font-headline-md text-headline-md text-accent font-bold">{{ Rupiah::format($subtotal) }}</span>
 </div>
 <p class="text-[11px] text-secondary leading-relaxed bg-surface-container-low rounded p-2">Harga web adalah estimasi. Harga final, ongkos kirim, termin, dan PPN ditetapkan dalam penawaran resmi sales setelah RFQ diterima.</p>
-<a class="w-full bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md py-3 rounded font-bold shadow-sm transition-colors flex items-center justify-center gap-2" href="{{ url('/rfq') }}">
+<a class="w-full bg-accent hover:bg-accent-hover text-on-accent font-label-md text-label-md py-3 rounded font-bold shadow-sm transition-colors flex items-center justify-center gap-2" href="{{ url('/rfq') }}">
 <span class="material-symbols-outlined text-base">request_quote</span>
 Lanjut Isi Data RFQ
 </a>

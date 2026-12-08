@@ -19,17 +19,17 @@
             >
               <!-- Hero Text & Value Prop -->
 <div class="lg:col-span-7 flex flex-col gap-space-md z-10">
-<div class="inline-flex items-center gap-space-xs bg-primary-fixed text-on-primary-fixed px-space-md py-1.5 rounded-full w-fit">
+<div class="inline-flex items-center gap-space-xs bg-accent text-on-accent px-space-md py-1.5 rounded-full w-fit">
 <span class="material-symbols-outlined text-sm font-bold text-primary">verified</span>
 <span class="font-label-sm text-label-sm uppercase tracking-wider font-extrabold">{{ $settings['hero_badge'] }}</span>
 </div>
 <h1 class="font-display-lg text-display-lg text-on-surface tracking-tight font-extrabold">
 {{ $settings['hero_title'] }}
-<span class="text-primary">{{ $settings['hero_title_accent'] }}</span>
+<span class="text-accent">{{ $settings['hero_title_accent'] }}</span>
 </h1>
 <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">{{ $settings['hero_subtitle'] }}</p>
 <div class="flex flex-wrap items-center gap-space-md pt-space-xs">
-<a class="inline-flex items-center gap-space-xs bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg px-space-lg py-3 rounded-lg shadow-md transition-all duration-200 hover:shadow-lg" href="{{ $settings['hero_cta_url'] }}">
+<a class="inline-flex items-center gap-space-xs bg-accent hover:bg-accent-hover text-on-accent font-label-lg text-label-lg px-space-lg py-3 rounded-lg shadow-md transition-all duration-200 hover:shadow-lg" href="{{ $settings['hero_cta_url'] }}">
 <span class="material-symbols-outlined text-xl">calculate</span>
 <span>{{ $settings['hero_cta_label'] }}</span>
 </a>
@@ -142,7 +142,7 @@
 <!-- Segmented Calculator Types -->
 <div class="flex flex-wrap gap-space-xs pb-space-md">
 @foreach ($miniWorkTypes as $index => $type)
-<button class="calc-tab px-space-md py-space-sm rounded font-label-md text-label-md transition-colors flex items-center gap-1.5 {{ $index === 0 ? 'font-bold bg-primary text-on-primary' : 'font-semibold bg-surface-container text-on-surface hover:bg-surface-container-high' }}" data-mini-work="{{ $type->slug }}" type="button">
+<button class="calc-tab px-space-md py-space-sm rounded font-label-md text-label-md transition-colors flex items-center gap-1.5 {{ $index === 0 ? 'font-bold bg-accent text-on-accent' : 'font-semibold bg-surface-container text-on-surface hover:bg-surface-container-high' }}" data-mini-work="{{ $type->slug }}" type="button">
 <span class="material-symbols-outlined text-base">{{ $type->icon ?: 'square_foot' }}</span>
 {{ $type->name }}
 </button>
@@ -185,11 +185,11 @@ Toleransi Waste / Susut Material: 5% Otomatis Dihitung
 <div class="grid grid-cols-2 gap-space-sm pt-space-xs">
 <div class="bg-surface-container-low p-space-sm rounded">
 <span class="font-body-sm text-body-sm text-secondary block" data-mini-item1-label>-</span>
-<span class="font-spec-numerical text-spec-numerical text-on-surface font-extrabold" data-mini-item1-value>-</span>
+<span class="font-spec-numerical text-spec-numerical text-accent font-extrabold" data-mini-item1-value>-</span>
 </div>
 <div class="bg-surface-container-low p-space-sm rounded">
 <span class="font-body-sm text-body-sm text-secondary block" data-mini-item2-label>-</span>
-<span class="font-spec-numerical text-spec-numerical text-on-surface font-extrabold" data-mini-item2-value>-</span>
+<span class="font-spec-numerical text-spec-numerical text-accent font-extrabold" data-mini-item2-value>-</span>
 </div>
 </div>
 <div class="flex items-center justify-between pt-space-xs">
@@ -197,7 +197,7 @@ Toleransi Waste / Susut Material: 5% Otomatis Dihitung
 <span class="font-label-sm text-label-sm text-secondary block">Estimasi Biaya Material</span>
 <span class="font-headline-sm text-headline-sm font-bold text-primary" data-mini-total>Rp 0*</span>
 </div>
-<a class="bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md font-bold px-space-md py-2.5 rounded transition-colors inline-flex items-center gap-1" href="{{ route('calculator.index', ['work' => $miniWorkTypes->first()?->slug]) }}" data-mini-link>
+<a class="bg-accent hover:bg-accent-hover text-on-accent font-label-md text-label-md font-bold px-space-md py-2.5 rounded transition-colors inline-flex items-center gap-1" href="{{ route('calculator.index', ['work' => $miniWorkTypes->first()?->slug]) }}" data-mini-link>
 <span>Buka Rincian &amp; Order</span>
 <span class="material-symbols-outlined text-base">arrow_forward</span>
 </a>
@@ -327,7 +327,7 @@ Buka Katalog {{ $category->name }}
 </h4>
 <div class="mt-space-sm pt-space-xs">
 <div class="flex items-baseline gap-1">
-<span class="font-spec-numerical text-spec-numerical font-extrabold text-on-surface">{{ \App\Support\Rupiah::format($product->base_price) }}</span>
+<span class="font-spec-numerical text-spec-numerical font-extrabold text-accent">{{ \App\Support\Rupiah::format($product->base_price) }}</span>
 <span class="font-body-sm text-body-sm text-secondary">/{{ mb_strtolower($unit) }}</span>
 </div>
 @if ($tier)
@@ -501,7 +501,7 @@ Buka Katalog {{ $category->name }}
                   >
                 </a>
                 <a
-                  class="w-full bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md font-bold py-3 rounded text-center transition-colors flex items-center justify-center gap-2"
+                  class="w-full bg-accent hover:bg-accent-hover text-on-accent font-label-md text-label-md font-bold py-3 rounded text-center transition-colors flex items-center justify-center gap-2"
                   href="https://wa.me/6281288995279?text=Halo%20KaryaMaterial,%20saya%20ingin%20konsultasi%20RAB%20material%20proyek"
                   target="_blank"
                 >
