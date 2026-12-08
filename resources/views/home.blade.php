@@ -3,7 +3,7 @@
 @section('title', "KaryaMaterial — Solusi Bahan Bangunan")
 
 @section('content')
-<main class="w-full pt-[164px] bg-background min-h-[calc(100vh-164px)]">
+<main class="w-full pt-[var(--header-h)] bg-background min-h-[calc(100vh-var(--header-h))]">
       <div class="flex flex-col w-full">
         <!-- HERO SECTION -->
         <section

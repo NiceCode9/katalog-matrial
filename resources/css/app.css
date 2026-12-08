@@ -76,6 +76,7 @@
     --spacing-space-md: 1.25rem;
     --spacing-space-lg: 1.75rem;
     --spacing-margin: 2.5rem;
+    --header-h: 7.375rem;
 
     /* Font family — semua token template memakai Plus Jakarta Sans */
     --font-body-sm: 'Plus Jakarta Sans';
@@ -179,6 +180,7 @@
             --spacing-space-lg: 1.25rem;
             --spacing-space-md: 1rem;
             --spacing-space-sm: 0.5rem;
+            --header-h: 6.875rem;
         }
     }
 }

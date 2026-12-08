@@ -14,7 +14,7 @@
     $imageUrl = $product->imageUrl();
     $badgeClasses = $product->badgeToneClasses();
 @endphp
-<main class="w-full pt-[164px] bg-background min-h-[calc(100vh-164px)]">
+<main class="w-full pt-[var(--header-h)] bg-background min-h-[calc(100vh-var(--header-h))]">
 <div class="max-w-[1440px] mx-auto px-margin py-space-lg flex flex-col gap-space-lg">
 <!-- Breadcrumb -->
 <nav class="flex flex-wrap items-center gap-space-xs font-label-sm text-label-sm text-secondary">

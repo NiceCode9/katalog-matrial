@@ -10,7 +10,7 @@
     $whatsapp = Setting::get('whatsapp', '6281288990000');
     $message = rawurlencode('Halo KaryaMaterial, saya ingin menindaklanjuti RFQ '.$inquiry->code.'.');
 @endphp
-<main class="w-full pt-[164px] bg-background min-h-[calc(100vh-164px)]">
+<main class="w-full pt-[var(--header-h)] bg-background min-h-[calc(100vh-var(--header-h))]">
 <div class="max-w-[900px] mx-auto px-margin py-space-lg flex flex-col gap-space-lg">
 <nav class="flex items-center gap-space-xs font-label-sm text-label-sm text-secondary">
 <a class="hover:text-primary transition-colors flex items-center gap-1" href="{{ route('home') }}">

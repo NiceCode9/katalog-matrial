@@ -11,7 +11,7 @@
         default => 'm',
     };
 @endphp
-<main class="w-full pt-[164px] bg-background min-h-[calc(100vh-164px)]"><div class="flex flex-col w-full">
+<main class="w-full pt-[var(--header-h)] bg-background min-h-[calc(100vh-var(--header-h))]"><div class="flex flex-col w-full">
 <script type="application/json" id="calculator-config">@json($config)</script>
 <!-- Top Spec Bar & Header -->
 <section class="bg-surface-container-low px-margin py-space-lg">

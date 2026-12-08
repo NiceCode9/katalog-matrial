@@ -3,7 +3,7 @@
 @section('title', "Katalog Material — KaryaMaterial")
 
 @section('content')
-<main class="w-full pt-[164px] bg-background min-h-[calc(100vh-164px)]"><div class="flex flex-col w-full">
+<main class="w-full pt-[var(--header-h)] bg-background min-h-[calc(100vh-var(--header-h))]"><div class="flex flex-col w-full">
 <!-- Top Command & Breadcrumb Banner -->
 <section class="w-full bg-surface-container-low py-space-md">
 <div class="max-w-[1440px] mx-auto px-margin flex flex-col md:flex-row md:items-center justify-between gap-space-sm">
